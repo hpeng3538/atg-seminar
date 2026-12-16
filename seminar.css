@@ -116,6 +116,8 @@ td.speaker { color: var(--muted); font: .9rem/1.5 var(--sans); }
 .reading-list dd { line-height: 1.33; text-wrap: pretty; }
 .reading-list ul { margin: 0; padding: 0; list-style: none; }
 .reading-list li + li { margin-top: .2rem; }
+#dependencies { margin: 1rem 0 0; border-top: 1px solid var(--rule); break-inside: avoid; }
+#dependencies img { display: block; width: 100%; height: auto; }
 @media (max-width: 40rem) {
   body { font-size: 1.02rem; line-height: 1.4; }
   header { font-size: .86rem; }
