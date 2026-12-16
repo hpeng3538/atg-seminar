@@ -15,21 +15,20 @@
   </header>
   <main>
     <h1>Arithmetic Tensor Geometry and Its Applications</h1>
-    <p>Starting with the matrix multiplication tensor, we will study arithmetic tensor geometry
-      and its relation to Arakelov geometry. Our examples will come from
-      Vojta’s conjecture, the <i>abc</i> conjecture, and the extended Riemann hypothesis
-      for Dedekind zeta functions.</p>
+    <p>Starting with the matrix multiplication tensor, we’ll study arithmetic tensor geometry
+      and its relation to Arakelov geometry. We’ll look at applications to Vojta’s inequality
+      and the <i>abc</i> conjecture, periods and logarithms, and the extended Riemann hypothesis
+      (ERH) for Dedekind zeta functions.</p>
 
-    <p>Each of these three results has a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">proof verified in Lean</a>,
-      but it can still be hard to see what makes the proofs work. We’ll take the papers and
+    <p>Even when a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formal proof in Lean</a>
+      is available, it can be hard to see what makes the argument work. We’ll take the papers and
       the formal proofs as raw material and try to turn them into arguments we can explain
       to one another.</p>
 
     <p>This may well be messier than a typical learning seminar. We ask each speaker to
       convince the rest of us, without using Lean, that their part of the argument is plausible.
-      A well-chosen example or special case can go a long way. Some results may remain
-      black boxes throughout the seminar. In those cases, it’s enough to state the version
-      we need, explain why it applies, and show what we can deduce from it.</p>
+      A well-chosen example or special case can go a long way. When using a result as a
+      black box, please explain which version you need and why it applies.</p>
 
     <dl>
       <dt>Organizers</dt>
@@ -46,9 +45,10 @@
 
     <section aria-labelledby="schedule">
       <h2 id="schedule">Tentative schedule</h2>
-      <p>The first five talks will introduce arithmetic tensor geometry through examples.
-        After spring break, we’ll spend three talks on Vojta’s inequality and the <i>abc</i>
-        conjecture, followed by three on the extended Riemann hypothesis (ERH).</p>
+      <p>Four introductory talks will be followed by three pairs of talks on Diophantine
+        geometry, periods and the ERH. We’ll reserve the last meeting for discussion.</p>
+      <p>We plan on 45 minutes for each talk and 15 minutes for questions.
+        Select a title to see what we’ll assume and what we’ll work out.</p>
       <table aria-labelledby="schedule">
         <thead>
           <tr><th scope="col">Date</th><th scope="col">Topic</th><th scope="col">Suggested reading</th></tr>
@@ -56,17 +56,32 @@
         <tbody>
           <tr>
             <th scope="row"><time datetime="2027-01-28">Jan 28</time></th>
-            <td>Tensor rank and the matrix multiplication tensor</td>
+            <td>
+              <details>
+                <summary>Tensor rank and matrix multiplication</summary>
+                <p>Write out the 2 × 2 multiplication tensor and show how a rank decomposition gives a bilinear algorithm. Explain why tensor powers correspond to larger matrices. The exact multiplication exponent is outside the scope of this talk.</p>
+              </details>
+            </td>
             <td><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">Matrix multiplication, §§1.1, 1.3</a></td>
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-02-04">Feb 4</time></th>
-            <td>Strassen’s spectrum and the cost of sharing an index on a triangle</td>
+            <td>
+              <details>
+                <summary>Three edges or one shared index?</summary>
+                <p>Assume the Euclidean pricing theorem. Compare the three edge indices of the multiplication tensor with the single index of a rank decomposition. Use the half-perimeter formula to recover the lower bound <i>n</i>² for the rank.</p>
+              </details>
+            </td>
             <td><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry, Thm. 1.1</a></td>
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-02-11">Feb 11</time></th>
-            <td>A rank bound with a small error and a highly divisible error</td>
+            <td>
+              <details>
+                <summary>Two kinds of error in a rank estimate</summary>
+                <p>Work with the identity matrix. Allow one error small in Frobenius norm and another divisible by a large power of two. Bound a nonzero minor in two ways to prove the rank estimate in this case.</p>
+              </details>
+            </td>
             <td><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry, §2</a></td>
           </tr>
           <tr class="break">
@@ -75,13 +90,23 @@
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-02-25">Feb 25</time></th>
-            <td>The product formula and a Vandermonde determinant</td>
-            <td><a href="https://ultronozm.github.io/grh-workbook/erh.html">Nelson, Warm-up 1</a></td>
+            <td>
+              <details>
+                <summary>From the product formula to adelic comparison</summary>
+                <p>Take Theorem A.1 as given. Recover the product formula for a scalar, then compute the local gap for diag(1, <i>p</i><sup><i>m</i></sup>). Why does the gap detect <i>m</i> when the rank modulo <i>p</i> does not?</p>
+              </details>
+            </td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison, §A1</a></td>
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-03-04">Mar 4</time></th>
-            <td>Adelic comparison for the matrix diag(1, <i>p</i><sup><i>m</i></sup>)</td>
-            <td><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison, §A1</a></td>
+            <td>
+              <details>
+                <summary>A local approximation lemma in Vojta’s argument</summary>
+                <p>Use the comparison inequality from the previous talk. Suppose a tensor can be recovered to high precision at several primes after a restriction at one site. Deduce the bound in Lemma 5.1. Take the construction of the approximations for granted.</p>
+              </details>
+            </td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta, §5.1</a></td>
           </tr>
           <tr class="break">
             <th scope="row"><time datetime="2027-03-11">Mar 11</time></th>
@@ -89,33 +114,63 @@
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-03-18">Mar 18</time></th>
-            <td>Heights and truncated counting in Vojta’s inequality</td>
-            <td><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta, §1.1</a></td>
+            <td>
+              <details>
+                <summary>From Vojta’s inequality on the projective line to <i>abc</i></summary>
+                <p>Assume Vojta’s truncated inequality for the projective line with 0, 1 and ∞ marked. Work out 8 + 9 = 17, then use <i>x</i> = <i>a</i>/<i>c</i> to obtain the radical and the exponent 1 + ε for a general coprime triple.</p>
+              </details>
+            </td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta, §§1.1–1.2</a></td>
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-03-25">Mar 25</time></th>
-            <td>How local approximation bounds a tensor functional</td>
-            <td><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta, Lemma 5.1</a></td>
+            <td>
+              <details>
+                <summary>Periods of a non-CM elliptic curve</summary>
+                <p>Write down the complex period matrix of a non-CM elliptic curve defined over a number field. Apply Serre’s open image theorem and the period orbit bound to deduce algebraic independence of the two periods and two quasiperiods.</p>
+              </details>
+            </td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Periods, §1 and Thm. 7.3</a></td>
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-04-01">Apr 1</time></th>
-            <td>From Vojta’s inequality on the projective line to <i>abc</i></td>
-            <td><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta, §1.2</a></td>
+            <td>
+              <details>
+                <summary>The algebraic independence of 2π<i>i</i>, log 2 and log 3</summary>
+                <p>Reuse the period orbit bound for paths from 1 to 2 and from 1 to 3. Take the Kummer image lemma as given. Show why the two paths give two independent translations but share a single cyclotomic character.</p>
+              </details>
+            </td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel, §§3.1–3.2</a><br><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Periods, Thm. 7.3</a></td>
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-04-08">Apr 8</time></th>
-            <td>ERH I. Zeros off the critical line and prime sums over ℚ</td>
-            <td><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">ERH, §2.3</a></td>
+            <td>
+              <details>
+                <summary>ERH I. Zeros and weighted prime sums over ℚ</summary>
+                <p>Start with the explicit formula. Compute the main term on one interval and illustrate the oscillation from a conjugate pair of zeros. Quote the result that gives a single choice of intervals with an excess across a range of dilations.</p>
+              </details>
+            </td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">ERH, §§2.3, 3.1</a></td>
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-04-15">Apr 15</time></th>
-            <td>ERH II. How the prime sum gives an upper bound</td>
-            <td><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">ERH, §2.6</a></td>
+            <td>
+              <details>
+                <summary>ERH II. How the two bounds lead to a contradiction</summary>
+                <p>Take the four statements in Nelson’s ERH 7 as given. Starting from the number field reduction, fix one set of data and one pair of functionals. Explain why the upper bound for every admissible family contradicts the existence of one such family with growing excess per output.</p>
+              </details>
+            </td>
+            <td><a href="https://ultronozm.github.io/grh-workbook/erh.html">Nelson, ERH 7</a><br><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">ERH, §§2.6–2.7</a></td>
           </tr>
           <tr>
             <th scope="row"><time datetime="2027-04-22">Apr 22</time></th>
-            <td>ERH III. How extra digits give a conflicting lower bound</td>
-            <td><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">ERH, §2.7</a> and <a href="https://ultronozm.github.io/grh-workbook/erh.html">Nelson, ERH 7</a></td>
+            <td>
+              <details>
+                <summary>Discussion and questions from earlier talks</summary>
+                <p>We’ll use this meeting to finish an argument or return to an example that deserves more time. No new material is required.</p>
+              </details>
+            </td>
+            <td>No new reading</td>
           </tr>
         </tbody>
       </table>
@@ -127,13 +182,13 @@
         <dt>Exposition</dt>
         <dd>Pengbin Feng, <a href="https://arxiv.org/abs/2612.21913">Arithmetic Tensor Geometry and the Cost of Sharing Information</a></dd>
         <dt>Exercises</dt>
-        <dd>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/index.html">GRH and more via exercises</a></dd>
+        <dd>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/index.html">GRH and more via exercises</a>, including <a href="https://ultronozm.github.io/grh-workbook/erh.html">ERH Warm-up 1</a> on the Vandermonde determinant</dd>
         <dt>Periods and transcendence</dt>
         <dd>
           <ul>
             <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §H on arithmetic transport</li>
-            <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §1 on non-CM elliptic curves</li>
-            <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a></li>
+            <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §§5–7 on the proof of the orbit bound</li>
+            <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a>, including the case of transcendental endpoints</li>
           </ul>
         </dd>
         <dt>Other papers</dt>
