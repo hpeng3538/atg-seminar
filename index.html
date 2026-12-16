@@ -50,6 +50,7 @@
       letter-spacing: -.027em;
     }
     p { margin: 0; }
+    p + p { margin-top: .85rem; }
     dl {
       display: grid;
       grid-template-columns: 8.25rem 1fr;
@@ -123,6 +124,16 @@
       and its relation to Arakelov geometry. Selected applications include Schanuel’s conjecture,
       Vojta’s conjecture, the <i>abc</i> conjecture, and the extended Riemann hypothesis for
       Dedekind zeta functions.</p>
+
+    <p>Each of these four results has a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">proof verified in Lean</a>,
+      but it can still be hard to see what makes the proofs work. We’ll take the papers and
+      the formal proofs as raw material and try to turn them into arguments we can explain
+      to one another.</p>
+
+    <p>This may well be messier than a typical learning seminar. We ask each speaker to
+      convince the rest of us, without using Lean, that their part of the argument is plausible.
+      A well-chosen example or a proof in a special case can go a long way. If a step remains
+      mysterious, we can try to work it out together.</p>
 
     <dl>
       <dt>Organizers</dt>
