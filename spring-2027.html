@@ -41,18 +41,14 @@
 
     <section aria-labelledby="schedule">
       <h2 id="schedule">Tentative schedule</h2>
-      <p>After four introductory talks, we’ll use adelic comparison in Vojta’s argument
-        and study two applications of the period orbit bound. The final two talks
-        bring tensor geometry and prime sums together in the proof of the Riemann
-        hypothesis. Select a title to see the abstract and any prerequisites.</p>
-      <p class="prep-key" id="prep-key">Only the passages listed below are suggested for each talk. Stars indicate the estimated preparation required of the speaker, from one (least) to five (most).</p>
+      <p>After four introductory talks, we’ll spend two meetings each on Vojta and <i>abc</i>, periods and logarithms, and RH.</p>
+      <p class="prep-key" id="prep-key">Select a title for the abstract, prerequisites and suggested reading. More stars mean more preparation for the speaker.</p>
       <table aria-labelledby="schedule" aria-describedby="prep-key">
         <thead>
           <tr>
             <th scope="col">Date</th>
             <th scope="col">Topic</th>
             <th scope="col" class="speaker">Speaker</th>
-            <th scope="col">Suggested reading</th>
             <th scope="col" class="prep">Preparation</th>
           </tr>
         </thead>
@@ -64,12 +60,15 @@
                 <summary>Tensor rank and matrix multiplication</summary>
                 <p>Write out the 2 × 2 multiplication tensor. Show how a rank decomposition gives a bilinear algorithm and how the algorithm expresses matrix multiplication as a restriction of coordinatewise multiplication. Pair the indices to see what happens under tensor powers.</p>
                 <p><em>Basic linear algebra is the only prerequisite.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf#page=2">Matrix multiplication, pp. 2–3</a> <span>· Opening paragraph of §1.1 and Fig. 1 in §1.3.</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf#page=2">Matrix multiplication, pp. 2–3</a><small>Opening paragraph of §1.1 and Fig. 1 in §1.3.</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 2 out of 5">★★<span class="unfilled">★★★</span></span></td>
           </tr>
           <tr id="feb-04">
@@ -79,13 +78,16 @@
                 <summary>When does an extra index increase rank?</summary>
                 <p>Work out the binary case of the example in RH §2.4. When does recording the exact output double the rank of a matrix? For matrix multiplication, track which indices are shared before and after summing over the middle index. Use the half-perimeter formula to deduce the rank bound <i>n</i>².</p>
                 <p><em>We’ll use the description of rank decompositions from <a href="#jan-28">January 28</a>.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=9">RH, pp. 9–11</a> <span>· The extra digit in (2.5) and the matrix multiplication example in §2.4.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Thm. 1.1(1) and Fig. 1 (optional).</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=9">RH, pp. 9–11</a><small>The extra digit in (2.5) and the matrix multiplication example in §2.4.</small>
-              <a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a><small>Thm. 1.1(1) and Fig. 1 (optional).</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 3 out of 5">★★★<span class="unfilled">★★</span></span></td>
           </tr>
           <tr id="feb-11">
@@ -95,17 +97,20 @@
                 <summary>Two kinds of error in a rank estimate</summary>
                 <p>Write the identity matrix as <i>I</i> = <i>Z</i> + 8<i>B</i> + <i>E</i>, where 8<i>Z</i> and <i>B</i> are integral and the Frobenius norm of <i>E</i> is at most half that of <i>I</i>. Bound one nonzero minor in two ways to show that <i>Z</i> retains at least a quarter of the original rank.</p>
                 <p><em>This proof is independent of the first two talks. We’ll use minors and singular values.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">Arithmetic tensor geometry, p. 6</a> <span>· Thm. 2.1 and its proof for a single identity block.</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">Arithmetic tensor geometry, p. 6</a><small>Thm. 2.1 and its proof for a single identity block.</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 3 out of 5">★★★<span class="unfilled">★★</span></span></td>
           </tr>
           <tr class="break">
             <th scope="row"><time datetime="2027-02-18">Feb 18</time></th>
-            <td colspan="4">No meeting</td>
+            <td colspan="3">No meeting</td>
           </tr>
           <tr id="feb-25">
             <th scope="row"><time datetime="2027-02-25">Feb 25</time></th>
@@ -114,12 +119,15 @@
                 <summary>From the product formula to adelic comparison</summary>
                 <p>Quote the two comparison inequalities and the direct sum rule from Theorem A.1. Recover the product formula for scalars and compute the local gap for diag(1, <i>p</i><sup><i>m</i></sup>). Bound the total loss at a chosen set of finite places in terms of the height.</p>
                 <p><em>We’ll use the geometry of shared indices from <a href="#feb-04">February 4</a>. The rank estimate from <a href="#feb-11">February 11</a> is optional background.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· §A1, Thm. A.1(1)–(3) and the scalar and diagonal examples.</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a><small>§A1, Thm. A.1(1)–(3) and the scalar and diagonal examples.</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
           </tr>
           <tr id="mar-04">
@@ -129,17 +137,20 @@
                 <summary>Local approximation in Vojta’s argument</summary>
                 <p>Delete one block of a tensor and assume it can be recovered to high precision at several primes. Explain why acting at the same site controls the error tensor. Use adelic comparison to show that the loss per unit of width is <i>O</i>(√<i>u</i>), where <i>u</i> is the ratio of height to total precision.</p>
                 <p><em>We’ll use the bound for a set of finite places from <a href="#feb-25">February 25</a>.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· Read (5.2) and Lemma 5.1. Stop before optimizing <i>z</i> in the proof.</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a><small>Read (5.2) and Lemma 5.1. Stop before optimizing <i>z</i> in the proof.</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
           </tr>
           <tr class="break">
             <th scope="row"><time datetime="2027-03-11">Mar 11</time></th>
-            <td colspan="4">Spring recess</td>
+            <td colspan="3">Spring recess</td>
           </tr>
           <tr id="mar-18">
             <th scope="row"><time datetime="2027-03-18">Mar 18</time></th>
@@ -148,12 +159,15 @@
                 <summary>Vojta’s inequality, repeated prime factors and <i>abc</i></summary>
                 <p>Use 1 + 8 = 9 to compare the height, the radical and the contribution of repeated prime factors. See how local recovery bounds the cost of adding the target block in §5.2. Then take Vojta’s truncated inequality for the three marked points 0, 1 and ∞ over ℚ as given and deduce <i>abc</i>.</p>
                 <p><em>The block estimate comes from <a href="#mar-04">March 4</a>. The deduction of <i>abc</i> from Vojta’s inequality is independent of that estimate.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=3">Vojta, p. 3</a>, <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=6">p. 6</a> and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">p. 29</a> <span>· Cor. 1.1 over ℚ, “Encoding the gain” in §1.6 and (5.7)–(5.8).</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=3">Vojta, p. 3</a>, <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=6">p. 6</a> and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">p. 29</a><small>Cor. 1.1 over ℚ, “Encoding the gain” in §1.6 and (5.7)–(5.8).</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 3 out of 5">★★★<span class="unfilled">★★</span></span></td>
           </tr>
           <tr id="mar-25">
@@ -163,13 +177,16 @@
                 <summary>Periods of a non-CM elliptic curve</summary>
                 <p>Write down the period matrix of a non-CM elliptic curve over ℚ. Quote the orbit theorem in its form for polynomial relations and derive a lower bound on transcendence degree from the dimension of the orbit. Apply Serre’s open image theorem to show that the two periods and two quasiperiods are algebraically independent.</p>
                 <p><em>No earlier talk is required. Familiarity with elliptic curves will help.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=1">Periods, pp. 1–2</a> <span>· The elliptic curve example and the orbit bound.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">Periods, p. 41</a> <span>· Thm. 7.3 (statement only).</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=1">Periods, pp. 1–2</a><small>The elliptic curve example and the orbit bound.</small>
-              <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">Periods, p. 41</a><small>Thm. 7.3 (statement only).</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 3 out of 5">★★★<span class="unfilled">★★</span></span></td>
           </tr>
           <tr id="apr-01">
@@ -179,13 +196,16 @@
                 <summary>The algebraic independence of 2π<i>i</i> and log 2</summary>
                 <p>Compute the relative period matrix for a loop around 0 and a path from 1 to 2. Quote the Kummer image lemma. Show how a scaling and a translation give a two-dimensional orbit and deduce algebraic independence.</p>
                 <p><em>We’ll use the orbit bound from <a href="#mar-25">March 25</a>. The elliptic curve example is optional.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=8">Schanuel, pp. 8–10</a> <span>· The loop and path matrix in §3.1 and the statement of Lemma 3.1.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">Periods, p. 41</a> <span>· Recall the statement of Thm. 7.3.</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=8">Schanuel, pp. 8–10</a><small>The loop and path matrix in §3.1 and the statement of Lemma 3.1.</small>
-              <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">Periods, p. 41</a><small>Recall the statement of Thm. 7.3.</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 3 out of 5">★★★<span class="unfilled">★★</span></span></td>
           </tr>
           <tr id="apr-08">
@@ -195,13 +215,16 @@
                 <summary>RH I. Zeros of ζ(<i>s</i>) and weighted prime sums</summary>
                 <p>Compute the main term on one interval and illustrate the oscillation from a pair of conjugate zeros. Assuming a nontrivial zero off the critical line, quote Lemma 3.3 over ℚ for a common set of intervals across all required dilations. Show how the resulting excess leaves room for extra base-<i>q</i> digits.</p>
                 <p><em>No earlier talk is required. We’ll assume the explicit formula for ζ(<i>s</i>).</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=8">RH, pp. 8–9</a> <span>· The weighted prime sum in §2.3 through (2.4).</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=20">RH, p. 20</a> <span>· Lemma 3.3 over ℚ (statement only).</span></li>
+                  </ul>
+                </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=8">RH, pp. 8–9</a><small>The weighted prime sum in §2.3 through (2.4).</small>
-              <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=20">RH, p. 20</a><small>Lemma 3.3 over ℚ (statement only).</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
           </tr>
           <tr id="apr-15">
@@ -211,14 +234,17 @@
                 <summary>RH II. Extra digits and the two bounds</summary>
                 <p>Explain why we subtract the cost of auxiliary residues when measuring the gain from extra digits. Quote the two bounds in §5.4 for the same data and tensor functionals. Identify where the prime sum enters the upper bound. Apply this bound to the family given by the geometric construction to deduce RH.</p>
                 <p><em>We’ll use the prime sum from <a href="#apr-08">April 8</a> and the terminology of adelic comparison from <a href="#feb-25">February 25</a>. We’ll briefly recall the example from <a href="#feb-04">February 4</a>.</em></p>
+                <div class="reading">
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=12">RH, pp. 12–13</a> <span>· Equation (2.7) and Fig. 2.2.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=36">RH, pp. 36–37</a> <span>· The statements of Thms. 5.5–5.6 and the deduction of RH in §5.4.</span></li>
+                  </ul>
+                </div>
                 <p>For reference, see <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=29">pp. 29–30</a> for <i>H</i> and <i>J</i> and <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=35">pp. 35–36</a> for the definition of admissibility (Def. 5.3).</p>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="reading">
-              <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=12">RH, pp. 12–13</a><small>Equation (2.7) and Fig. 2.2.</small>
-              <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=36">RH, pp. 36–37</a><small>The statements of Thms. 5.5–5.6 and the deduction of RH in §5.4.</small>
-            </td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation, 5 out of 5">★★★★★</span></td>
           </tr>
         </tbody>
