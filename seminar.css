@@ -13,6 +13,7 @@ body {
   color: #252e38;
   font: 1.125rem/1.58 Georgia, "Times New Roman", serif;
 }
+.term { max-width: 56rem; }
 a {
   color: #21578a;
   text-decoration-color: #b5c9db;
@@ -79,7 +80,11 @@ thead th, tbody th { font: 600 .9rem/1.5 var(--sans); color: var(--ink); }
 thead th { padding-top: 0; }
 tbody th { width: 4.5rem; font-weight: 500; white-space: nowrap; }
 tbody tr { border-top: 1px solid #e2e7ec; }
-tbody tr:not(.break) td:nth-child(3) { width: 28%; font-size: .96rem; }
+.speaker { width: 4.5rem; }
+td.speaker { color: var(--muted); font: .9rem/1.5 var(--sans); }
+.reading { width: 31%; font-size: .98rem; }
+.reading small { display: block; margin-top: .1rem; line-height: 1.35; }
+.reading small + a { display: inline-block; margin-top: .32rem; }
 .prep { width: 6rem; padding-right: 0; text-align: right; white-space: nowrap; }
 .stars {
   font: 1.12rem/1.4 "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans", sans-serif;
@@ -121,12 +126,16 @@ tbody tr:not(.break) td:nth-child(3) { width: 28%; font-size: .96rem; }
   .reading-list dt { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; }
   .reading-list dt small { margin-top: 0; }
   h2 { margin-top: 1.5rem; }
+}
+@media screen and (max-width: 48rem) {
   table, tbody { display: block; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   tbody tr { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); padding: .6rem 0; }
   tbody th, tbody td, .break th, .break td { padding: 0; }
-  tbody th { grid-row: 1 / 4; padding-top: .1rem; }
-  tbody td, tbody tr:not(.break) td:nth-child(3) { width: auto; grid-column: 2; }
+  tbody th { grid-row: 1 / 5; padding-top: .1rem; }
+  tbody td { grid-column: 2; }
+  .speaker, .reading, .prep { width: auto; }
+  td.speaker::before { content: "Speaker"; margin-right: .44rem; }
   td + td { margin-top: .35rem; }
   .prep { text-align: left; }
   .prep::before { content: "Preparation"; margin-right: .44rem; color: var(--muted); font: .84rem/1.4 var(--sans); }
