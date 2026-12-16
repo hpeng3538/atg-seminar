@@ -68,7 +68,16 @@
       line-height: 1.3;
     }
     h2::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
-    section dl { margin-top: 0; row-gap: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 1.055rem; line-height: 1.42; }
+    th, td { text-align: left; vertical-align: baseline; padding: .6rem .7rem .6rem 0; }
+    thead th, tbody th { font: 600 .9rem/1.5 var(--sans); color: var(--ink); }
+    thead th { padding-top: 0; }
+    tbody th { width: 4.5rem; font-weight: 500; white-space: nowrap; }
+    tbody tr { border-top: 1px solid #e2e7ec; }
+    td:last-child { width: 29%; padding-right: 0; font-size: .96rem; }
+    .break th, .break td { color: var(--muted); padding-block: .35rem; }
+    .break td { font-style: italic; }
+    section dl { margin-top: 0; row-gap: .65rem; }
     ul { margin: 0; padding: 0; list-style: none; }
     li + li { margin-top: .22rem; }
     @media (max-width: 40rem) {
@@ -80,6 +89,14 @@
       dd + dt { margin-top: .68rem; }
       li + li { margin-top: .44rem; }
       h2 { margin-top: 1.5rem; }
+      table, tbody { display: block; }
+      thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      tbody tr { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr); padding: .6rem 0; }
+      tbody th, tbody td, .break th, .break td { padding: 0; }
+      tbody th { grid-row: 1 / 3; padding-top: .1rem; }
+      td:last-child { width: auto; grid-column: 2; }
+      td + td { margin-top: .25rem; }
+      .break { padding-block: .3rem; }
     }
     @media (max-width: 29rem) {
       header { font-size: clamp(.75rem, 3.18vw, .86rem); gap: .3rem; }
@@ -88,6 +105,10 @@
     @media print {
       body { margin: 0; padding: 0; font-size: 12pt; }
       a { color: inherit; text-decoration: none; }
+      table { font-size: 10pt; }
+      tr, dd { break-inside: avoid; }
+      h2 { break-after: avoid; }
+      th, td { padding-block: .28rem; }
     }
   </style>
 </head>
@@ -98,42 +119,111 @@
   </header>
   <main>
     <h1>Arithmetic Tensor Geometry and Its Applications</h1>
-    <p>We will study arithmetic tensor geometry and its relation to Arakelov geometry.
-      Our goal is to understand how the same ideas apply to the extended Riemann hypothesis,
-      the <i>abc</i> conjecture, and Vojta’s conjecture.</p>
+    <p>Starting with the matrix multiplication tensor, we will study arithmetic tensor geometry
+      and its relation to Arakelov geometry. Selected applications include Schanuel’s conjecture,
+      Vojta’s conjecture, the <i>abc</i> conjecture, and the extended Riemann hypothesis for
+      Dedekind zeta functions.</p>
 
     <dl>
       <dt>Organizers</dt>
       <dd><a href="https://hpeng3538.github.io/">Hao Peng</a> and
         <a href="https://www.math.princeton.edu/people/shou-wu-zhang">Shou-Wu Zhang</a> <small>(tentative)</small></dd>
-      <dt>Schedule</dt>
+      <dt>Meetings</dt>
       <dd>Thursdays <small>(tentative)</small>. Time and place to be announced.</dd>
       <dt>Contact</dt>
       <dd><a href="mailto:hao.peng@princeton.edu">hao.peng@princeton.edu</a></dd>
     </dl>
 
-    <!-- Add the schedule here when talks are confirmed: Date, Title, Speaker, Notes. -->
+    <section aria-labelledby="schedule">
+      <h2 id="schedule">Tentative schedule</h2>
+      <table aria-labelledby="schedule">
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Topic</th><th scope="col">Reading</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><time datetime="2027-01-28">Jan 28</time></th>
+            <td>Tensor rank and the matrix multiplication exponent</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">Matrix multiplication, §1.3</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-02-04">Feb 4</time></th>
+            <td>Strassen’s asymptotic spectrum and Euclidean geometry</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry, §1</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-02-11">Feb 11</time></th>
+            <td>Tensor rank with Archimedean and modular errors</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry, §§1–2</a></td>
+          </tr>
+          <tr class="break">
+            <th scope="row"><time datetime="2027-02-18">Feb 18</time></th>
+            <td colspan="2">No meeting</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-02-25">Feb 25</time></th>
+            <td>From the product formula to adelic comparison</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison, §A</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-03-04">Mar 4</time></th>
+            <td>Comparing Hodge filtrations at two embeddings</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison, §H</a></td>
+          </tr>
+          <tr class="break">
+            <th scope="row"><time datetime="2027-03-11">Mar 11</time></th>
+            <td colspan="2">Spring recess</td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-03-18">Mar 18</time></th>
+            <td>Monodromy and the periods of a non-CM elliptic curve</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Periods, §1</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-03-25">Mar 25</time></th>
+            <td>From period estimates to Schanuel’s conjecture</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel, §1</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-04-01">Apr 1</time></th>
+            <td>Heights, truncated counting functions and Vojta’s conjecture</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta, §1</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-04-08">Apr 8</time></th>
+            <td>The <i>abc</i> conjecture via the three-pointed projective line</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf"><i>abc</i>, §1</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-04-15">Apr 15</time></th>
+            <td>ERH I. From a zero off the critical line to an excess of primes</td>
+            <td><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">Dedekind zeta functions, §1</a></td>
+          </tr>
+          <tr>
+            <th scope="row"><time datetime="2027-04-22">Apr 22</time></th>
+            <td>ERH II. Bounding the excess of primes by adelic comparison</td>
+            <td><a href="https://ultronozm.github.io/grh-workbook/erh.html">Nelson, Parts I and III</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
     <section aria-labelledby="references">
-      <h2 id="references">References</h2>
+      <h2 id="references">Further reading</h2>
       <dl>
-        <dt>Foundations</dt>
-        <dd>
-          <ul>
-            <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a></li>
-            <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a></li>
-          </ul>
-        </dd>
+        <dt>Exposition</dt>
+        <dd>Pengbin Feng, <a href="https://arxiv.org/abs/2612.21913">Arithmetic Tensor Geometry and the Cost of Sharing Information</a></dd>
+        <dt>Exercises</dt>
+        <dd>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/index.html">GRH and more via exercises</a></dd>
         <dt>Applications</dt>
         <dd>
           <ul>
-            <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a></li>
-            <li><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The <i>abc</i> conjecture</a></li>
-            <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a></li>
+            <li><a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">Algebraic independence of odd zeta values</a></li>
+            <li><a href="https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf">The Mumford–Tate conjecture for abelian varieties</a></li>
+            <li><a href="https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf">Effective Zilber–Pink for mixed Shimura varieties</a></li>
+            <li><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">Beal’s conjecture and primes of order three</a></li>
           </ul>
         </dd>
-        <dt>Exercises</dt>
-        <dd>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/index.html">GRH and more via exercises</a></dd>
       </dl>
     </section>
   </main>
