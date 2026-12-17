@@ -226,3 +226,23 @@ tr[id] { scroll-margin-top: .6rem; }
   h2 { break-after: avoid; }
   th, td { padding-block: .28rem; }
 }
+
+.down.background { color: var(--context); }
+.down.background::before { border-left: 2px dashed var(--context); }
+.talk-map { grid-template-rows: auto var(--gap) auto var(--gap) auto var(--gap) auto var(--gap) auto; }
+.descending, .reverse { width: 133%; box-sizing: border-box; justify-self: center; transform: rotate(45deg); }
+.reverse { transform: rotate(135deg); }
+@media screen and (max-width: 40rem) {
+ .talk-map p { font-size: .76rem; }
+ .talk-map b { gap: .2rem; flex-wrap: wrap; }
+}
+@media screen and (max-width: 34rem) {
+ .talk-map time { display: none; }
+ .talk-map b::before { content: "Talk"; }
+ .talk-map b { justify-content: start; gap: 0; }
+ .talk-map { --gap: 1.1rem; }
+ .talk-map a { padding: .45rem .34rem; line-height: 1.21; }
+}
+@media screen and (max-width: 23rem) {
+ .stars { font-size: .94rem; letter-spacing: .03em; }
+}
