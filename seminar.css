@@ -116,8 +116,61 @@ td.speaker { color: var(--muted); font: .9rem/1.5 var(--sans); }
 .reading-list dd { line-height: 1.33; text-wrap: pretty; }
 .reading-list ul { margin: 0; padding: 0; list-style: none; }
 .reading-list li + li { margin-top: .2rem; }
-#dependencies { margin: 1rem 0 0; border-top: 1px solid var(--rule); break-inside: avoid; }
-#dependencies img { display: block; width: 100%; height: auto; }
+#dependencies { margin: 1rem 0 0; break-inside: avoid; }
+.talk-map, .map-key { --arrow: #345472; --context: #99561f; }
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.4rem;
+  color: var(--muted);
+  font: .9rem/1.3 var(--sans);
+  margin: 0 0 .9rem;
+}
+.map-key span, .across, .down { display: flex; align-items: center; }
+.map-key span::before, .across::before, .down::before {
+  content: ""; border-top: 2px solid var(--arrow); flex: 1;
+}
+.map-key span::before { flex: 0 0 2.1em; margin-right: .5em; }
+.map-key span + span::before, .across.background::before { border-top: 2px dashed var(--context); }
+.talk-map {
+  --gap: clamp(1.25rem, 6vw, 3.35rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr) var(--gap) minmax(0, 1fr);
+  grid-template-rows: auto var(--gap) auto var(--gap) auto var(--gap) auto;
+}
+.talk-map a {
+  border: 1px solid var(--edge); background: var(--paper); color: var(--ink);
+  border-radius: .45rem; padding: .7rem .85rem .8rem;
+  text-decoration: none; font-size: 1.11rem; line-height: 1.23; text-wrap: pretty;
+}
+.talk-map a:hover, .talk-map a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.talk-map b { display: flex; justify-content: space-between; color: var(--accent); font: 600 .84rem/1.4 var(--sans); margin-bottom: .28rem; }
+.talk-map b::before { content: "Talk"; margin-right: .32em; }
+.talk-map time { margin-left: auto; }
+.talk-map p { font-size: .96rem; line-height: 1.32; color: var(--muted); margin: 0; align-self: center; }
+.basics { --edge: #b9cde3; --paper: #f2f7fc; --accent: #315f8c; }
+.vojta { --edge: #abd7cc; --paper: #eff8f5; --accent: #146a5e; }
+.periods { --edge: #e6c6a7; --paper: #fcf6ee; --accent: #8c501e; }
+.rh { --edge: #d1bfe4; --paper: #f7f4fb; --accent: #654789; }
+.across, .down { color: var(--arrow); justify-content: center; }
+.across::after, .down::after { content: ""; border: 4px solid transparent; border-right: 0; border-left: 8px solid currentColor; }
+.across { padding-inline: 2px; }
+.across.background { color: var(--context); }
+.down { flex-direction: column; padding-block: 2px; }
+.down::before { border-top: none; border-left: 2px solid var(--arrow); }
+.down::after { border: 4px solid transparent; border-bottom: 0; border-top: 8px solid currentColor; }
+.diagonal { width: 133%; box-sizing: border-box; justify-self: center; transform: rotate(-45deg); }
+tr[id] { scroll-margin-top: .6rem; }
+@media screen and (max-width: 40rem) {
+  .map-key { font-size: .78rem; gap: .4rem .85rem; }
+  .map-key span::before { flex-basis: 1.5em; }
+  .talk-map a { padding: .38rem; font-size: clamp(.78rem, 3.55vw, 1rem); overflow-wrap: anywhere; hyphens: auto; }
+  .talk-map b { font-size: .74rem; }
+  .talk-map b::before { content: none; }
+  .talk-map p { font-size: .82rem; line-height: 1.23; }
+  .across.background::before { border: 0; height: 2px; background: repeating-linear-gradient(to right, currentColor 0 3px, transparent 3px 5px); }
+  .across::after { border-left-width: 6px; }
+}
 @media (max-width: 40rem) {
   body { font-size: 1.02rem; line-height: 1.4; }
   header { font-size: .86rem; }

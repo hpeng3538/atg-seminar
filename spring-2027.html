@@ -15,20 +15,29 @@
   </header>
   <main>
     <h1>Arithmetic Tensor Geometry and Its Applications</h1>
-    <p>Starting with the matrix multiplication tensor, we’ll study arithmetic tensor geometry
-      and its relation to Arakelov geometry. We’ll look at applications to Vojta’s inequality
-      and the <i>abc</i> conjecture, periods and logarithms, and the Riemann hypothesis
-      (RH) for the Riemann zeta function ζ(<i>s</i>).</p>
+    <p>This learning seminar will bring together number theorists and theoretical computer scientists
+      to study arithmetic tensor geometry. Our aim is to understand how ideas developed to study
+      the complexity of matrix multiplication enter recent arguments in number theory.</p>
 
-    <p>Even when a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formal proof in Lean</a>
-      is available, it can be hard to see what makes the argument work. We’ll take the papers and
-      the formal proofs as raw material and try to turn them into arguments we can explain
-      to one another. This may well be messier than a typical learning seminar.</p>
+    <p>Consider the matrix with rows (1, 8) and (8, −1). Its rank drops from two to one
+      modulo 5 and modulo 13. The determinant, −65, tells us why these are the only two primes
+      where this happens. For a tensor, how should we measure the loss of information at a prime?
+      What limits the total loss over all primes?</p>
+
+    <p>We’ll start with measures of tensor size that give lower bounds for matrix multiplication.
+      We’ll then study how a product formula for tensors relates these local losses to heights in Arakelov geometry.
+      Our main applications will be Vojta’s inequality and the <i>abc</i> conjecture,
+      the algebraic independence of 2π<i>i</i> and log 2, and the Riemann hypothesis for ζ(<i>s</i>).</p>
+
+    <p>Even with a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formal proof in Lean</a>,
+      it can be hard to see why an argument works. We’ll work through examples and special cases
+      until we can explain the main ideas to one another. This may be messier than a typical
+      learning seminar. No one is expected to know both fields.</p>
 
     <dl>
       <dt>Organizers</dt>
       <dd><a href="https://hpeng3538.github.io/">Hao Peng</a> and
-        <a href="https://www.math.princeton.edu/people/shou-wu-zhang">Shou-Wu Zhang</a> <small>(tentative)</small></dd>
+        <a href="https://www.math.princeton.edu/people/shou-wu-zhang">Shou-Wu Zhang</a></dd>
       <dt>Meetings</dt>
       <dd>Thursdays <small>(tentative)</small>, 60 minutes. Time and place to be announced.</dd>
       <dt>Format</dt>
@@ -41,8 +50,7 @@
 
     <section aria-labelledby="schedule">
       <h2 id="schedule">Tentative schedule</h2>
-      <p>Three introductory talks lead to two on Vojta and <i>abc</i>, two on periods and logarithms, and three on RH for ζ(<i>s</i>).</p>
-      <p class="prep-key" id="prep-key">Open a title for the abstract, prerequisites and suggested reading.</p>
+      <p class="prep-key" id="prep-key">Open a title for the abstract, prerequisites and suggested reading. See <a href="#dependencies">how the talks fit together</a>.</p>
       <table aria-labelledby="schedule" aria-describedby="prep-key">
         <thead>
           <tr>
@@ -164,35 +172,44 @@
             <th scope="row"><time datetime="2027-03-18">Mar 18</time></th>
             <td>
               <details>
-                <summary>Periods of a non-CM elliptic curve</summary>
-                <p>Write the two periods and two quasiperiods of an elliptic curve over ℚ as the entries of the inverse comparison matrix. Quote the orbit theorem for polynomial relations. Show that the orbit has the dimension of the connected 2-adic algebraic monodromy group. For a non-CM curve, use Serre’s open image theorem to identify this group with GL₂ and deduce algebraic independence.</p>
-                <p><em>No earlier talk is required. Familiarity with elliptic curves will help.</em></p>
+                <summary>From adelic comparison to the fixed line test</summary>
+                <p>How large can a subgroup of (ℤ/2<sup><i>j</i></sup>ℤ)² be if we know the sizes of its
+                  images under <i>x</i> and <i>x</i> + 2<i>y</i>? Use the common kernel to explain why
+                  both measurements must refer to the same subgroup. At a number field point, suppose
+                  the Galois translates of a Betti row span the dual over ℚ₂ after every finite extension.
+                  Use simultaneous comparison to bound the mean order of a filtration. Why does this
+                  rule out an algebraic line in the kernel of the corresponding period row?</p>
+                <p><em>Recall the height bound from <a href="#feb-11">February 11</a>. We’ll quote the stronger comparison for filtrations and use only its consequence for the row images.</em></p>
                 <div class="reading">
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=1">Periods, pp. 1–2</a> <span>· The comparison matrix and the elliptic curve example. Stop before “Mean orders of vanishing.”</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=3">Periods, p. 3</a> <span>· Use the paragraph on comparison of filtrations to explain where adelic comparison enters the proof.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">Periods, p. 41</a> <span>· Thm. 7.3, statement only.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=2">Periods, pp. 2–3</a> <span>· From “Mean orders of vanishing” through the first paragraph of §1.1, then the paragraph on arithmetic tensor geometry on p. 3.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Periods, pp. 39–40</a> <span>· Use the diagram in Prop. 7.1. Take (7.1), (7.2) and the row bounds as given. Cancel the common 2<i>Rq</i> in the final comparison. Give the line index <i>n</i> to deduce Cor. 7.2.</span></li>
                   </ul>
                 </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 3 out of 5">★★★<span class="unfilled">★★</span></span></td>
+            <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
           </tr>
           <tr id="mar-25">
             <th scope="row"><time datetime="2027-03-25">Mar 25</time></th>
             <td>
               <details>
                 <summary>The algebraic independence of 2π<i>i</i> and log 2</summary>
-                <p>On ℂ<sup>×</sup>, use a loop around 0 and a path from 1 to 2 to compute the relative period matrix. Explain why the orbit theorem applies to relative homology. Quote the Kummer image lemma for the single endpoint 2 and identify the two-dimensional affine group. Apply the orbit bound to the inverse matrix to deduce algebraic independence.</p>
-                <p><em>Use the orbit bound from <a href="#mar-18">March 18</a>. Inverting the matrix preserves the field generated by its entries.</em></p>
+                <p>How can a test for linear relations rule out a polynomial relation? Integrate
+                  <i>dz</i>/<i>z</i> around 0 and along the interval from 1 to 2 to obtain the period
+                  matrix. Write a quadratic relation as a linear relation among six monomials.
+                  For polynomials of bounded degree on the affine group of the line, use Kummer
+                  theory to show that the Galois translates of evaluation at (1, 0) span the dual. Apply the fixed
+                  line test to the polynomial itself.</p>
+                <p><em>Use the fixed line test from <a href="#mar-18">March 18</a>. We’ll need the spanning condition after every finite extension of the base field.</em></p>
                 <div class="reading">
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=9">Schanuel, pp. 9–10</a> <span>· Loop and path matrix in §3.1, action on roots in §3.2 and Lemma 3.1 (statement only).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=11">Schanuel, p. 11</a> <span>· Only the determinant pairing in §3.3 that identifies relative homology with a Tate twist of its dual.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">Periods, p. 41</a> <span>· Recall Thm. 7.3.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=11">Schanuel, pp. 11–12</a> <span>· The substitution at the start of §3.3 and the proof of Prop. 3.2 for the single endpoint 2. Take compatibility of the polynomial spaces as given.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40">Periods, p. 40</a> <span>· Recall Cor. 7.2.</span></li>
                   </ul>
                 </div>
               </details>
@@ -319,7 +336,7 @@
           <dt>Periods and logarithms <small>Mar 18 and 25</small></dt>
           <dd>
             <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §§5–7 on the orbit bound. The introduction on <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=3">p. 3</a> explains the role of Hodge filtrations.</li>
+              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §5.3 on simultaneous comparison and §7 on the fixed line test. For the periods and quasiperiods of a non-CM elliptic curve, see <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=1">pp. 1–2</a> and the <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">period orbit bound, Thm. 7.3</a>.</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a>, including the case of transcendental endpoints</li>
             </ul>
           </dd>
@@ -351,10 +368,45 @@
       </dl>
     </section>
 
-    <figure id="dependencies" aria-label="Talk dependencies">
-      <img src="spring-2027-dependencies.png" width="2000" height="1530" loading="lazy"
-        alt="Talks 1 through 5 build on one another. Talk 5 uses Talk 4 only for the block estimate. Talk 7 uses the orbit bound from Talk 6. Talk 9 uses Talk 3 and revisits the digit example from Talk 2. Talk 10 combines the prime sum from Talk 8 with the geometric lower bound from Talk 9.">
+    <figure id="dependencies" aria-labelledby="map-title">
+      <figcaption>
+        <h2 id="map-title">Talk dependencies</h2>
+        <p class="map-key"><span>Prerequisite</span><span>Background or example</span></p>
+      </figcaption>
+      <div class="talk-map">
+        <a href="#jan-28" class="basics" style="grid-area:1/1"><b>01 <time datetime="2027-01-28">Jan 28</time></b>Tensor rank and matrix multiplication</a>
+        <a href="#feb-04" class="basics" style="grid-area:3/1"><b>02 <time datetime="2027-02-04">Feb 4</time></b>Spectral points and shared indices</a>
+        <a href="#feb-11" class="basics" style="grid-area:5/1"><b>03 <time datetime="2027-02-11">Feb 11</time></b>Product formula and adelic comparison</a>
+        <a href="#feb-25" class="vojta" style="grid-area:7/1"><b>04 <time datetime="2027-02-25">Feb 25</time></b>Local approximation in Vojta’s argument</a>
+        <a href="#mar-04" class="vojta" style="grid-area:7/3"><b>05 <time datetime="2027-03-04">Mar 4</time></b>Vojta’s inequality and the <i>abc</i> conjecture</a>
+        <a href="#mar-18" class="periods" style="grid-area:5/3"><b>06 <time datetime="2027-03-18">Mar 18</time></b>Adelic comparison and the fixed line test</a>
+        <a href="#mar-25" class="periods" style="grid-area:5/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>Algebraic independence of 2π<i>i</i> and log 2</a>
+        <a href="#apr-01" class="rh" style="grid-area:1/5"><b>08 <time datetime="2027-04-01">Apr 1</time></b>RH I. Zeros of ζ(<i>s</i>) and weighted prime sums</a>
+        <a href="#apr-08" class="rh" style="grid-area:3/3"><b>09 <time datetime="2027-04-08">Apr 8</time></b>RH II. Extra digits and the geometric bound</a>
+        <a href="#apr-15" class="rh" style="grid-area:3/5"><b>10 <time datetime="2027-04-15">Apr 15</time></b>RH III. Arithmetic bound and deduction of RH</a>
+        <span class="down" style="grid-area:2/1" aria-hidden="true"></span>
+        <span class="down" style="grid-area:4/1" aria-hidden="true"></span>
+        <span class="down" style="grid-area:6/1" aria-hidden="true"></span>
+        <span class="across" style="grid-area:7/2" aria-hidden="true"></span>
+        <span class="across background" style="grid-area:5/2" aria-hidden="true"></span>
+        <span class="across" style="grid-area:5/4" aria-hidden="true"></span>
+        <span class="across background" style="grid-area:3/2" aria-hidden="true"></span>
+        <span class="across diagonal" style="grid-area:4/2" aria-hidden="true"></span>
+        <span class="down" style="grid-area:2/5" aria-hidden="true"></span>
+        <span class="across" style="grid-area:3/4" aria-hidden="true"></span>
+        <p style="grid-area:1/3">Talk 9 revisits the digit example from Talk 2 and uses adelic comparison from Talk 3.</p>
+        <p style="grid-area:7/5">Talk 5 uses Talk 4 for the block estimate. The deduction of <i>abc</i> stands on its own.</p>
+      </div>
     </figure>
   </main>
+  <script>
+    document.querySelectorAll('.talk-map a, details a[href^="#"]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const talk = document.querySelector(link.hash + ' details');
+        if (talk) talk.open = true;
+      });
+    });
+  </script>
 </body>
 </html>
