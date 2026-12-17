@@ -93,15 +93,16 @@
             <td>
               <details>
                 <summary>Spectral points and what flattening ranks miss</summary>
-                <p>How can two tensors agree in rank across every cut and still differ in what they can produce? Start with a spectral point and its logarithm. On a unit equilateral triangle, compare a bit shared by two vertices with one shared by all three. Use the half-perimeter and sum rules to distinguish the diagonal tensor from the little Coppersmith–Winograd tensor in dimension 32.</p>
+                <p>Can local linear maps turn the little Coppersmith–Winograd tensor into the diagonal tensor in dimension 28? Every flattening across a cut has rank 28 for both. Place the factors at the vertices of a unit equilateral triangle. Compare a bit shared along an edge with one shared by all three vertices. Use a spectral point and the direct sum rule to show that the largest diagonal tensor we can obtain has dimension at most 27.</p>
                 <p><em><a href="#jan-28">Talk 01</a> supplies the cuts, direct sums and restrictions. We’ll use base-two logarithms in this talk.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">ATG, pp. 1–3</a> <span>· §1.1 and the two tensors at the bottom of p. 3. Skip the stability theorem for now.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">ATG, pp. 1–3</a> <span>· §1.1 and the two tensors at the bottom of p. 3. Take <i>d</i> = 28. Skip the stability estimate.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Read the definition of a spectral point, then the sum rule (3.2).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Quote Thm. 1.1(1)–(2) for the planar functionals. Use Fig. 1.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Use Fig. 1. Quote Thm. 1.1(1)–(2) for the plane. The three-point argument below is an alternative for this example.</span></li>
+                    <li><a href="https://www.math.ias.edu/~avi/PUBLICATIONS/WigdersonZu_Final_Draft_Oct2023.pdf#page=121">Wigderson–Zuiddam, p. 121</a> <span>· Optional. Use Thm. 12.24 for the triangle and the paragraph after Cor. 12.26. A single spectral point realizes (2/3, 2/3, 2/3) on the three binary wires after taking base-two logarithms. Take the barycenter of the three cut vectors.</span></li>
                   </ul>
                 </div>
               </details>
@@ -115,13 +116,13 @@
             <td>
               <details>
                 <summary>From the product formula to adelic comparison</summary>
-                <p>The rank of diag(1, <i>p</i><sup><i>m</i></sup>) modulo <i>p</i> is the same for every positive <i>m</i>. Find a local quantity that sees <i>m</i>. Starting from the product formula, introduce the geometric value <i>H</i> and the local values <i>P</i><sub><i>v</i></sub>. Compute the gap for this matrix, then bound the weighted sum of expected gaps by the height.</p>
+                <p>The matrix with rows (1, 8) and (8, −1) has determinant −65. Its rank drops modulo 5 and 13. What replaces the product formula for the determinant when there are three or more indices? For diag(1, <i>p</i><sup><i>m</i></sup>), compare the rank modulo <i>p</i> with the local gap, which detects <i>m</i>. Use adelic comparison to bound the weighted sum of expected gaps by the height times the comparison parameter.</p>
                 <p><em>Use the direct sum rule from <a href="#feb-04">Talk 02</a>. From here through the number theory talks, logarithms are natural.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>height theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· §A1 through the diagonal example. Quote Thm. A.1(1)–(3), keeping the same <i>H</i> for every parameter.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· §A1 through the diagonal example. Quote Thm. A.1(1)–(3). Recover the scalar product formula first. Keep one geometric functional <i>H</i> for all places and parameters.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Derive (5.1) by folding blocks. Check this at a finite place and compare (5.2) with Thm. A.1.</span></li>
                   </ul>
                 </div>
@@ -260,12 +261,13 @@
             <td>
               <details>
                 <summary>RH I. From a zero of ζ(<i>s</i>) to a prime sum</summary>
-                <p>Start with the weight (<i>p</i> − 1)/<i>p</i>². Compute the main term on (1, <i>q</i>] and illustrate the oscillation from a conjugate pair of zeros. Assuming RH fails, fix a sufficiently large prime <i>q</i> and quote Lemma 3.3 over ℚ. Explain why, at each scale, the same trimmed set of intervals must work for every required dilation. Use (2.4) to show there is room for ⌊√(log <i>m</i>)⌋ extra base-<i>q</i> digits.</p>
+                <p>How could a zero off the line lead to two incompatible bounds on the same tensor? Start with the weight (<i>p</i> − 1)/<i>p</i>². Compute the main term on (1, <i>q</i>] and illustrate the oscillation from a conjugate pair of zeros. Assuming RH fails, fix a sufficiently large prime <i>q</i> and quote Lemma 3.3 over ℚ. Explain why, at each scale, the same trimmed set of intervals must work for every required dilation. Use (2.4) to show there is room for ⌊√(log <i>m</i>)⌋ extra base-<i>q</i> digits.</p>
                 <p><em>No earlier talk is required. Assume the explicit formula for ζ(<i>s</i>).</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>analytic number theory, distribution of primes</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=13">RH, Fig. 2.2</a> <span>· Locate the prime sum and the two bounds. Return to this diagram in Talk 13.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=8">RH, pp. 8–9</a> <span>· §2.3, (2.3)–(2.4) through the extra-digit calculation.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=20">RH, p. 20</a> <span>· Def. 3.2 and Lemma 3.3 over ℚ. Quote the simultaneous estimate (3.4).</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=24">RH, p. 24</a> <span>· Just the cosine term for a conjugate pair. Take the isolation of the pair as given.</span></li>
@@ -282,14 +284,14 @@
             <td>
               <details>
                 <summary>RH II. When does one more digit count?</summary>
-                <p>With three binary digits, produce two tables whose ranks grow as 2, 4, 4 and 2, 4, 8. Introduce the excess per output <i>e</i>(<i>T</i>) and compute a zero-gain example. To see how the construction hides a digit, write it as a sum of three shares modulo 2 in every possible way. Explain which part of the resulting increase is already present for the digit zero.</p>
+                <p>Let <i>u</i>, <i>v</i> and <i>b</i> vary independently over {0, 1} and put <i>y</i> = <i>u</i> + 2<i>v</i>. If we know (<i>u</i>, <i>c</i>), what does <i>y</i> still tell us? Compare <i>c</i> = <i>v</i> with <i>c</i> = <i>v</i> − <i>b</i> mod 2. What changes if we also reveal <i>b</i>? Pass from the rank table to the excess per output <i>e</i>(<i>T</i>). Split a bit into three shares and explain why we subtract the cost of reading zero.</p>
                 <p><em>Use <a href="#feb-11">Talk 03</a> for the geometric functional. We’ll quote the residue-field comparison. Only the notation for the intervals and extra digits in <a href="#apr-08">Talk 09</a> is needed here.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>tensor complexity, secret sharing</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=9">RH, pp. 9–11</a> <span>· §2.4, the rank table (2.5) with <i>q</i> = 2 and <i>m</i> = 1.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=12">RH, pp. 12–13</a> <span>· Read (2.7) and Fig. 2.2, then the two examples on <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=15">p. 15</a> through (2.9).</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=9">RH, pp. 9–11</a> <span>· §2.4. Count distinct labels in (2.5) to get ranks 2, 4, 4 and 2, 4, 8. Explain why it matters where the summands are held.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=12">RH, pp. 12–13</a> <span>· Read (2.7) and Fig. 2.2, then the two examples on <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=15">p. 15</a> through the paragraph after (2.9). Check that <i>w</i> mod 4 records exactly (<i>u</i>, <i>c</i>).</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=39">RH, pp. 39–40</a> <span>· Def. 6.2 with three shares. Use the normalization and the statement of Thm. 6.3.</span></li>
                   </ul>
                 </div>
@@ -304,14 +306,15 @@
             <td>
               <details>
                 <summary>RH III. Why carries do not erase the extra digits</summary>
-                <p>A carry from earlier digits changes what we see when we read a new digit from an independent tensor. Compute the first carry in base two. Reveal it at a small scale, use convexity to pass to full scale and remove the auxiliary information. Prove Lemma 14.2 and locate its error term in the lower bound for the excess.</p>
+                <p>Fix the high digits of <i>y</i> in (2.10). At the first new position, how does a carry from the lower digits affect what we learn about the independent digit <i>o</i><sub><i>m</i></sub>? Work out one binary example. Prove Lemma 14.2 by revealing the carry at a small scale, using convexity to pass to full scale and removing the auxiliary information. Track the two resulting losses in the geometric lower bound.</p>
                 <p><em>Use the three shares and the normalized increment from <a href="#apr-15">Talk 10</a>. We’ll quote the one-digit construction and the admissibility of the family. The geometric bound uses no excess of primes.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>asymptotic tensor theory, convex analysis</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=15">RH, p. 15</a> <span>· “Keeping the extra digits independent.” Follow the first digit in (2.10).</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=40">RH, p. 40</a> <span>· Thm. 6.3. Use convexity, nonnegativity and the upper bound for changing the profile.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">RH, pp. 91–92</a> <span>· §14.2, Lemma 14.2 and its proof. Then read “Successive congruences” in §14.3 and identify the two losses in (14.6).</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">RH, pp. 91–92</a> <span>· Read Lemma 14.2 and its proof. In §14.3 locate the two losses in (14.6).</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=36">RH, pp. 36–37</a> <span>· Quote Thm. 5.6. Use only the three types of conditions in <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=35">Def. 5.3</a>.</span></li>
                   </ul>
                 </div>
@@ -355,7 +358,7 @@
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=13">RH, pp. 13–14</a> <span>· (2.8), the single-power calculation and “Recovering the outputs.”</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=36">RH, pp. 36–37</a> <span>· §5.4. Take Thms. 5.5 and 5.6 as inputs. Check the order of the quantifiers in the deduction.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=36">RH, pp. 36–37</a> <span>· §5.4. Put Thms. 5.5 and 5.6 side by side on Fig. 2.2. Which bound holds for every admissible family? When are <i>H</i> and <i>J</i> fixed?</span></li>
                   </ul>
                 </div>
               </details>
@@ -405,13 +408,19 @@
               <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">The matrix multiplication exponent is nine fourths</a>, §1.3 for the three wires and §11.3 for the equality case</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry in the asymptotic spectrum of tensors</a>, Thm. 1.1 on shared indices</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a>, §§1.1 and 3 for the setup. For the two-error estimate, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">Thm. 2.1</a> on matrix rank. For the field trace argument, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=4">§1.3</a> and <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=79">Thm. 16.4</a>.</li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the use of ATG Thm. 5.8, and §H for arithmetic transport</li>
+              <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the planar case of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=16">ATG Thm. 5.8</a>, and §H for the separate comparison of Hodge filtrations</li>
             </ul>
           </dd>
         </div>
         <div>
           <dt>Exposition</dt>
-          <dd>Pengbin Feng, <a href="https://arxiv.org/abs/2612.21913">Arithmetic Tensor Geometry and the Cost of Sharing Information</a></dd>
+          <dd>
+            <ul>
+              <li>David Bryant and Paul Tupper, <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf#page=6">slides 6–11</a> on matrix rank, tensor restriction and spectral points, and <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf#page=14">slides 14–15</a> on mean width</li>
+              <li>Pengbin Feng, <a href="https://arxiv.org/abs/2612.21913">Arithmetic Tensor Geometry and the Cost of Sharing Information</a></li>
+              <li>G.R.H. Polymath, <a href="https://rh-polymath.zulipchat.com/#narrow/channel/665187-overall-structure-.28AST.29">discussion of the tensor proof</a> and <a href="https://rh-polymath.zulipchat.com/#narrow/channel/665188-background-.28AST.29/topic/Asymptotic.20spectra.3A.20theory.20applications.20and.20extensions/near/649978174">Will Sawin’s reading suggestion on spectral points</a></li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>Vojta and <i>abc</i> <small>Talks 04–05</small></dt>
@@ -441,6 +450,7 @@
             <ul>
               <li>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/index.html">GRH and more via exercises</a></li>
               <li>For the <a href="https://ultronozm.github.io/grh-workbook/erh.html">ERH workbook</a>, see <a href="https://ultronozm.github.io/grh-workbook/20261214T010000--one-determinant-for-all-primes__workbook.html">W1 on the Vandermonde determinant</a> and <a href="https://ultronozm.github.io/grh-workbook/20261215T060000--the-proof-from-four-statements__workbook.html">ERH 7 on the proof from four statements</a>.</li>
+              <li>For Talks 02, 11 and 12, try <a href="https://ultronozm.github.io/grh-workbook/20261214T020000--three-wires-or-one-label__workbook.html">§W2.3</a> on the 28 versus 27 example, <a href="https://ultronozm.github.io/grh-workbook/20261219T030000--a-digit-read-after-a-carry__workbook.html">ERH §36.1</a> on a single carry and <a href="https://ultronozm.github.io/grh-workbook/20261217T140000--dwork-s-slope__workbook.html">ERH §§25.3–25.4</a> on Dwork’s coefficient bound.</li>
             </ul>
           </dd>
         </div>
