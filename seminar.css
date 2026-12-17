@@ -79,6 +79,8 @@ details p { margin: .36rem .3rem .2rem 0; font-size: 1rem; line-height: 1.38; }
 thead th, tbody th { font: 600 .9rem/1.5 var(--sans); color: var(--ink); }
 thead th { padding-top: 0; }
 tbody th { width: 4.4rem; font-weight: 500; white-space: nowrap; }
+.talk-no { width: 2.05rem; font-variant-numeric: tabular-nums; }
+td.talk-no { color: var(--muted); font: 500 .88rem/1.5 var(--sans); font-variant-numeric: tabular-nums; }
 tbody tr { border-top: 1px solid #e2e7ec; }
 .speaker { width: 5rem; }
 td.speaker { color: var(--muted); font: .9rem/1.5 var(--sans); }
@@ -190,16 +192,17 @@ tr[id] { scroll-margin-top: .6rem; }
   thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   tbody tr {
     display: grid;
-    grid-template-columns: 3.9rem minmax(0, 1fr) auto;
+    grid-template-columns: 1.85rem 3.9rem minmax(0, 1fr) auto;
     align-items: baseline;
     row-gap: .16rem;
     padding: .5rem 0;
   }
   tbody th, tbody td, .break th, .break td { padding: 0; }
-  tbody th { grid-column: 1; grid-row: 1; }
-  tbody td { grid-column: 2 / -1; }
+  tbody td { grid-column: 3 / -1; }
+  td.talk-no { grid-column: 1; grid-row: 1; width: auto; }
+  tbody th { grid-column: 2; grid-row: 1; }
   .speaker, .prep { width: auto; }
-  td.speaker { grid-column: 2; grid-row: 2; font-size: .85rem; }
+  td.speaker { grid-column: 3; grid-row: 2; font-size: .85rem; }
   td.speaker::before { content: "Speaker · "; }
   .prep { grid-column: 3; grid-row: 2; line-height: 1; }
   .stars { font-size: 1.06rem; }
