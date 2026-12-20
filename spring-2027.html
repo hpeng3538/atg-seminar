@@ -40,6 +40,11 @@
       genuinely new ideas lie. This may be messier than a typical learning seminar.
       No one is expected to know all these areas.</p>
 
+    <p>For number theorists, <a href="#jan-28">Talk 01</a> and <a href="#feb-04">Talk 02</a>
+      introduce tensor rank and the asymptotic spectrum of tensors.
+      For computer scientists, <a href="#apr-08">Talk 09</a> offers a self-contained
+      introduction to the Riemann hypothesis and its connection to the distribution of primes.</p>
+
     <dl>
       <dt>Organizers</dt>
       <dd><a href="https://hpeng3538.github.io/">Hao Peng</a> and
@@ -75,7 +80,7 @@
               <details>
                 <summary>Tensor rank, flattenings and matrix multiplication</summary>
                 <p>Write down the tensor for multiplying two 2 × 2 matrices. Define tensor products, restrictions and direct sums, grouping factors at each point. Make one cut and show that the resulting flattening has rank four. Starting with the usual eight products, explain why a bilinear algorithm using <i>r</i> products is equivalent to a tensor restriction of coordinatewise multiplication in dimension <i>r</i>.</p>
-                <p><em>Basic linear algebra suffices.</em></p>
+                <p><em>We’ll start from basic linear algebra. No background in tensor theory or algorithms is assumed.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>algebraic complexity theory, fast matrix multiplication</span></p>
                   <strong>Suggested reading</strong>
@@ -96,15 +101,15 @@
             <th scope="row"><time datetime="2027-02-04">Feb 4</time></th>
             <td>
               <details>
-                <summary>Spectral points and what flattening ranks miss</summary>
-                <p>Can local linear maps turn the little Coppersmith–Winograd tensor into the diagonal tensor in dimension 28? Every flattening across a cut has rank 28 for both. Place the factors at the vertices of a unit equilateral triangle. Compare a bit shared along an edge with one shared by all three vertices. Use a spectral point and the direct sum rule to show that the largest diagonal tensor we can obtain has dimension at most 27.</p>
+                <summary>The asymptotic spectrum of tensors and what flattenings miss</summary>
+                <p>Introduce Strassen’s asymptotic spectrum of tensors. How can a single spectral point rule out a restriction that passes every flattening rank test? For the little Coppersmith–Winograd tensor with all three flattening ranks equal to 28, ask whether we can obtain a diagonal tensor of dimension 28. Place the factors at the vertices of an equilateral triangle. Compare a bit shared along one edge with a bit shared by all three vertices. Use the direct sum rule to bound the dimension by 27.</p>
                 <p><em><a href="#jan-28">Talk 01</a> supplies the cuts, direct sums and restrictions. We’ll use base-two logarithms in this talk.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">ATG, pp. 1–3</a> <span>· §1.1 and the two tensors at the bottom of p. 3. Take <i>d</i> = 28. Skip the stability estimate.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Read the definition of a spectral point, then the sum rule (3.2).</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Start with the definition of a spectral point. Explain how it behaves under restriction, direct sum and tensor product, then use (3.2).</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Use Fig. 1. Quote Thm. 1.1(1)–(2) for the plane. The three-point argument below is an alternative for this example.</span></li>
                     <li><a href="https://www.math.ias.edu/~avi/PUBLICATIONS/WigdersonZu_Final_Draft_Oct2023.pdf#page=121">Wigderson–Zuiddam, p. 121</a> <span>· Optional. Use Thm. 12.24 for the triangle and the paragraph after Cor. 12.26. A single spectral point realizes (2/3, 2/3, 2/3) on the three binary wires after taking base-two logarithms. Take the barycenter of the three cut vectors.</span></li>
                   </ul>
@@ -264,17 +269,17 @@
             <th scope="row"><time datetime="2027-04-08">Apr 8</time></th>
             <td>
               <details>
-                <summary>RH I. From a zero of ζ(<i>s</i>) to a prime sum</summary>
-                <p>How could a zero off the line lead to two incompatible bounds on the same tensor? Start with the weight (<i>p</i> − 1)/<i>p</i>². Compute the main term on (1, <i>q</i>] and illustrate the oscillation from a conjugate pair of zeros. Assuming RH fails, fix a sufficiently large prime <i>q</i> and quote Lemma 3.3 over ℚ. Explain why, at each scale, the same trimmed set of intervals must work for every required dilation. Use (2.4) to show there is room for ⌊√(log <i>m</i>)⌋ extra base-<i>q</i> digits.</p>
-                <p><em>No earlier talk is required. Assume the explicit formula for ζ(<i>s</i>).</em></p>
+                <summary>RH I. From prime sums to extra digits</summary>
+                <p>What does the Riemann hypothesis say about the distribution of primes? Introduce ζ(<i>s</i>) through its Euler product and state RH. We’ll take the following implication for granted. If RH fails, then for a sufficiently large fixed prime <i>q</i> we can choose intervals on which a weighted prime sum exceeds its main term, log <i>q</i>, simultaneously for a range of dilations. Why must the same intervals work for all of them?</p>
+                <p>Work out how this small excess allows us to keep <i>A</i> extra base-<i>q</i> digits. If we know <i>y</i> modulo <i>q</i><sup><i>m</i></sup>, how many integers in [0, <i>q</i><sup><i>m</i>+<i>A</i></sup>) could it be? The next talk asks how a tensor can distinguish those possibilities.</p>
+                <p><em>No previous talks or background in analytic number theory are required.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>analytic number theory, distribution of primes</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Riemann zeta function, distribution of primes, base-<i>q</i> digits</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=13">RH, Fig. 2.2</a> <span>· Locate the prime sum and the two bounds. Return to this diagram in Talk 13.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=8">RH, pp. 8–9</a> <span>· §2.3, (2.3)–(2.4) through the extra-digit calculation.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=20">RH, p. 20</a> <span>· Def. 3.2 and Lemma 3.3 over ℚ. Quote the simultaneous estimate (3.4).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=24">RH, p. 24</a> <span>· Just the cosine term for a conjugate pair. Take the isolation of the pair as given.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=13">RH, Fig. 2.2</a> <span>· Identify the two bounds on the same family of tensors. Only the arithmetic upper bound uses the excess of primes.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=8">RH, pp. 8–9</a> <span>· §2.3, (2.3)–(2.4). For fixed <i>q</i> and large <i>m</i>, check that <i>A</i> = ⌊√(log <i>m</i>)⌋ satisfies (<i>m</i> + <i>A</i>) log <i>q</i> &lt; <i>mS</i>. Count the possibilities for <i>y</i> at the start of §2.4.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=20">RH, p. 20</a> <span>· Quote Lemma 3.3 over ℚ. In (3.4), identify what stays fixed as the dilation varies. Skip the proof.</span></li>
                   </ul>
                 </div>
               </details>
@@ -448,7 +453,7 @@
         </div>
         <div>
           <dt>Riemann hypothesis <small>Talks 09–13</small></dt>
-          <dd><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>. For the construction behind Talk 11, see <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=87">Thm. 13.2</a> on a single digit and <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">Prop. 14.3</a> on their combined contribution. For the comparison and admissibility conditions, see Thm. 4.2, Lemma 4.3 and <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=35">Def. 5.3</a>. See §2.7 for independent digits, Part III for the arithmetic bound and Parts IV–VI for the construction.</dd>
+          <dd><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>. For the analytic background to Talk 09, see <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=24">p. 24</a> on the contribution of a conjugate pair of zeros. For the construction behind Talk 11, see <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=87">Thm. 13.2</a> on a single digit and <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">Prop. 14.3</a> on their combined contribution. For the comparison and admissibility conditions, see Thm. 4.2, Lemma 4.3 and <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=35">Def. 5.3</a>. See §2.7 for independent digits, Part III for the arithmetic bound and Parts IV–VI for the construction.</dd>
         </div>
         <div>
           <dt>Exercises</dt>
@@ -481,14 +486,14 @@
       </figcaption>
       <div class="talk-map">
         <a href="#jan-28" class="basics" style="grid-area:1/1"><b>01 <time datetime="2027-01-28">Jan 28</time></b>Tensor rank and multiplication</a>
-        <a href="#feb-04" class="basics" style="grid-area:3/1"><b>02 <time datetime="2027-02-04">Feb 4</time></b>What cut ranks miss</a>
+        <a href="#feb-04" class="basics" style="grid-area:3/1"><b>02 <time datetime="2027-02-04">Feb 4</time></b>The asymptotic spectrum</a>
         <a href="#feb-11" class="basics" style="grid-area:5/1"><b>03 <time datetime="2027-02-11">Feb 11</time></b>Adelic comparison</a>
         <a href="#feb-25" class="vojta" style="grid-area:7/1"><b>04 <time datetime="2027-02-25">Feb 25</time></b>Local recovery</a>
         <a href="#mar-04" class="vojta" style="grid-area:9/1"><b>05 <time datetime="2027-03-04">Mar 4</time></b>Vojta and <i>abc</i></a>
         <a href="#mar-18" class="periods" style="grid-area:7/3"><b>06 <time datetime="2027-03-18">Mar 18</time></b>The fixed line test</a>
         <a href="#mar-25" class="periods" style="grid-area:7/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>2π<i>i</i> and log 2</a>
         <a href="#apr-01" class="periods" style="grid-area:9/3"><b>08 <time datetime="2027-04-01">Apr 1</time></b>Elliptic periods</a>
-        <a href="#apr-08" class="rh" style="grid-area:1/3"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Zeros and prime sums</a>
+        <a href="#apr-08" class="rh" style="grid-area:1/3"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Prime sums and extra digits</a>
         <a href="#apr-15" class="rh" style="grid-area:3/3"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Sharing a digit</a>
         <a href="#apr-22" class="rh" style="grid-area:5/3"><b>11 <time datetime="2027-04-22">Apr 22</time></b>Carries and the lower bound</a>
         <a href="#apr-29" class="rh" style="grid-area:1/5"><b>12 <time datetime="2027-04-29">Apr 29</time></b>Dwork’s estimate</a>
@@ -512,7 +517,7 @@
     </figure>
   </main>
   <script>
-    document.querySelectorAll('#dependencies a, details a[href^="#"]').forEach(link => {
+    document.querySelectorAll('main a[href^="#"]').forEach(link => {
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         const talk = document.querySelector(link.hash + ' details');
