@@ -136,9 +136,11 @@ td.speaker { color: var(--muted); font: .9rem/1.5 var(--sans); }
 .map-key span + span::before, .across.background::before { border-top: 2px dashed var(--context); }
 .talk-map {
   --gap: clamp(1.25rem, 6vw, 3.35rem);
+  --bend: clamp(.78rem, 2.5vw, 1.35rem);
+  margin-inline-end: var(--bend);
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--gap) minmax(0, 1fr) var(--gap) minmax(0, 1fr);
-  grid-template-rows: auto var(--gap) auto var(--gap) auto var(--gap) auto;
+  grid-template-rows: auto var(--gap) auto var(--gap) auto var(--gap) auto var(--gap) auto;
 }
 .talk-map a {
   border: 1px solid var(--edge); background: var(--paper); color: var(--ink);
@@ -166,7 +168,7 @@ tr[id] { scroll-margin-top: .6rem; }
 @media screen and (max-width: 40rem) {
   .map-key { font-size: .78rem; gap: .4rem .85rem; }
   .map-key span::before { flex-basis: 1.5em; }
-  .talk-map a { padding: .38rem; font-size: clamp(.78rem, 3.55vw, 1rem); overflow-wrap: anywhere; hyphens: auto; }
+  .talk-map a { padding: .38rem; font-size: clamp(.78rem, 3.55vw, 1rem); overflow-wrap: anywhere; hyphens: manual; }
   .talk-map b { font-size: .74rem; }
   .talk-map b::before { content: none; }
   .talk-map p { font-size: .82rem; line-height: 1.23; }
@@ -229,7 +231,18 @@ tr[id] { scroll-margin-top: .6rem; }
 
 .down.background { color: var(--context); }
 .down.background::before { border-left: 2px dashed var(--context); }
-.talk-map { grid-template-rows: auto var(--gap) auto var(--gap) auto var(--gap) auto var(--gap) auto; }
+/* The independent prime sum criterion is used again in the final talk. */
+.talk-map .return-link {
+  position: relative; pointer-events: none; justify-self: end;
+  margin: 1.45rem calc(-1 * var(--bend)) 1.45rem 0;
+  width: calc(var(--bend) - 4px);
+  border: 2px solid var(--arrow); border-left: none;
+  border-radius: 0 .45rem .45rem 0;
+}
+.talk-map .return-link::after {
+  content: ""; position: absolute; left: -2px; bottom: -5px;
+  border: 4px solid transparent; border-left: 0; border-right: 7px solid var(--arrow);
+}
 .descending, .reverse { width: 133%; box-sizing: border-box; justify-self: center; transform: rotate(45deg); }
 .reverse { transform: rotate(135deg); }
 @media screen and (max-width: 40rem) {

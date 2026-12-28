@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="referrer" content="no-referrer">
   <title>Arithmetic Tensor Geometry and Its Applications · Number Theory Learning Seminar · Princeton, Spring 2027</title>
-  <link rel="stylesheet" href="seminar.css?v=13">
+  <link rel="stylesheet" href="seminar.css?v=14">
 </head>
 <body class="term">
   <header>
@@ -29,9 +29,10 @@
     <p>We’ll study how a product formula for tensors bounds these losses in terms of height.
       We’ll see how this enters Vojta’s inequality and the <i>abc</i> conjecture.
       We’ll then study algebraic independence, first for 2π<i>i</i> and log 2 and then for the
-      periods and quasiperiods of a non-CM elliptic curve. The final five talks focus on
-      the Riemann hypothesis for ζ(<i>s</i>). How can a zero off the critical line lead to
-      incompatible estimates for the same family of tensors?</p>
+      periods and quasiperiods of a non-CM elliptic curve. The final five talks follow
+      <a href="https://hexagonmath.org/pdf/2612.04488v2">Siyuan Zhuang’s version of the tensor proof</a>
+      of the Riemann hypothesis for ζ(<i>s</i>). How can the cost of reading a binary digit
+      put a bound on a sum over primes?</p>
 
     <p>Even with a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formal proof in Lean</a>,
       it can be hard to see why an argument works. By bringing together people who know
@@ -50,7 +51,7 @@
       <dd><a href="https://hpeng3538.github.io/">Hao Peng</a> and
         <a href="https://www.math.princeton.edu/people/shou-wu-zhang">Shou-Wu Zhang</a></dd>
       <dt>Meetings</dt>
-      <dd>Thursdays, 60 minutes. Time and place to be announced.</dd>
+      <dd>70 minutes. Day, time and location to be confirmed.</dd>
       <dt>Format</dt>
       <dd>There will be no Zoom sessions, and talks will not be recorded.
         If you’d like a transcript, please ask the speaker whether one is available.</dd>
@@ -61,7 +62,7 @@
 
     <section aria-labelledby="schedule">
       <h2 id="schedule">Tentative schedule</h2>
-      <p class="prep-key" id="prep-key">Open a title for the abstract, prerequisites, keywords and suggested reading. See <a href="#dependencies">how the talks fit together</a>.</p>
+      <p class="prep-key" id="prep-key">Dates assume a Thursday meeting and may change. Open a title for the abstract, prerequisites, keywords and suggested reading. See <a href="#dependencies">how the talks fit together</a>.</p>
       <table aria-labelledby="schedule" aria-describedby="prep-key">
         <thead>
           <tr>
@@ -111,7 +112,9 @@
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">ATG, pp. 1–3</a> <span>· §1.1 and the two tensors at the bottom of p. 3. Take <i>d</i> = 28. Skip the stability estimate.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Start with the definition of a spectral point. Explain how it behaves under restriction, direct sum and tensor product, then use (3.2).</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Use Fig. 1. Quote Thm. 1.1(1)–(2) for the plane. The three-point argument below is an alternative for this example.</span></li>
+                    <li><a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-27-diary-02.html">Baitian Li, §§1–2</a> <span>· Read through the statement of Lemma 1 and then Definition 2. Why can adding a new point change how direct sums behave?</span></li>
                     <li><a href="https://www.math.ias.edu/~avi/PUBLICATIONS/WigdersonZu_Final_Draft_Oct2023.pdf#page=121">Wigderson–Zuiddam, p. 121</a> <span>· Optional. Use Thm. 12.24 for the triangle and the paragraph after Cor. 12.26. A single spectral point realizes (2/3, 2/3, 2/3) on the three binary wires after taking base-two logarithms. Take the barycenter of the three cut vectors.</span></li>
+                    <li><a href="https://arxiv.org/pdf/2612.34058v1#page=14">Bryant–Tupper, §5</a> <span>· Optional. Theorem 5 connects the three-point calculation with the matrix multiplication exponent.</span></li>
                   </ul>
                 </div>
               </details>
@@ -133,6 +136,7 @@
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· §A1 through the diagonal example. Quote Thm. A.1(1)–(3). Recover the scalar product formula first. Keep one geometric functional <i>H</i> for all places and parameters.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Derive (5.1) by folding blocks. Check this at a finite place and compare (5.2) with Thm. A.1.</span></li>
+                    <li><a href="https://rh-polymath.zulipchat.com/#narrow/channel/665185-Arithmetic-tensor-geometry/topic/F_q.5BT.5D-analogues/near/653695352">Nelson and Sawin on 𝔽<sub><i>q</i></sub>[<i>T</i>]</a> <span>· Optional. Use the block matrix for <i>k</i> = 4 to see how a gap in the coefficients bounds the rank of a single coefficient.</span></li>
                   </ul>
                 </div>
               </details>
@@ -269,17 +273,16 @@
             <th scope="row"><time datetime="2027-04-08">Apr 8</time></th>
             <td>
               <details>
-                <summary>RH I. From prime sums to extra digits</summary>
-                <p>What does the Riemann hypothesis say about the distribution of primes? Introduce ζ(<i>s</i>) through its Euler product and state RH. We’ll take the following implication for granted. If RH fails, then for a sufficiently large fixed prime <i>q</i> we can choose intervals on which a weighted prime sum exceeds its main term, log <i>q</i>, simultaneously for a range of dilations. Why must the same intervals work for all of them?</p>
-                <p>Work out how this small excess allows us to keep <i>A</i> extra base-<i>q</i> digits. If we know <i>y</i> modulo <i>q</i><sup><i>m</i></sup>, how many integers in [0, <i>q</i><sup><i>m</i>+<i>A</i></sup>) could it be? The next talk asks how a tensor can distinguish those possibilities.</p>
+                <summary>RH I. A prime sum criterion for the Riemann hypothesis</summary>
+                <p>What can a moving sum over primes tell us about the zeros of ζ(<i>s</i>)? Starting with the Euler product, we’ll introduce RH and the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>². Split (1, 2] into smaller intervals and rescale each by a power of two. In an example with two choices of shifts, find one dilation that works for both. Why does the argument about zeros need a common dilation?</p>
                 <p><em>No previous talks or background in analytic number theory are required.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Riemann zeta function, distribution of primes, base-<i>q</i> digits</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Riemann zeta function, distribution of primes, logarithmic measure</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=13">RH, Fig. 2.2</a> <span>· Identify the two bounds on the same family of tensors. Only the arithmetic upper bound uses the excess of primes.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=8">RH, pp. 8–9</a> <span>· §2.3, (2.3)–(2.4). For fixed <i>q</i> and large <i>m</i>, check that <i>A</i> = ⌊√(log <i>m</i>)⌋ satisfies (<i>m</i> + <i>A</i>) log <i>q</i> &lt; <i>mS</i>. Count the possibilities for <i>y</i> at the start of §2.4.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=20">RH, p. 20</a> <span>· Quote Lemma 3.3 over ℚ. In (3.4), identify what stays fixed as the dilation varies. Skip the proof.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=5">Zhuang v2, pp. 5–8</a> <span>· Read the outline and §1.2 through Theorem 2 and Example 3. Distinguish the shifts of individual intervals from the common dilation.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Work out Example 92 at <i>s</i> = 3/2. Bound the length of the union of the exceptional sets. Quote the deduction of RH from Theorem 2 in §17.</span></li>
+                    <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-line-one">Nelson, ERH Part V</a> <span>· Optional. See how the arithmetic bound works in a simpler setting on the line Re <i>s</i> = 1.</span></li>
                   </ul>
                 </div>
               </details>
@@ -292,16 +295,16 @@
             <th scope="row"><time datetime="2027-04-15">Apr 15</time></th>
             <td>
               <details>
-                <summary>RH II. When does one more digit count?</summary>
-                <p>Let <i>u</i>, <i>v</i> and <i>b</i> vary independently over {0, 1} and put <i>y</i> = <i>u</i> + 2<i>v</i>. If we know (<i>u</i>, <i>c</i>), what does <i>y</i> still tell us? Compare <i>c</i> = <i>v</i> with <i>c</i> = <i>v</i> − <i>b</i> mod 2. What changes if we also reveal <i>b</i>? Pass from the rank table to the excess per output <i>e</i>(<i>T</i>). Split a bit into three shares and explain why we subtract the cost of reading zero.</p>
-                <p><em>Use <a href="#feb-11">Talk 03</a> for the geometric functional. We’ll quote the residue-field comparison. Only the notation for the intervals and extra digits in <a href="#apr-08">Talk 09</a> is needed here.</em></p>
+                <summary>RH II. Reading a binary digit from a coefficient table</summary>
+                <p>The integers 5 and 7 agree modulo two. How can a table of polynomial coefficients still distinguish them? First evaluate the binomial polynomial <i>y</i>(<i>y</i> − 1)/2 at each integer, then reduce modulo two. In a two-copy example we’ll recover a bit while retaining the original shared index. We’ll also see why the cost can change when the order of the bits is known at a different point.</p>
+                <p><em>Use the local maps and shared indices from <a href="#feb-04">Talk 02</a>. This talk is independent of the prime sum criterion.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>tensor complexity, secret sharing</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>integer-valued polynomials, finite fields, tensor restriction</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=9">RH, pp. 9–11</a> <span>· §2.4. Count distinct labels in (2.5) to get ranks 2, 4, 4 and 2, 4, 8. Explain why it matters where the summands are held.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=12">RH, pp. 12–13</a> <span>· Read (2.7) and Fig. 2.2, then the two examples on <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=15">p. 15</a> through the paragraph after (2.9). Check that <i>w</i> mod 4 records exactly (<i>u</i>, <i>c</i>).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=39">RH, pp. 39–40</a> <span>· Def. 6.2 with three shares. Use the normalization and the statement of Thm. 6.3.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–117</a> <span>· Use (144)–(145) for the binary digits. Go straight to Example 74 and compute the slice for (5, 7).</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=58">Zhuang, p. 58</a> <span>· In Example 40, fix the two degree totals. Which bit of the column index recovers the row, and which gives the new label?</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=52">Zhuang, pp. 52–53</a> <span>· Compare a fixed word with a variable word in Example 36. Quote Proposition 38 for the cost of recording the permuted word.</span></li>
                   </ul>
                 </div>
               </details>
@@ -314,17 +317,15 @@
             <th scope="row"><time datetime="2027-04-22">Apr 22</time></th>
             <td>
               <details>
-                <summary>RH III. Why carries do not erase the extra digits</summary>
-                <p>Fix the high digits of <i>y</i> in (2.10). At the first new position, how does a carry from the lower digits affect what we learn about the independent digit <i>o</i><sub><i>m</i></sub>? Work out one binary example. Prove Lemma 14.2 by revealing the carry at a small scale, using convexity to pass to full scale and removing the auxiliary information. Track the two resulting losses in the geometric lower bound.</p>
-                <p><em>Use the three shares and the normalized increment from <a href="#apr-15">Talk 10</a>. We’ll quote the one-digit construction and the admissibility of the family. The geometric bound uses no excess of primes.</em></p>
+                <summary>RH III. Where to read the extra digits</summary>
+                <p>Where does geometry enter the lower bound? We’ll trace a carry in a binary sum and see why later summands leave the earlier bits unchanged. Taking the cost estimate for one update as given, we’ll use the half-perimeter of a triangle to compute the gain from reading the extra digits at <i>D</i>/16, one sixteenth of the way to the destination <i>D</i>. What happens to this estimate if we read them at the origin?</p>
+                <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the digit recovery problem from <a href="#apr-15">Talk 10</a>. Keep both expressions for the output and the recorded quotient for the next talk.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>asymptotic tensor theory, convex analysis</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>binary expansions, carries, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=15">RH, p. 15</a> <span>· “Keeping the extra digits independent.” Follow the first digit in (2.10).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=40">RH, p. 40</a> <span>· Thm. 6.3. Use convexity, nonnegativity and the upper bound for changing the profile.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">RH, pp. 91–92</a> <span>· Read Lemma 14.2 and its proof. In §14.3 locate the two losses in (14.6).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=36">RH, pp. 36–37</a> <span>· Quote Thm. 5.6. Use only the three types of conditions in <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=35">Def. 5.3</a>.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">Zhuang, pp. 71–74</a> <span>· Follow (69) in Example 51. Quote Theorem 52, especially (71), and Proposition 54. Skip the construction in §§10.2–10.6.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· In §10.7, derive (114) and use it in Proposition 64. Account for the high bits and the extra bits separately to obtain the margin in (116).</span></li>
                   </ul>
                 </div>
               </details>
@@ -337,16 +338,15 @@
             <th scope="row"><time datetime="2027-04-29">Apr 29</time></th>
             <td>
               <details>
-                <summary>RH IV. Dwork’s splitting function and the prime weight</summary>
-                <p>Why does the weight (<i>p</i> − 1)/<i>p</i>² occur? Choose π with π<sup><i>p</i>−1</sup> = −<i>p</i>. Show that the coefficient of <i>Z</i><sup><i>k</i></sup> in exp(π(<i>Z</i> − <i>Z</i><sup><i>p</i></sup>)) has valuation at least <i>k</i>(<i>p</i> − 1)/<i>p</i>². Use the integral product for the Artin–Hasse exponential, then explain how the local savings add up in the prime sum.</p>
-                <p><em>Return to the weighted sum of <a href="#apr-08">Talk 09</a>. The calculation itself only needs <i>p</i>-adic valuations and formal power series.</em></p>
+                <summary>RH IV. Prime divisibility at two sites</summary>
+                <p>Suppose an integer is the sum of two terms held at different sites. How can we use Fermat’s congruence by changing indices separately at each site? We’ll prove the divisibility estimate for a polynomial remainder, work out the two changes at <i>p</i> = 3 and use two expressions for the same output to prove a multiplicity bound.</p>
+                <p><em>Use the coefficient indices from <a href="#apr-15">Talk 10</a> and the two expressions for the output from <a href="#apr-22">Talk 11</a>. The prime weight comes from <a href="#apr-08">Talk 09</a>.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span><i>p</i>-adic analysis, Dwork theory</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Frobenius, polynomial congruences, <i>p</i>-adic valuations</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=13">RH, pp. 13–14</a> <span>· §2.6, the paragraph on multiplicity at a prime.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=66">RH, p. 66</a> <span>· §9.2.3, the “Frobenius” calculation through the estimate for the factors with <i>j</i> ≥ 2.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=63">RH, p. 63</a> <span>· Thm. 9.2. Quote only the saving per tag described in §2.6. Skip the proof of the pressure inequality.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=96">Zhuang, pp. 96–99</a> <span>· Prove Lemma 65. Use (119) to work through Example 66, including the inverse changes of indices. Quote Theorem 67.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=102">Zhuang, p. 102</a> <span>· Take Theorem 68 as given. Prove <a href="https://hexagonmath.org/pdf/2612.04488v2#page=105">Corollary 69 on p. 105</a> by considering the two half-planes separately. Quote Lemma 70.</span></li>
                   </ul>
                 </div>
               </details>
@@ -359,21 +359,23 @@
             <th scope="row"><time datetime="2027-05-06">May 6</time></th>
             <td>
               <details>
-                <summary>RH V. The arithmetic upper bound and the deduction of RH</summary>
-                <p>In the expansion of a single translated power, compare the saving from the prime sum with the size of a binomial coefficient. Why must interpolation come before reduction? State the arithmetic upper bound for every admissible family. Apply it to the family furnished by the geometric construction, keeping the same data and functionals throughout, to deduce RH for ζ(<i>s</i>).</p>
-                <p><em>Combine the prime estimate of <a href="#apr-08">Talk 09</a>, the geometric lower bound of <a href="#apr-22">Talk 11</a> and the local saving discussed in <a href="#apr-29">Talk 12</a>.</em></p>
+                <summary>RH V. Two bounds on the same tables and the deduction of RH</summary>
+                <p>Suppose the dilations that fail the prime sum test have too large a logarithmic measure. We’ll use a weighted binomial sum to see how divisibility gives an upper bound on the cost of every table in a finite list. Digit recovery gives a lower bound for at least one table. Why must we fix the list before choosing how to measure cost? We’ll combine the bounds to prove Theorem 2 and return to RH.</p>
+                <p><em>Combine the geometric lower bound from <a href="#apr-22">Talk 11</a> with the local savings from <a href="#apr-29">Talk 12</a>. Use the analytic implication from <a href="#apr-08">Talk 09</a> to finish.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>arithmetic tensor geometry, analytic number theory</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>product formula, tensor heights, prime sums</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=13">RH, pp. 13–14</a> <span>· (2.8), the single-power calculation and “Recovering the outputs.”</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=36">RH, pp. 36–37</a> <span>· §5.4. Put Thms. 5.5 and 5.6 side by side on Fig. 2.2. Which bound holds for every admissible family? When are <i>H</i> and <i>J</i> fixed?</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Recall the product inequality (41) for one integer tensor at several primes.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=107">Zhuang, pp. 107–109</a> <span>· In Theorem 71, focus on the weighted sum of absolute values leading to (130). Quote the interval estimates in §13.2.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=116">Zhuang, p. 116</a> <span>· Use (148)–(149). Take <a href="https://hexagonmath.org/pdf/2612.04488v2#page=118">(151)–(152) on pp. 118–119</a> as given. In §14.2, compare (153) with the upper bound using the same prices for every table.</span></li>
+                    <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">Nelson, ZH 33</a> <span>· Optional. Theorem 33.3.3 separates the two estimates from the final contradiction.</span></li>
                   </ul>
                 </div>
               </details>
             </td>
             <td class="speaker">TBA</td>
-            <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
+            <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 5 out of 5">★★★★★</span></td>
           </tr>
           <tr class="break">
             <td class="talk-no"></td>
@@ -428,6 +430,8 @@
           <dd>
             <ul>
               <li>David Bryant and Paul Tupper, <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf#page=6">slides 6–11</a> on matrix rank, tensor restriction and spectral points, and <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf#page=14">slides 14–15</a> on mean width</li>
+              <li>Baitian Li, <a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-27-diary-02.html">What is a spectral space?</a> See §4 for Zuiddam’s proof of the interpolation lemma.</li>
+              <li>David Bryant and Paul Tupper, <a href="https://arxiv.org/abs/2612.34058">Euclidean Tensor Geometry and Diversity Theory</a>, §5 on the three-point formula for the matrix multiplication exponent</li>
               <li>Pengbin Feng, <a href="https://arxiv.org/abs/2612.21913">Arithmetic Tensor Geometry and the Cost of Sharing Information</a></li>
               <li>G.R.H. Polymath, <a href="https://rh-polymath.zulipchat.com/#narrow/channel/665187-overall-structure-.28AST.29">discussion of the tensor proof</a> and <a href="https://rh-polymath.zulipchat.com/#narrow/channel/665188-background-.28AST.29/topic/Asymptotic.20spectra.3A.20theory.20applications.20and.20extensions/near/649978174">Will Sawin’s reading suggestion on spectral points</a></li>
             </ul>
@@ -453,22 +457,39 @@
         </div>
         <div>
           <dt>Riemann hypothesis <small>Talks 09–13</small></dt>
-          <dd><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>. For the analytic background to Talk 09, see <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=24">p. 24</a> on the contribution of a conjugate pair of zeros. For the construction behind Talk 11, see <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=87">Thm. 13.2</a> on a single digit and <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">Prop. 14.3</a> on their combined contribution. For the comparison and admissibility conditions, see Thm. 4.2, Lemma 4.3 and <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=35">Def. 5.3</a>. See §2.7 for independent digits, Part III for the arithmetic bound and Parts IV–VI for the construction.</dd>
+          <dd>
+            <ul>
+              <li>Siyuan Zhuang, <a href="https://hexagonmath.org/pdf/2612.04488v2">A constructive bound for weighted prime sums in the tensor proof of the Riemann hypothesis</a> (v2). Use this edition for the Zhuang references in Talks 09–13. See the <a href="https://hexagonmath.org/pdf/2612.04488v2#page=6">proof outline</a> and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=162">theorem dependencies</a>.</li>
+              <li>Zhuang’s <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/READING.md">reading guide</a>, <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/EXAMPLES.md">worked examples</a> and <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/CORRESPONDENCE.md">guide to the Lean formalization</a></li>
+              <li>For Talk 10, <a href="https://hexagonmath.org/pdf/2612.04488v2#page=11">Example 6</a> illustrates why interpolation precedes reduction using 5, 7 and 11. For the cost of one binary update in Talk 11, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=92">§10.6, pp. 92–94</a>. For the passage from prime sums to zeros in Talk 09, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=153">§17</a>, especially Lemma 96 and Theorem 97.</li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>Exercises</dt>
           <dd>
             <ul>
-              <li>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/index.html">GRH and more via exercises</a></li>
-              <li>For the <a href="https://ultronozm.github.io/grh-workbook/erh.html">ERH workbook</a>, see <a href="https://ultronozm.github.io/grh-workbook/20261214T010000--one-determinant-for-all-primes__workbook.html">W1 on the Vandermonde determinant</a> and <a href="https://ultronozm.github.io/grh-workbook/20261215T060000--the-proof-from-four-statements__workbook.html">ERH 7 on the proof from four statements</a>.</li>
-              <li>For Talks 02, 11 and 12, try <a href="https://ultronozm.github.io/grh-workbook/20261214T020000--three-wires-or-one-label__workbook.html">§W2.3</a> on the 28 versus 27 example, <a href="https://ultronozm.github.io/grh-workbook/20261219T030000--a-digit-read-after-a-carry__workbook.html">ERH §36.1</a> on a single carry and <a href="https://ultronozm.github.io/grh-workbook/20261217T140000--dwork-s-slope__workbook.html">ERH §§25.3–25.4</a> on Dwork’s coefficient bound.</li>
+              <li>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/erh.html">ERH via exercises</a>. Start with <a href="https://ultronozm.github.io/grh-workbook/tag/E222.html">X1 on the Vandermonde determinant</a> or <a href="https://ultronozm.github.io/grh-workbook/tag/E23E.html">§X2.3 on the 28 versus 27 example</a>.</li>
+              <li>For Zhuang’s proof, see <a href="https://ultronozm.github.io/grh-workbook/20270120T010000--the-riemann-hypothesis-from-a-test-on-primes__workbook.html">ZH 1 on the prime test</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">ZH 33 on the two bounds</a> and <a href="https://ultronozm.github.io/grh-workbook/20270122T060000--fermat-s-congruence-after-two-local-changes-of-indices__workbook.html">ZH 36 on Fermat’s congruence</a>.</li>
             </ul>
           </dd>
         </div>
         <div>
+          <dt>Original argument <small>Optional comparison</small></dt>
+          <dd>
+            <ul>
+              <li>OpenAI, <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>. Compare the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">carry argument in Lemma 14.2</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=66">Dwork calculation in §9.2.3</a> with Talks 11 and 12.</li>
+              <li>See Nelson’s <a href="https://ultronozm.github.io/grh-workbook/20261215T060000--the-proof-from-four-statements__workbook.html">overview of the original proof</a> and his exercises on <a href="https://ultronozm.github.io/grh-workbook/tag/E28H.html">the rank table in Problems 4.4.2–4.4.3</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/E369.html">a single carry in §40.1</a> and <a href="https://ultronozm.github.io/grh-workbook/20261217T140000--dwork-s-slope__workbook.html">Dwork’s estimate in §§25.3–25.4</a>.</li>
+            </ul>
+          </dd>
+        </div>
+        <div id="other-applications">
           <dt>Other applications</dt>
           <dd>
             <ul>
+              <li id="bsd"><strong>Birch and Swinnerton-Dyer.</strong> For elliptic curves over ℚ, compare the <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">rank equality</a> with the <a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">leading coefficient formula</a>. For the tensor input, see “The adelic bound from modular comparison” in the paper on <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers</a>, which uses ATG Theorem 5.8.</li>
+              <li>For abelian varieties over number fields, see <a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf">finiteness of Tate–Shafarevich groups</a>, <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf">Synthetic arithmetic cohomology I</a> (Parts III and V on tensor methods), the <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf">volume calculation in IV</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf">full BSD formula</a>. See also <a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf">Artin twists and equivariant BSD</a>.</li>
+              <li>Over global function fields, the <a href="https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf">Tate conjecture for divisors</a> leads to BSD. The proof sketch explains how a counterexample would violate a communication lower bound.</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">Algebraic independence of odd zeta values</a></li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">Beal’s conjecture and primes of order three</a></li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf">Effective Zilber–Pink for mixed Shimura varieties</a></li>
@@ -493,26 +514,30 @@
         <a href="#mar-18" class="periods" style="grid-area:7/3"><b>06 <time datetime="2027-03-18">Mar 18</time></b>The fixed line test</a>
         <a href="#mar-25" class="periods" style="grid-area:7/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>2π<i>i</i> and log 2</a>
         <a href="#apr-01" class="periods" style="grid-area:9/3"><b>08 <time datetime="2027-04-01">Apr 1</time></b>Elliptic periods</a>
-        <a href="#apr-08" class="rh" style="grid-area:1/3"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Prime sums and extra digits</a>
-        <a href="#apr-15" class="rh" style="grid-area:3/3"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Sharing a digit</a>
-        <a href="#apr-22" class="rh" style="grid-area:5/3"><b>11 <time datetime="2027-04-22">Apr 22</time></b>Carries and the lower bound</a>
-        <a href="#apr-29" class="rh" style="grid-area:1/5"><b>12 <time datetime="2027-04-29">Apr 29</time></b>Dwork’s estimate</a>
-        <a href="#may-06" class="rh" style="grid-area:5/5"><b>13 <time datetime="2027-05-06">May 6</time></b>The two bounds for RH</a>
-        <span class="down" style="grid-area:2/1" aria-hidden="true"></span>
-        <span class="down" style="grid-area:4/1" aria-hidden="true"></span>
-        <span class="down" style="grid-area:6/1" aria-hidden="true"></span>
-        <span class="down" style="grid-area:8/1" aria-hidden="true"></span>
-        <span class="across background descending" style="grid-area:6/2" aria-hidden="true"></span>
-        <span class="across" style="grid-area:7/4" aria-hidden="true"></span>
-        <span class="down" style="grid-area:8/3" aria-hidden="true"></span>
-        <span class="across background reverse" style="grid-area:8/4" aria-hidden="true"></span>
-        <span class="across diagonal" style="grid-area:4/2" aria-hidden="true"></span>
-        <span class="across" style="grid-area:1/4" aria-hidden="true"></span>
-        <span class="down background" style="grid-area:2/3" aria-hidden="true"></span>
-        <span class="down" style="grid-area:4/3" aria-hidden="true"></span>
-        <span class="down" style="grid-area:2/5/5/6" aria-hidden="true"></span>
-        <span class="across" style="grid-area:5/4" aria-hidden="true"></span>
-        <p style="grid-area:9/5">Talk 13 uses the same data from Talk 09 on both sides of the comparison.</p>
+        <a href="#apr-08" class="rh" style="grid-area:1/5"><b>09 <time datetime="2027-04-08">Apr 8</time></b>A prime sum criterion</a>
+        <a href="#apr-15" class="rh" style="grid-area:3/3"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Reading a binary digit</a>
+        <a href="#apr-22" class="rh" style="grid-area:5/3"><b>11 <time datetime="2027-04-22">Apr 22</time></b>The geometric lower bound</a>
+        <a href="#apr-29" class="rh" style="grid-area:3/5"><b>12 <time datetime="2027-04-29">Apr 29</time></b>Divisibility at two sites</a>
+        <a href="#may-06" class="rh" style="grid-area:5/5"><b>13 <time datetime="2027-05-06">May 6</time></b>Comparing the two bounds</a>
+        <span class="down" data-edge="01-02" style="grid-area:2/1" aria-hidden="true"></span>
+        <span class="down" data-edge="02-03" style="grid-area:4/1" aria-hidden="true"></span>
+        <span class="down" data-edge="03-04" style="grid-area:6/1" aria-hidden="true"></span>
+        <span class="down" data-edge="04-05" style="grid-area:8/1" aria-hidden="true"></span>
+        <span class="across background descending" data-edge="03-06" style="grid-area:6/2" aria-hidden="true"></span>
+        <span class="across" data-edge="06-07" style="grid-area:7/4" aria-hidden="true"></span>
+        <span class="down" data-edge="06-08" style="grid-area:8/3" aria-hidden="true"></span>
+        <span class="across background reverse" data-edge="07-08" style="grid-area:8/4" aria-hidden="true"></span>
+        <span class="across" data-edge="02-10" style="grid-area:3/2" aria-hidden="true"></span>
+        <span class="across descending" data-edge="02-11" style="grid-area:4/2" aria-hidden="true"></span>
+        <span class="down" data-edge="10-11" style="grid-area:4/3" aria-hidden="true"></span>
+        <span class="across" data-edge="10-12" style="grid-area:3/4" aria-hidden="true"></span>
+        <span class="across diagonal" data-edge="11-12" style="grid-area:4/4" aria-hidden="true"></span>
+        <span class="down background" data-edge="09-12" style="grid-area:2/5" aria-hidden="true"></span>
+        <span class="across" data-edge="11-13" style="grid-area:5/4" aria-hidden="true"></span>
+        <span class="down" data-edge="12-13" style="grid-area:4/5" aria-hidden="true"></span>
+        <span class="return-link" data-edge="09-13" style="grid-area:1/5/6/6" aria-hidden="true"></span>
+        <p style="grid-area:1/3">Start with Talk 09 for prime sums or Talk 10 for the tensor argument.</p>
+        <p style="grid-area:9/5">Talk 13 uses one list of tables and the same prices for both bounds.</p>
       </div>
     </figure>
   </main>
