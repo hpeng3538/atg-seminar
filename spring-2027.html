@@ -83,7 +83,7 @@
                 <p>How many scalar multiplications does it take to multiply two 2 × 2 matrices? We’ll write the usual eight products as a tensor, group the factors at each point and make a cut of rank four. We’ll use this example to define tensor products, direct sums and restrictions, then show why a bilinear algorithm with <i>r</i> products is equivalent to a restriction of coordinatewise multiplication in dimension <i>r</i>.</p>
                 <p><em>We’ll start from basic linear algebra. No background in tensor theory or algorithms is assumed.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>algebraic complexity theory, fast matrix multiplication</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Algebraic complexity theory, fast matrix multiplication</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2">Arithmetic tensor geometry (ATG), p. 2</a> <span>· §1.1, the conventions for grouping, restrictions and direct sums.</span></li>
@@ -106,7 +106,7 @@
                 <p>All three flattenings of the little Coppersmith–Winograd tensor in our example have rank 28. Can we obtain a diagonal tensor of dimension 28 by restriction? We’ll introduce Strassen’s asymptotic spectrum and place the three factors at the vertices of an equilateral triangle. Comparing the cost of a bit shared by two vertices with that of a bit shared by all three, we’ll use a single spectral point to bound the dimension by 27.</p>
                 <p><em><a href="#jan-28">Talk 01</a> supplies the cuts, direct sums and restrictions. We’ll use base-two logarithms in this talk.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>asymptotic tensor theory, convex geometry</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">ATG, pp. 1–3</a> <span>· §1.1 and the two tensors at the bottom of p. 3. Take <i>d</i> = 28. Skip the stability estimate.</span></li>
@@ -131,7 +131,7 @@
                 <p>A matrix with rows (1, 8) and (8, −1) has determinant −65. Its rank drops modulo 5 and 13. How much information does rank alone lose? For diag(1, <i>p</i><sup><i>m</i></sup>), the local gap detects <i>m</i> even though the rank modulo <i>p</i> is always one for <i>m</i> ≥ 1. We’ll see how adelic comparison bounds the sum of weighted expected gaps for tensors by a single height estimate.</p>
                 <p><em>Use the direct sum rule from <a href="#feb-04">Talk 02</a>. From here through the number theory talks, logarithms are natural.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>height theory, arithmetic tensor geometry</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Height theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· §A1 through the diagonal example. Quote Thm. A.1(1)–(3). Recover the scalar product formula first. Keep one geometric functional <i>H</i> for all places and parameters.</span></li>
@@ -158,7 +158,7 @@
                 <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Can we recover it modulo 5 and modulo 13? We’ll use the two recovery maps to motivate the case of a missing block at one point of a tensor. Showing that the error itself comes from a restriction will let us prove the entropy bound (5.3) and estimate the loss on tensor powers.</p>
                 <p><em><a href="#feb-11">Talk 03</a> supplies the finite-place sum rule and the height bound. The local recovery map may vary with the prime.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>arithmetic tensor geometry, information theory</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Information theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· In the proof of Lemma 5.1, locate the restriction that gives the error. Use the author’s choice of <i>z</i> in the final step to obtain (5.3).</span></li>
@@ -207,7 +207,7 @@
                 <p>How can a bound on the mean order of a filtration rule out an algebraic relation among periods? We’ll start with the images of one subgroup of (ℤ/2<sup><i>j</i></sup>ℤ)² under <i>x</i> and <i>x</i> + 2<i>y</i>. At a number field point, we’ll take the mean order bound as given. If an algebraic line lay in the kernel of a row satisfying the spanning condition, we could give it an arbitrarily high filtration index. The resulting contradiction gives the fixed line test.</p>
                 <p><em><a href="#feb-11">Talk 03</a> gives background on adelic comparison. We’ll state the spanning hypothesis needed in Talks 07 and 08.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>periods, filtrations, Galois representations</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Periods, Galois representations, transcendence theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=2">Periods, pp. 2–3</a> <span>· Read “Mean orders of vanishing” and the paragraph on arithmetic tensor geometry. Why must both projections use the same subgroup?</span></li>
@@ -229,7 +229,7 @@
                 <p>How can the fixed line test rule out a polynomial relation between 2π<i>i</i> and log 2? Integrating <i>dz</i>/<i>z</i> around 0 and from 1 to 2 gives the period matrix. We’ll turn a quadratic relation into a linear one among six monomials. For any bounded degree, Kummer theory and Zariski density will show why the Galois translates of evaluation at (1, 0) span the dual on the affine group of the line.</p>
                 <p><em>Use the fixed line test from <a href="#mar-18">Talk 06</a>. We’ll need the spanning condition after every finite extension of the base field.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>transcendence theory, Kummer theory</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Transcendence theory, Kummer theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=9">Schanuel, pp. 9–10</a> <span>· Loop and path matrix in §3.1, action on roots in §3.2 and Lemma 3.1 (statement only).</span></li>
@@ -251,7 +251,7 @@
                 <p>For <i>y</i>² = <i>x</i>³ − <i>x</i> + 1, we’ll compute the <i>j</i>-invariant and write down the period matrix. Why does the Legendre relation leave room for algebraic independence of all four entries? We’ll quote Serre’s open image theorem and apply the fixed line test to polynomials in the four matrix entries, using evaluation at the identity.</p>
                 <p><em>Apply the fixed line test from <a href="#mar-18">Talk 06</a>. The passage from polynomial relations to a linear test in <a href="#mar-25">Talk 07</a> is a useful model.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>elliptic curves, ℓ-adic Galois representations</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elliptic curves, ℓ-adic Galois representations</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=1">Periods, pp. 1–2</a> <span>· Read the comparison convention and the non-CM example.</span></li>
@@ -273,7 +273,7 @@
                 <p>What can a moving sum over primes tell us about the zeros of ζ(<i>s</i>)? Starting from the Euler product, we’ll introduce RH, split (1, 2] into intervals and shift each by a power of two. We’ll find a single dilation that works for two choices of shifts. When a dilation fails the test, how much larger is the weighted prime sum, counted with multiplicity <i>m</i>, than the logarithmic height of an integer written in <i>m</i> + <i>a</i> bits?</p>
                 <p><em>No prior talks or background in analytic number theory are required. We’ll take the multiplicity as given and return to the comparison in Talk 13.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Riemann zeta function, weighted prime sums, logarithmic measure, heights</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, height theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=5">Zhuang v2, pp. 5–8</a> <span>· Read §1.2 through Theorem 2 and Example 3. Explain the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>² and distinguish the individual shifts from the common dilation.</span></li>
@@ -296,7 +296,7 @@
                 <p>A change in one summand turns the corrected binary sum 22 into 30. Which bit changes, and why do the lower bits stay fixed? In the same example the output remainders are 7 and 5. They agree modulo two, but evaluating <i>y</i>(<i>y</i> − 1)/2 before reducing modulo two distinguishes them. We’ll use two copies of a coefficient table to read a bit of the remainder while keeping the original shared index.</p>
                 <p><em>Use the local maps and shared indices from <a href="#feb-04">Talk 02</a>. This talk is independent of the prime sum criterion.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>binary carries, integer-valued polynomials, tensor restriction</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elementary number theory, algebraic complexity theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=73">Zhuang, p. 73</a> <span>· In Example 51, compute both corrected sums and trace the carry into bit 3. Keep the two remainders 7 and 5 for Example 74. Leave the geometry to Talk 11.</span></li>
@@ -318,7 +318,7 @@
                 <p>Where should we read the extra digits? We’ll write the same output in two ways and cancel the matching low bits. The half-perimeter of a triangle then bounds the cost of copying the remaining bits to <i>D</i>. Comparing the origin with <i>D</i>/16 gives a saving of (log 2)/32 per extra bit in this estimate, before the cost of recording the quotient and the other errors.</p>
                 <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the carry calculation from <a href="#apr-15">Talk 10</a>. Talk 12 needs the two formulas for the output. Talk 13 needs the geometric lower bound.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>convex geometry, half-perimeter, tensor restriction</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">Zhuang, pp. 71–74</a> <span>· Locate the two sums in (65) and recall Example 51. Quote the single-step estimate (71) in Theorem 52 and the recovery rule in Proposition 54. Skip §§10.2–10.6.</span></li>
@@ -339,7 +339,7 @@
                 <p>How can we apply Fermat’s congruence when two different sites hold the summands of an integer? We’ll prove a divisibility estimate for a polynomial remainder and work out the local changes of indices at <i>p</i> = 3. Using one formula for the output in each half-plane, we’ll deduce the multiplicity bound needed for the prime sum.</p>
                 <p><em>Use the coefficient indices from <a href="#apr-15">Talk 10</a> and the two expressions in (112) from <a href="#apr-22">Talk 11</a>. <a href="#apr-08">Talk 09</a> explains the prime weight.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Frobenius, polynomial congruences, <i>p</i>-adic valuations</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elementary number theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=96">Zhuang, pp. 96–99</a> <span>· Prove Lemma 65. Use (119) to work through Example 66, including the inverse changes of indices. Quote Theorem 67.</span></li>
@@ -360,7 +360,7 @@
                 <p>Suppose the exceptional dilations have too large a logarithmic measure. A weighted binomial sum turns the excess in the prime sum into an upper bound for every table in a finite list. Digit recovery gives a lower bound for at least one table. Why must we fix the list before choosing the prices? We’ll put the two bounds together at the same prices, prove Theorem 2 and deduce RH.</p>
                 <p><em>Use the height comparison from <a href="#apr-08">Talk 09</a>, the geometric lower bound from <a href="#apr-22">Talk 11</a> and the multiplicity estimate from <a href="#apr-29">Talk 12</a>. Finish by invoking the analytic implication stated in Talk 09.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>product formula, tensor heights, prime sums</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Recall the product inequality (41) for one integer tensor at several primes.</span></li>
