@@ -21,16 +21,19 @@
       How do ideas from fast matrix multiplication enter number theory? What can arithmetic
       tensor geometry tell us about the complexity of computation?</p>
 
-    <p>Consider the matrix with rows (1, 8) and (8, −1). Its rank drops from two to one
-      modulo 5 and modulo 13. The determinant, −65, tells us why these are the only two primes
+    <p>We’ll start with tensor rank and the asymptotic spectrum of tensors. Our first application
+      is a question in circuit complexity. How far can the rank of the Walsh–Hadamard matrix
+      drop if we allow small errors in most entries and arbitrary errors in the rest?</p>
+
+    <p>For an arithmetic example, consider the matrix with rows (1, 8) and (8, −1).
+      Its rank drops from two to one modulo 5 and modulo 13. The determinant, −65, tells us why these are the only two primes
       where this happens. For a tensor, how should we measure the loss of information at a prime?
       What limits the total loss over all primes?</p>
 
     <p>We’ll study how a product formula for tensors bounds these losses in terms of height.
       We’ll see how this enters Vojta’s inequality and the <i>abc</i> conjecture.
       We’ll study the algebraic independence of 2π<i>i</i> and log 2 and briefly discuss elliptic periods.
-      We’ll then ask how far the rank of the Walsh–Hadamard matrix can drop if we allow errors
-      in its entries. The final five talks follow
+      The final five talks follow
       <a href="https://hexagonmath.org/pdf/2612.04488v2">Siyuan Zhuang’s version of the tensor proof</a>
       of the Riemann hypothesis for ζ(<i>s</i>). How can the cost of reading a binary digit
       put a bound on a sum over primes?</p>
@@ -42,9 +45,8 @@
       genuinely new ideas lie. This may be messier than a typical learning seminar.
       No one is expected to know all these areas.</p>
 
-    <p>For number theorists, <a href="#jan-28">Talk 01</a> and <a href="#feb-04">Talk 02</a>
-      introduce tensor rank and the asymptotic spectrum of tensors.
-      <a href="#apr-01">Talk 08</a> applies these ideas to matrix rigidity and requires no number theory.
+    <p><a href="#jan-28">Talk 01</a>, <a href="#feb-04">Talk 02</a> and <a href="#feb-11">Talk 03</a>
+      form a sequence from matrix multiplication to matrix rigidity. No number theory is assumed.
       <a href="#apr-08">Talk 09</a> introduces the Riemann hypothesis and a criterion involving sums over primes.</p>
 
     <dl>
@@ -112,7 +114,7 @@
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">ATG, pp. 1–3</a> <span>· §1.1 and the two tensors at the bottom of p. 3. Take <i>d</i> = 28. Skip the stability estimate.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Start with the definition of a spectral point. Explain how it behaves under restriction, direct sum and tensor product, then deduce the sum bound (3.2) from the direct sum rule.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Quote Thm. 1.1(1)–(2) for the plane. Use Fig. 1 to compute both half-perimeters. We’ll use the same rule in Talks 08 and 11.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Quote Thm. 1.1(1)–(2) for the plane. Use Fig. 1 to compute both half-perimeters. We’ll use the same rule in Talks 03 and 11.</span></li>
                     <li><a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-27-diary-02.html">Baitian Li, §§1–2</a> <span>· Read through the statement of Lemma 1 and then Definition 2. Why can adding a new point change how direct sums behave?</span></li>
                     <li><a href="https://www.math.ias.edu/~avi/PUBLICATIONS/WigdersonZu_Final_Draft_Oct2023.pdf#page=121">Wigderson–Zuiddam, p. 121</a> <span>· Optional. Use Thm. 12.24 for the triangle and the paragraph after Cor. 12.26. A single spectral point realizes (2/3, 2/3, 2/3) on the three binary wires after taking base-two logarithms. Take the barycenter of the three cut vectors.</span></li>
                     <li><a href="https://arxiv.org/pdf/2612.34058v1#page=14">Bryant–Tupper, §5</a> <span>· Optional. Theorem 5 connects the three-point calculation with the matrix multiplication exponent.</span></li>
@@ -128,16 +130,16 @@
             <th scope="row"><time datetime="2027-02-11">Feb 11</time></th>
             <td>
               <details>
-                <summary>From the product formula to adelic comparison</summary>
-                <p>A matrix with rows (1, 8) and (8, −1) has determinant −65. Its rank drops modulo 5 and 13. How much information does rank alone lose? For diag(1, <i>p</i><sup><i>m</i></sup>), the local gap detects <i>m</i> even though the rank modulo <i>p</i> is always one for <i>m</i> ≥ 1. We’ll see how adelic comparison bounds the sum of weighted expected gaps for tensors by a single height estimate.</p>
-                <p><em>Use the direct sum rule from <a href="#feb-04">Talk 02</a>. We’ll use natural logarithms in the number theory talks.</em></p>
+                <summary>Approximate Walsh–Hadamard rigidity and threshold circuits</summary>
+                <p>The Walsh–Hadamard matrix has entries (−1)<sup><i>x</i>·<i>y</i></sup> for <i>n</i>-bit strings <i>x</i> and <i>y</i>. How low can its rank drop if we allow small errors almost everywhere and arbitrary changes on a small fraction of entries? We’ll use three XOR operations to swap two registers, draw the swap in a rectangle and apply the ATG correlation bound to prove a rank lower bound of 2<sup>Ω(√<i>n</i>)</sup> over the reals. For depth-two threshold circuits, what changes when only the signs matter?</p>
+                <p><em>Use the wire lengths and sum bound from <a href="#feb-04">Talk 02</a>. Logarithms are base two. No number theory is needed.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Height theory, arithmetic tensor geometry</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Circuit complexity, asymptotic tensor theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· §A1 through the diagonal example. Quote Thm. A.1(1)–(3). Recover the scalar product formula first. Keep one geometric functional <i>H</i> for all places and parameters.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Derive the sum rule (5.1) by folding blocks at one finite place. Identify the height bound in (5.2) using Thm. A.1. These are the two inputs for Talk 04.</span></li>
-                    <li><a href="https://rh-polymath.zulipchat.com/#narrow/channel/665185-Arithmetic-tensor-geometry/topic/F_q.5BT.5D-analogues/near/653695352">Nelson and Sawin on 𝔽<sub><i>q</i></sub>[<i>T</i>]</a> <span>· Optional. Use the block matrix for <i>k</i> = 4 to see how a gap in the coefficients bounds the rank of a single coefficient.</span></li>
+                    <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=2">Inner product is hard for depth-two threshold circuits, §§1–2</a> <span>· Read the opening theorem for motivation. In §2, work through Figs. 1–2. Why do low rank and sparsity shorten the network in different directions?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2389">ATG, Thm. 8.3</a> <span>· Quote the correlation bound in the plane, taking Thm. 5.8 for granted. Correct the exceptional entries first. Bound the error in the swap by changing one of the three factors at a time, then compare the two shorter networks with the crossing.</span></li>
+                    <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/tex/error.tex#L5-L17">Threshold circuits, §4</a> <span>· Optional. Compare the numerical error allowed here with the paper’s auxiliary polynomial argument. Leave the full circuit lower bound to further reading.</span></li>
                   </ul>
                 </div>
               </details>
@@ -155,15 +157,16 @@
             <th scope="row"><time datetime="2027-02-25">Feb 25</time></th>
             <td>
               <details>
-                <summary>Local recovery and the entropy bound</summary>
-                <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Can we recover it modulo 5 and modulo 13? We’ll use the two recovery maps to motivate the case of a missing block at one point of a tensor. Showing that the error itself comes from a restriction will let us prove the entropy bound (5.3) and estimate the loss on tensor powers.</p>
-                <p><em><a href="#feb-11">Talk 03</a> supplies the finite-place sum rule and the height bound. The local recovery map may vary with the prime.</em></p>
+                <summary>From the product formula to adelic comparison</summary>
+                <p>A matrix with rows (1, 8) and (8, −1) has determinant −65. Its rank drops modulo 5 and 13. How much information does rank alone lose? For diag(1, <i>p</i><sup><i>m</i></sup>), the local gap detects <i>m</i> even though the rank modulo <i>p</i> is always one for <i>m</i> ≥ 1. We’ll see how adelic comparison bounds the sum of weighted expected gaps for tensors by a single height estimate.</p>
+                <p><em>Use the direct sum rule from <a href="#feb-04">Talk 02</a>. We’ll use natural logarithms in the number theory talks.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Information theory, arithmetic tensor geometry</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Height theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· In the proof of Lemma 5.1, locate the restriction that gives the error. Use the author’s choice of <i>z</i> in the final step to obtain (5.3).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, p. 29</a> <span>· Last two paragraphs. Take the bounds on height, precision and width as given and check (5.8).</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· §A1 through the diagonal example. Quote Thm. A.1(1)–(3). Recover the scalar product formula first. Keep one geometric functional <i>H</i> for all places and parameters.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Derive the sum rule (5.1) by folding blocks at one finite place. Identify the height bound in (5.2) using Thm. A.1. These are the two inputs for Talk 05.</span></li>
+                    <li><a href="https://rh-polymath.zulipchat.com/#narrow/channel/665185-Arithmetic-tensor-geometry/topic/F_q.5BT.5D-analogues/near/653695352">Nelson and Sawin on 𝔽<sub><i>q</i></sub>[<i>T</i>]</a> <span>· Optional. Use the block matrix for <i>k</i> = 4 to see how a gap in the coefficients bounds the rank of a single coefficient.</span></li>
                   </ul>
                 </div>
               </details>
@@ -176,17 +179,15 @@
             <th scope="row"><time datetime="2027-03-04">Mar 4</time></th>
             <td>
               <details>
-                <summary>Vojta’s inequality and the <i>abc</i> conjecture</summary>
-                <p>Why does the triple 1 + 8 = 9 contribute only log 6 to the truncated counting function? We’ll deduce <i>abc</i> from Vojta’s inequality on the projective line marked at 0, 1 and ∞. To see how tensors enter, we’ll insert a distinguished block in a word of length three and compare the cost of guessing its position with the value of revealing it to several points.</p>
-                <p><em>The deduction of <i>abc</i> is self-contained given Theorem A on the line. For the model, use <a href="#feb-25">Talk 04</a> to explain the cost of inserting a block. We’ll quote the insertion bound and leave the error estimates to further reading.</em></p>
+                <summary>Local recovery and the entropy bound</summary>
+                <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Can we recover it modulo 5 and modulo 13? We’ll use the two recovery maps to motivate the case of a missing block at one point of a tensor. Showing that the error itself comes from a restriction will let us prove the entropy bound (5.3) and estimate the loss on tensor powers.</p>
+                <p><em><a href="#feb-25">Talk 04</a> supplies the finite-place sum rule and the height bound. The local recovery map may vary with the prime.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Diophantine geometry, Diophantine approximation</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Information theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=2">Vojta, pp. 2–3</a> <span>· Thm. A and Cor. 1.1 over ℚ. Compute the truncated counting function first at 1/9 and then at <i>a</i>/<i>c</i> for a coprime triple.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=7">Vojta, p. 7</a> <span>· Read the explanation of the simulation primes and the position test, ending just before “From heights to vectors.”</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, pp. 28–30</a> <span>· Opening of §5.2, Fig. 3 and (5.10). Use Lemma 5.2 as stated.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">Vojta, p. 33</a> <span>· §5.5, the ideal output only. Use a word with three possible positions. Leave the two error estimates to further reading.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· In the proof of Lemma 5.1, locate the restriction that gives the error. Use the author’s choice of <i>z</i> in the final step to obtain (5.3).</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, p. 29</a> <span>· Last two paragraphs. Take the bounds on height, precision and width as given and check (5.8).</span></li>
                   </ul>
                 </div>
               </details>
@@ -204,9 +205,32 @@
             <th scope="row"><time datetime="2027-03-18">Mar 18</time></th>
             <td>
               <details>
+                <summary>Vojta’s inequality and the <i>abc</i> conjecture</summary>
+                <p>Why does the triple 1 + 8 = 9 contribute only log 6 to the truncated counting function? We’ll deduce <i>abc</i> from Vojta’s inequality on the projective line marked at 0, 1 and ∞. To see how tensors enter, we’ll insert a distinguished block in a word of length three and compare the cost of guessing its position with the value of revealing it to several points.</p>
+                <p><em>The deduction of <i>abc</i> needs only Theorem A on the line. We’ll briefly recall the entropy bound from <a href="#mar-04">Talk 05</a> before applying it to the insertion model. We’ll quote the insertion bound and leave the error estimates to further reading.</em></p>
+                <div class="reading">
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Diophantine geometry, Diophantine approximation</span></p>
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=2">Vojta, pp. 2–3</a> <span>· Thm. A and Cor. 1.1 over ℚ. Compute the truncated counting function first at 1/9 and then at <i>a</i>/<i>c</i> for a coprime triple.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=7">Vojta, p. 7</a> <span>· Read the explanation of the simulation primes and the position test, ending just before “From heights to vectors.”</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, pp. 28–30</a> <span>· Opening of §5.2, Fig. 3 and (5.10). Use Lemma 5.2 as stated.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">Vojta, p. 33</a> <span>· §5.5, the ideal output only. Use a word with three possible positions. Leave the two error estimates to further reading.</span></li>
+                  </ul>
+                </div>
+              </details>
+            </td>
+            <td class="speaker">TBA</td>
+            <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
+          </tr>
+          <tr id="mar-25">
+            <td class="talk-no">07</td>
+            <th scope="row"><time datetime="2027-03-25">Mar 25</time></th>
+            <td>
+              <details>
                 <summary>From simultaneous comparison to the fixed line test</summary>
                 <p>How can a bound on the mean order of a filtration rule out an algebraic relation among periods? We’ll start with the images of one subgroup of (ℤ/2<sup><i>j</i></sup>ℤ)² under <i>x</i> and <i>x</i> + 2<i>y</i>. At a number field point, we’ll take the mean order bound as given. If an algebraic line lay in the kernel of a row satisfying the spanning condition, we could give it an arbitrarily high filtration index. The resulting contradiction gives the fixed line test.</p>
-                <p><em><a href="#feb-11">Talk 03</a> gives background on adelic comparison. We’ll state the spanning hypothesis needed in Talk 07.</em></p>
+                <p><em><a href="#feb-25">Talk 04</a> gives background on adelic comparison. We’ll state the spanning hypothesis needed in Talk 08.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Periods, Galois representations, transcendence theory</span></p>
                   <strong>Suggested reading</strong>
@@ -221,14 +245,14 @@
             <td class="speaker">TBA</td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
           </tr>
-          <tr id="mar-25">
-            <td class="talk-no">07</td>
-            <th scope="row"><time datetime="2027-03-25">Mar 25</time></th>
+          <tr id="apr-01">
+            <td class="talk-no">08</td>
+            <th scope="row"><time datetime="2027-04-01">Apr 1</time></th>
             <td>
               <details>
                 <summary>From 2π<i>i</i> and log 2 to elliptic periods</summary>
                 <p>Could 2π<i>i</i> and log 2 satisfy a polynomial relation over the algebraic numbers? Integrating <i>dz</i>/<i>z</i> around 0 and from 1 to 2 gives the period matrix. We’ll turn a quadratic relation into a linear one among six monomials, then use Kummer theory and the fixed line test to handle any degree. We’ll close with a short application of the orbit bound to the two periods and two quasiperiods of a non-CM elliptic curve.</p>
-                <p><em>Use the fixed line test from <a href="#mar-18">Talk 06</a>. We’ll need the spanning condition after every finite extension of the base field.</em></p>
+                <p><em>Use the fixed line test from <a href="#mar-25">Talk 07</a>. We’ll need the spanning condition after every finite extension of the base field.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Transcendence theory, Kummer theory, elliptic curves</span></p>
                   <strong>Suggested reading</strong>
@@ -237,28 +261,6 @@
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=11">Schanuel, pp. 11–12</a> <span>· Use the substitution in §3.3 and prove Prop. 3.2 for the single endpoint 2. Explain why a polynomial vanishing on a dense orbit is zero. Take compatibility of the polynomial spaces as given.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40">Periods, p. 40</a> <span>· Apply Corollary 7.2 to the polynomial itself.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=2">Periods, pp. 1–2</a> <span>· For the last five minutes, quote the orbit bound and Serre’s open image theorem. Use dim GL₂ = 4 to deduce algebraic independence of the four entries.</span></li>
-                  </ul>
-                </div>
-              </details>
-            </td>
-            <td class="speaker">TBA</td>
-            <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
-          </tr>
-          <tr id="apr-01">
-            <td class="talk-no">08</td>
-            <th scope="row"><time datetime="2027-04-01">Apr 1</time></th>
-            <td>
-              <details>
-                <summary>Walsh–Hadamard rigidity and threshold circuits</summary>
-                <p>The Walsh–Hadamard matrix has entries (−1)<sup><i>x</i>·<i>y</i></sup> for <i>n</i>-bit strings <i>x</i> and <i>y</i>. How low can its rank drop if we allow small errors almost everywhere and arbitrary changes on a small fraction of entries? We’ll use three XOR operations to swap two registers, draw the swap in a rectangle and apply the ATG correlation bound to prove a rank lower bound of 2<sup>Ω(√<i>n</i>)</sup> over the reals. For depth-two threshold circuits, what changes when only the signs matter?</p>
-                <p><em>Use the wire lengths and sum bound from <a href="#feb-04">Talk 02</a>. Logarithms are base two. No number theory is needed.</em></p>
-                <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Circuit complexity, asymptotic tensor theory</span></p>
-                  <strong>Suggested reading</strong>
-                  <ul>
-                    <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=2">Inner product is hard for depth-two threshold circuits, §§1–2</a> <span>· Read the opening theorem for motivation. In §2, work through Figs. 1–2. Why do low rank and sparsity shorten the network in different directions?</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2389">ATG, Thm. 8.3</a> <span>· Quote the correlation bound in the plane, taking Thm. 5.8 for granted. Correct the exceptional entries first. Bound the error in the swap by changing one of the three factors at a time, then compare the two shorter networks with the crossing.</span></li>
-                    <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/tex/error.tex#L5-L17">Threshold circuits, §4</a> <span>· Optional. Compare the numerical error allowed here with the paper’s auxiliary polynomial argument. Leave the full circuit lower bound to further reading.</span></li>
                   </ul>
                 </div>
               </details>
@@ -414,13 +416,12 @@
       <h2 id="references">Further reading</h2>
       <dl class="reading-list">
         <div>
-          <dt>Tensor geometry <small>Talks 01–03</small></dt>
+          <dt>Tensor geometry <small>Talks 01–02</small></dt>
           <dd>
             <ul>
               <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">The matrix multiplication exponent is nine fourths</a>, §1.3 for the three wires and §11.3 for the equality case</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry in the asymptotic spectrum of tensors</a>, Thm. 1.1 on shared indices</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a>, §§1.1 and 3 for the setup. For the two-error estimate, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">Thm. 2.1</a> on matrix rank. For the field trace argument, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=4">§1.3</a> and <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=79">Thm. 16.4</a>.</li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the planar case of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=16">ATG Thm. 5.8</a>, and §H for the separate comparison of Hodge filtrations</li>
             </ul>
           </dd>
         </div>
@@ -437,7 +438,24 @@
           </dd>
         </div>
         <div>
-          <dt>Vojta and <i>abc</i> <small>Talks 04–05</small></dt>
+          <dt>Matrix rigidity <small>Talk 03</small></dt>
+          <dd>
+            <ul>
+              <li>Josh Alman and Kevin Rao, <a href="https://arxiv.org/abs/2211.06459">Faster Walsh–Hadamard and Discrete Fourier Transforms From Matrix Non-Rigidity</a>. How can a decomposition into low-rank and sparse matrices speed up a transform?</li>
+              <li>Claude, <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=9">Inner product is hard for depth-two threshold circuits</a>. See §§4–5 on approximation and large weights, and §10 on sign rank and the circuit lower bound. Talk 03 combines the rectangle construction in §2 with the correlation bound from ATG.</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Adelic comparison <small>Talk 04</small></dt>
+          <dd>
+            <ul>
+              <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the planar case of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=16">ATG Thm. 5.8</a>, and §H for the separate comparison of Hodge filtrations</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Vojta and <i>abc</i> <small>Talks 05–06</small></dt>
           <dd>
             <ul>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a>, §5.1 on local approximation, §§5.2–5.3 on the insertion bound and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=31">§§5.4–5.5</a> on the actual test. The end of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">p. 33</a> explains how grouping the errors reduces <i>m</i>² terms to 2<i>m</i></li>
@@ -446,21 +464,12 @@
           </dd>
         </div>
         <div>
-          <dt>Periods and logarithms <small>Talks 06–07</small></dt>
+          <dt>Periods and logarithms <small>Talks 07–08</small></dt>
           <dd>
             <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §5.3 on simultaneous comparison and §7 on the fixed line test. The proof of <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Proposition 7.1, pp. 39–40</a>, including (7.1)–(7.2), is optional for Talk 06.</li>
-              <li>For the non-CM elliptic curve example in Talk 07, see the <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">period orbit bound, Thm. 7.3</a>. For a direct argument, compute the <i>j</i>-invariant of <i>y</i>² = <i>x</i>³ − <i>x</i> + 1 and apply Corollary 7.2 to polynomials in the four matrix entries. Why does the <a href="https://dlmf.nist.gov/23.2#E14">Legendre relation</a> allow algebraic independence over the algebraic numbers?</li>
+              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §5.3 on simultaneous comparison and §7 on the fixed line test. The proof of <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Proposition 7.1, pp. 39–40</a>, including (7.1)–(7.2), is optional for Talk 07.</li>
+              <li>For the non-CM elliptic curve example in Talk 08, see the <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">period orbit bound, Thm. 7.3</a>. For a direct argument, compute the <i>j</i>-invariant of <i>y</i>² = <i>x</i>³ − <i>x</i> + 1 and apply Corollary 7.2 to polynomials in the four matrix entries. Why does the <a href="https://dlmf.nist.gov/23.2#E14">Legendre relation</a> allow algebraic independence over the algebraic numbers?</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a>, including the case of transcendental endpoints</li>
-            </ul>
-          </dd>
-        </div>
-        <div>
-          <dt>Matrix rigidity <small>Talk 08</small></dt>
-          <dd>
-            <ul>
-              <li>Josh Alman and Kevin Rao, <a href="https://arxiv.org/abs/2211.06459">Faster Walsh–Hadamard and Discrete Fourier Transforms From Matrix Non-Rigidity</a>. How can a decomposition into low-rank and sparse matrices speed up a transform?</li>
-              <li>Claude, <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=9">Inner product is hard for depth-two threshold circuits</a>. See §§4–5 on approximation and large weights, and §10 on sign rank and the circuit lower bound. Talk 08 combines the rectangle construction in §2 with the correlation bound from ATG.</li>
             </ul>
           </dd>
         </div>
@@ -519,24 +528,24 @@
       <div class="talk-map">
         <a href="#jan-28" class="basics" style="grid-area:1/1"><b>01 <time datetime="2027-01-28">Jan 28</time></b>Tensor rank and matrix multiplication</a>
         <a href="#feb-04" class="basics" style="grid-area:3/1"><b>02 <time datetime="2027-02-04">Feb 4</time></b>Spectral points and cuts</a>
-        <a href="#feb-11" class="basics" style="grid-area:5/1"><b>03 <time datetime="2027-02-11">Feb 11</time></b>Adelic comparison</a>
-        <a href="#feb-25" class="vojta" style="grid-area:7/1"><b>04 <time datetime="2027-02-25">Feb 25</time></b>Recovery and entropy</a>
-        <a href="#mar-04" class="vojta" style="grid-area:9/1"><b>05 <time datetime="2027-03-04">Mar 4</time></b>Vojta and <i>abc</i></a>
-        <a href="#mar-18" class="periods" style="grid-area:7/3"><b>06 <time datetime="2027-03-18">Mar 18</time></b>Mean orders and the fixed line test</a>
-        <a href="#mar-25" class="periods" style="grid-area:7/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>2π<i>i</i>, log 2 and elliptic periods</a>
-        <a href="#apr-01" class="basics" style="grid-area:1/3"><b>08 <time datetime="2027-04-01">Apr 1</time></b>Walsh–Hadamard rigidity</a>
+        <a href="#feb-11" class="basics" style="grid-area:1/3"><b>03 <time datetime="2027-02-11">Feb 11</time></b>Approximate Walsh–Hadamard rigidity</a>
+        <a href="#feb-25" class="basics" style="grid-area:5/1"><b>04 <time datetime="2027-02-25">Feb 25</time></b>Adelic comparison</a>
+        <a href="#mar-04" class="vojta" style="grid-area:7/1"><b>05 <time datetime="2027-03-04">Mar 4</time></b>Recovery and entropy</a>
+        <a href="#mar-18" class="vojta" style="grid-area:9/1"><b>06 <time datetime="2027-03-18">Mar 18</time></b>Vojta and <i>abc</i></a>
+        <a href="#mar-25" class="periods" style="grid-area:7/3"><b>07 <time datetime="2027-03-25">Mar 25</time></b>Mean orders and the fixed line test</a>
+        <a href="#apr-01" class="periods" style="grid-area:7/5"><b>08 <time datetime="2027-04-01">Apr 1</time></b>2π<i>i</i>, log 2 and elliptic periods</a>
         <a href="#apr-08" class="rh" style="grid-area:1/5"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Prime sums and bit length</a>
         <a href="#apr-15" class="rh" style="grid-area:3/3"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Binary carries and digit recovery</a>
         <a href="#apr-22" class="rh" style="grid-area:5/3"><b>11 <time datetime="2027-04-22">Apr 22</time></b>The gain from geometry</a>
         <a href="#apr-29" class="rh" style="grid-area:3/5"><b>12 <time datetime="2027-04-29">Apr 29</time></b>Divisibility at two sites</a>
         <a href="#may-06" class="rh" style="grid-area:5/5"><b>13 <time datetime="2027-05-06">May 6</time></b>Two bounds and RH</a>
         <span class="down" data-edge="01-02" style="grid-area:2/1" aria-hidden="true"></span>
-        <span class="down" data-edge="02-03" style="grid-area:4/1" aria-hidden="true"></span>
-        <span class="down" data-edge="03-04" style="grid-area:6/1" aria-hidden="true"></span>
-        <span class="down" data-edge="04-05" style="grid-area:8/1" aria-hidden="true"></span>
-        <span class="across background descending" data-edge="03-06" style="grid-area:6/2" aria-hidden="true"></span>
-        <span class="across" data-edge="06-07" style="grid-area:7/4" aria-hidden="true"></span>
-        <span class="across diagonal" data-edge="02-08" style="grid-area:2/2" aria-hidden="true"></span>
+        <span class="down" data-edge="02-04" style="grid-area:4/1" aria-hidden="true"></span>
+        <span class="down" data-edge="04-05" style="grid-area:6/1" aria-hidden="true"></span>
+        <span class="down" data-edge="05-06" style="grid-area:8/1" aria-hidden="true"></span>
+        <span class="across background descending" data-edge="04-07" style="grid-area:6/2" aria-hidden="true"></span>
+        <span class="across" data-edge="07-08" style="grid-area:7/4" aria-hidden="true"></span>
+        <span class="across diagonal" data-edge="02-03" style="grid-area:2/2" aria-hidden="true"></span>
         <span class="across" data-edge="02-10" style="grid-area:3/2" aria-hidden="true"></span>
         <span class="across descending" data-edge="02-11" style="grid-area:4/2" aria-hidden="true"></span>
         <span class="down" data-edge="10-11" style="grid-area:4/3" aria-hidden="true"></span>
