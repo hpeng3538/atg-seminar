@@ -18,8 +18,8 @@
     <p>Through this learning seminar, we hope to bring together number theorists, arithmetic
       geometers, combinatorialists, and theoretical computer scientists to explore arithmetic
       tensor geometry and its applications.
-      Our aim is to understand how ideas developed to study the complexity of matrix
-      multiplication enter recent arguments in number theory.</p>
+      How do ideas from fast matrix multiplication enter number theory? What can arithmetic
+      tensor geometry tell us about the complexity of computation?</p>
 
     <p>Consider the matrix with rows (1, 8) and (8, −1). Its rank drops from two to one
       modulo 5 and modulo 13. The determinant, −65, tells us why these are the only two primes
@@ -28,8 +28,9 @@
 
     <p>We’ll study how a product formula for tensors bounds these losses in terms of height.
       We’ll see how this enters Vojta’s inequality and the <i>abc</i> conjecture.
-      We’ll then study algebraic independence, first for 2π<i>i</i> and log 2 and then for the
-      periods and quasiperiods of a non-CM elliptic curve. The final five talks follow
+      We’ll study the algebraic independence of 2π<i>i</i> and log 2 and briefly discuss elliptic periods.
+      We’ll then ask how far the rank of the Walsh–Hadamard matrix can drop if we allow errors
+      in its entries. The final five talks follow
       <a href="https://hexagonmath.org/pdf/2612.04488v2">Siyuan Zhuang’s version of the tensor proof</a>
       of the Riemann hypothesis for ζ(<i>s</i>). How can the cost of reading a binary digit
       put a bound on a sum over primes?</p>
@@ -43,8 +44,8 @@
 
     <p>For number theorists, <a href="#jan-28">Talk 01</a> and <a href="#feb-04">Talk 02</a>
       introduce tensor rank and the asymptotic spectrum of tensors.
-      For computer scientists, <a href="#apr-08">Talk 09</a> offers a self-contained
-      introduction to the Riemann hypothesis and its connection to the distribution of primes.</p>
+      <a href="#apr-01">Talk 08</a> applies these ideas to matrix rigidity and requires no number theory.
+      <a href="#apr-08">Talk 09</a> introduces the Riemann hypothesis and a criterion involving sums over primes.</p>
 
     <dl>
       <dt>Organizers</dt>
@@ -111,7 +112,7 @@
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">ATG, pp. 1–3</a> <span>· §1.1 and the two tensors at the bottom of p. 3. Take <i>d</i> = 28. Skip the stability estimate.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Start with the definition of a spectral point. Explain how it behaves under restriction, direct sum and tensor product, then deduce the sum bound (3.2) from the direct sum rule.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Quote Thm. 1.1(1)–(2) for the plane. Use Fig. 1 to compute both half-perimeters. The same rule will be used in Talk 11.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Quote Thm. 1.1(1)–(2) for the plane. Use Fig. 1 to compute both half-perimeters. We’ll use the same rule in Talks 08 and 11.</span></li>
                     <li><a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-27-diary-02.html">Baitian Li, §§1–2</a> <span>· Read through the statement of Lemma 1 and then Definition 2. Why can adding a new point change how direct sums behave?</span></li>
                     <li><a href="https://www.math.ias.edu/~avi/PUBLICATIONS/WigdersonZu_Final_Draft_Oct2023.pdf#page=121">Wigderson–Zuiddam, p. 121</a> <span>· Optional. Use Thm. 12.24 for the triangle and the paragraph after Cor. 12.26. A single spectral point realizes (2/3, 2/3, 2/3) on the three binary wires after taking base-two logarithms. Take the barycenter of the three cut vectors.</span></li>
                     <li><a href="https://arxiv.org/pdf/2612.34058v1#page=14">Bryant–Tupper, §5</a> <span>· Optional. Theorem 5 connects the three-point calculation with the matrix multiplication exponent.</span></li>
@@ -129,7 +130,7 @@
               <details>
                 <summary>From the product formula to adelic comparison</summary>
                 <p>A matrix with rows (1, 8) and (8, −1) has determinant −65. Its rank drops modulo 5 and 13. How much information does rank alone lose? For diag(1, <i>p</i><sup><i>m</i></sup>), the local gap detects <i>m</i> even though the rank modulo <i>p</i> is always one for <i>m</i> ≥ 1. We’ll see how adelic comparison bounds the sum of weighted expected gaps for tensors by a single height estimate.</p>
-                <p><em>Use the direct sum rule from <a href="#feb-04">Talk 02</a>. From here through the number theory talks, logarithms are natural.</em></p>
+                <p><em>Use the direct sum rule from <a href="#feb-04">Talk 02</a>. We’ll use natural logarithms in the number theory talks.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Height theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
@@ -205,7 +206,7 @@
               <details>
                 <summary>From simultaneous comparison to the fixed line test</summary>
                 <p>How can a bound on the mean order of a filtration rule out an algebraic relation among periods? We’ll start with the images of one subgroup of (ℤ/2<sup><i>j</i></sup>ℤ)² under <i>x</i> and <i>x</i> + 2<i>y</i>. At a number field point, we’ll take the mean order bound as given. If an algebraic line lay in the kernel of a row satisfying the spanning condition, we could give it an arbitrarily high filtration index. The resulting contradiction gives the fixed line test.</p>
-                <p><em><a href="#feb-11">Talk 03</a> gives background on adelic comparison. We’ll state the spanning hypothesis needed in Talks 07 and 08.</em></p>
+                <p><em><a href="#feb-11">Talk 03</a> gives background on adelic comparison. We’ll state the spanning hypothesis needed in Talk 07.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Periods, Galois representations, transcendence theory</span></p>
                   <strong>Suggested reading</strong>
@@ -225,16 +226,17 @@
             <th scope="row"><time datetime="2027-03-25">Mar 25</time></th>
             <td>
               <details>
-                <summary>The algebraic independence of 2π<i>i</i> and log 2</summary>
-                <p>How can the fixed line test rule out a polynomial relation between 2π<i>i</i> and log 2? Integrating <i>dz</i>/<i>z</i> around 0 and from 1 to 2 gives the period matrix. We’ll turn a quadratic relation into a linear one among six monomials. For any bounded degree, Kummer theory and Zariski density will show why the Galois translates of evaluation at (1, 0) span the dual on the affine group of the line.</p>
+                <summary>From 2π<i>i</i> and log 2 to elliptic periods</summary>
+                <p>Could 2π<i>i</i> and log 2 satisfy a polynomial relation over the algebraic numbers? Integrating <i>dz</i>/<i>z</i> around 0 and from 1 to 2 gives the period matrix. We’ll turn a quadratic relation into a linear one among six monomials, then use Kummer theory and the fixed line test to handle any degree. We’ll close with a short application of the orbit bound to the two periods and two quasiperiods of a non-CM elliptic curve.</p>
                 <p><em>Use the fixed line test from <a href="#mar-18">Talk 06</a>. We’ll need the spanning condition after every finite extension of the base field.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Transcendence theory, Kummer theory</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Transcendence theory, Kummer theory, elliptic curves</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=9">Schanuel, pp. 9–10</a> <span>· Loop and path matrix in §3.1, action on roots in §3.2 and Lemma 3.1 (statement only).</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=11">Schanuel, pp. 11–12</a> <span>· Use the substitution in §3.3 and prove Prop. 3.2 for the single endpoint 2. Explain why a polynomial vanishing on a dense orbit is zero. Take compatibility of the polynomial spaces as given.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40">Periods, p. 40</a> <span>· Apply Corollary 7.2 to the polynomial itself.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=2">Periods, pp. 1–2</a> <span>· For the last five minutes, quote the orbit bound and Serre’s open image theorem. Use dim GL₂ = 4 to deduce algebraic independence of the four entries.</span></li>
                   </ul>
                 </div>
               </details>
@@ -247,16 +249,16 @@
             <th scope="row"><time datetime="2027-04-01">Apr 1</time></th>
             <td>
               <details>
-                <summary>Periods and quasiperiods of a non-CM elliptic curve</summary>
-                <p>For <i>y</i>² = <i>x</i>³ − <i>x</i> + 1, we’ll compute the <i>j</i>-invariant and write down the period matrix. Why does the Legendre relation leave room for algebraic independence of all four entries? We’ll quote Serre’s open image theorem and apply the fixed line test to polynomials in the four matrix entries, using evaluation at the identity.</p>
-                <p><em>Apply the fixed line test from <a href="#mar-18">Talk 06</a>. The passage from polynomial relations to a linear test in <a href="#mar-25">Talk 07</a> is a useful model.</em></p>
+                <summary>Walsh–Hadamard rigidity and threshold circuits</summary>
+                <p>The Walsh–Hadamard matrix has entries (−1)<sup><i>x</i>·<i>y</i></sup> for <i>n</i>-bit strings <i>x</i> and <i>y</i>. How low can its rank drop if we allow small errors almost everywhere and arbitrary changes on a small fraction of entries? We’ll use three XOR operations to swap two registers, draw the swap in a rectangle and apply the ATG correlation bound to prove a rank lower bound of 2<sup>Ω(√<i>n</i>)</sup> over the reals. For depth-two threshold circuits, what changes when only the signs matter?</p>
+                <p><em>Use the wire lengths and sum bound from <a href="#feb-04">Talk 02</a>. Logarithms are base two. No number theory is needed.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elliptic curves, ℓ-adic Galois representations</span></p>
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Circuit complexity, asymptotic tensor theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=1">Periods, pp. 1–2</a> <span>· Read the comparison convention and the non-CM example.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40">Periods, p. 40</a> <span>· Apply Corollary 7.2 directly. The general orbit bound in Theorem 7.3 is optional.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=11">Schanuel, pp. 11–12</a> <span>· Adapt the evaluation argument in Prop. 3.2 to right translation on matrix polynomials. Use Serre’s theorem for the density step. For the Legendre relation, see <a href="https://dlmf.nist.gov/23.2#E14">DLMF 23.2.14</a>.</span></li>
+                    <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=2">Inner product is hard for depth-two threshold circuits, §§1–2</a> <span>· Read the opening theorem for motivation. In §2, work through Figs. 1–2. Why do low rank and sparsity shorten the network in different directions?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2389">ATG, Thm. 8.3</a> <span>· Quote the correlation bound in the plane, taking Thm. 5.8 for granted. Correct the exceptional entries first. Bound the error in the swap by changing one of the three factors at a time, then compare the two shorter networks with the crossing.</span></li>
+                    <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/tex/error.tex#L5-L17">Threshold circuits, §4</a> <span>· Optional. Compare the numerical error allowed here with the paper’s auxiliary polynomial argument. Leave the full circuit lower bound to further reading.</span></li>
                   </ul>
                 </div>
               </details>
@@ -270,14 +272,14 @@
             <td>
               <details>
                 <summary>RH I. A prime sum criterion and the size of a binary output</summary>
-                <p>What can a moving sum over primes tell us about the zeros of ζ(<i>s</i>)? Starting from the Euler product, we’ll introduce RH, split (1, 2] into intervals and shift each by a power of two. We’ll find a single dilation that works for two choices of shifts. When a dilation fails the test, how much larger is the weighted prime sum, counted with multiplicity <i>m</i>, than the logarithmic height of an integer written in <i>m</i> + <i>a</i> bits?</p>
+                <p>We’ll state the Riemann hypothesis for ζ(<i>s</i>) and take for granted that Zhuang’s prime sum estimate implies it. What does the tensor argument have to prove? We’ll split (1, 2] into intervals and shift each by a power of two. We’ll find a single dilation that works for two choices of shifts. When a dilation fails the test, how much larger is the weighted prime sum, counted with multiplicity <i>m</i>, than the logarithmic height of an integer written in <i>m</i> + <i>a</i> bits?</p>
                 <p><em>No prior talks or background in analytic number theory are required. We’ll take the multiplicity as given and return to the comparison in Talk 13.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, height theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=5">Zhuang v2, pp. 5–8</a> <span>· Read §1.2 through Theorem 2 and Example 3. Explain the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>² and distinguish the individual shifts from the common dilation.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Work out Example 92 at <i>s</i> = 3/2. Bound the logarithmic measure of the union of the two exceptional sets. Quote the implication from Theorem 2 to RH in §17.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Work out Example 92 at <i>s</i> = 3/2. Bound the logarithmic measure of the union of the two exceptional sets. Use §17 only for the statement that Theorem 2 implies RH.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=109">Zhuang, p. 109</a> <span>· Read only the opening of §13.2. When the test in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=7">(2)–(3) on p. 7</a> fails, compare <i>mG</i><sub><i>e</i></sub>(<i>s</i>) with (<i>m</i> + <i>a</i>) log 2. Assume <i>a</i> log 2 &lt; 8 log <i>m</i> and skip the interval estimates.</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-line-one">Nelson, ERH Part V</a> <span>· Optional. See how the arithmetic bound works in a simpler setting on the line Re <i>s</i> = 1.</span></li>
                   </ul>
@@ -444,11 +446,21 @@
           </dd>
         </div>
         <div>
-          <dt>Periods and logarithms <small>Talks 06–08</small></dt>
+          <dt>Periods and logarithms <small>Talks 06–07</small></dt>
           <dd>
             <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §5.3 on simultaneous comparison and §7 on the fixed line test. The proof of <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Proposition 7.1, pp. 39–40</a>, including (7.1)–(7.2), is optional for Talk 06. For the periods and quasiperiods of a non-CM elliptic curve, see <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=1">pp. 1–2</a> and the <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">period orbit bound, Thm. 7.3</a>.</li>
+              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §5.3 on simultaneous comparison and §7 on the fixed line test. The proof of <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Proposition 7.1, pp. 39–40</a>, including (7.1)–(7.2), is optional for Talk 06.</li>
+              <li>For the non-CM elliptic curve example in Talk 07, see the <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">period orbit bound, Thm. 7.3</a>. For a direct argument, compute the <i>j</i>-invariant of <i>y</i>² = <i>x</i>³ − <i>x</i> + 1 and apply Corollary 7.2 to polynomials in the four matrix entries. Why does the <a href="https://dlmf.nist.gov/23.2#E14">Legendre relation</a> allow algebraic independence over the algebraic numbers?</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a>, including the case of transcendental endpoints</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt>Matrix rigidity <small>Talk 08</small></dt>
+          <dd>
+            <ul>
+              <li>Josh Alman and Kevin Rao, <a href="https://arxiv.org/abs/2211.06459">Faster Walsh–Hadamard and Discrete Fourier Transforms From Matrix Non-Rigidity</a>. How can a decomposition into low-rank and sparse matrices speed up a transform?</li>
+              <li>Claude, <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=9">Inner product is hard for depth-two threshold circuits</a>. See §§4–5 on approximation and large weights, and §10 on sign rank and the circuit lower bound. Talk 08 combines the rectangle construction in §2 with the correlation bound from ATG.</li>
             </ul>
           </dd>
         </div>
@@ -511,8 +523,8 @@
         <a href="#feb-25" class="vojta" style="grid-area:7/1"><b>04 <time datetime="2027-02-25">Feb 25</time></b>Recovery and entropy</a>
         <a href="#mar-04" class="vojta" style="grid-area:9/1"><b>05 <time datetime="2027-03-04">Mar 4</time></b>Vojta and <i>abc</i></a>
         <a href="#mar-18" class="periods" style="grid-area:7/3"><b>06 <time datetime="2027-03-18">Mar 18</time></b>Mean orders and the fixed line test</a>
-        <a href="#mar-25" class="periods" style="grid-area:7/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>2π<i>i</i> and log 2</a>
-        <a href="#apr-01" class="periods" style="grid-area:9/3"><b>08 <time datetime="2027-04-01">Apr 1</time></b>Periods of elliptic curves</a>
+        <a href="#mar-25" class="periods" style="grid-area:7/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>2π<i>i</i>, log 2 and elliptic periods</a>
+        <a href="#apr-01" class="basics" style="grid-area:1/3"><b>08 <time datetime="2027-04-01">Apr 1</time></b>Walsh–Hadamard rigidity</a>
         <a href="#apr-08" class="rh" style="grid-area:1/5"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Prime sums and bit length</a>
         <a href="#apr-15" class="rh" style="grid-area:3/3"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Binary carries and digit recovery</a>
         <a href="#apr-22" class="rh" style="grid-area:5/3"><b>11 <time datetime="2027-04-22">Apr 22</time></b>The gain from geometry</a>
@@ -524,8 +536,7 @@
         <span class="down" data-edge="04-05" style="grid-area:8/1" aria-hidden="true"></span>
         <span class="across background descending" data-edge="03-06" style="grid-area:6/2" aria-hidden="true"></span>
         <span class="across" data-edge="06-07" style="grid-area:7/4" aria-hidden="true"></span>
-        <span class="down" data-edge="06-08" style="grid-area:8/3" aria-hidden="true"></span>
-        <span class="across background reverse" data-edge="07-08" style="grid-area:8/4" aria-hidden="true"></span>
+        <span class="across diagonal" data-edge="02-08" style="grid-area:2/2" aria-hidden="true"></span>
         <span class="across" data-edge="02-10" style="grid-area:3/2" aria-hidden="true"></span>
         <span class="across descending" data-edge="02-11" style="grid-area:4/2" aria-hidden="true"></span>
         <span class="down" data-edge="10-11" style="grid-area:4/3" aria-hidden="true"></span>
@@ -535,7 +546,7 @@
         <span class="across" data-edge="11-13" style="grid-area:5/4" aria-hidden="true"></span>
         <span class="down" data-edge="12-13" style="grid-area:4/5" aria-hidden="true"></span>
         <span class="return-link" data-edge="09-13" style="grid-area:1/5/6/6" aria-hidden="true"></span>
-        <p style="grid-area:1/3">Talk 09 gives the height comparison and the RH criterion used in Talk 13.</p>
+        <p style="grid-area:9/3">Talk 09 gives the height comparison and the RH criterion used in Talk 13.</p>
         <p style="grid-area:9/5">From Talk 11, use (112) in Talk 12 and the geometric bound (113) in Talk 13.</p>
       </div>
     </figure>
