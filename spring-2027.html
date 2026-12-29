@@ -18,12 +18,16 @@
     <p>Through this learning seminar, we hope to bring together number theorists, arithmetic
       geometers, combinatorialists, and theoretical computer scientists to explore arithmetic
       tensor geometry and its applications.
-      How do ideas from fast matrix multiplication enter number theory? What can arithmetic
-      tensor geometry tell us about the complexity of computation?</p>
+      How do ideas from fast matrix multiplication enter number theory? In the other direction,
+      how can divisibility by powers of two help prove <a href="#tcs-applications">lower bounds
+      in communication complexity</a>?</p>
 
     <p>We’ll start with tensor rank and the asymptotic spectrum of tensors. Our first application
       is a question in circuit complexity. How far can the rank of the Walsh–Hadamard matrix
-      drop if we allow small errors in most entries and arbitrary errors in the rest?</p>
+      drop if we allow small errors in most entries and arbitrary errors in the rest?
+      The signs of its entries encode a communication problem.
+      If Alice and Bob each hold a string of bits, how many bits must they exchange to compute
+      their inner product modulo two?</p>
 
     <p>For an arithmetic example, consider the matrix with rows (1, 8) and (8, −1).
       Its rank drops from two to one modulo 5 and modulo 13. The determinant, −65, tells us why these are the only two primes
@@ -32,11 +36,15 @@
 
     <p>We’ll study how a product formula for tensors bounds these losses in terms of height.
       We’ll see how this enters Vojta’s inequality and the <i>abc</i> conjecture.
-      We’ll study the algebraic independence of 2π<i>i</i> and log 2 and briefly discuss elliptic periods.
-      The final five talks follow
+      Turning to periods, we’ll ask how to rule out a polynomial relation between
+      2π<i>i</i> and log 2 over the algebraic numbers, and what changes for elliptic curves.</p>
+
+    <p>The final five talks follow
       <a href="https://hexagonmath.org/pdf/2612.04488v2">Siyuan Zhuang’s version of the tensor proof</a>
-      of the Riemann hypothesis for ζ(<i>s</i>). How can the cost of reading a binary digit
-      put a bound on a sum over primes?</p>
+      of the Riemann hypothesis for ζ(<i>s</i>). If a weighted sum over primes were too large
+      too often, divisibility estimates would give an upper bound on the tensor cost of every
+      coefficient table in a finite family. Yet recovering binary digits would force the cost
+      of at least one table above that bound.</p>
 
     <p>Even with a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formal proof in Lean</a>,
       it can be hard to see why an argument works. By bringing together people who know
