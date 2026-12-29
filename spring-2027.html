@@ -503,11 +503,37 @@
             </ul>
           </dd>
         </div>
-        <div id="other-applications">
-          <dt>Other applications</dt>
+      </dl>
+    </section>
+
+    <section id="other-applications" aria-labelledby="applications-title">
+      <h2 id="applications-title">Other applications</h2>
+      <dl class="reading-list">
+        <div id="tcs-applications">
+          <dt>Theoretical computer science <small>Talks 01–03</small></dt>
           <dd>
             <ul>
-              <li id="bsd"><strong>Birch and Swinnerton-Dyer.</strong> For elliptic curves over ℚ, compare the <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">rank equality</a> with the <a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">leading coefficient formula</a>. For the tensor input, see “The adelic bound from modular comparison” in the paper on <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers</a>, which uses ATG Theorem 5.8.</li>
+              <li><a href="#feb-11">Talk 03</a> combines the crossing construction from <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=2">depth-two threshold circuits</a> with ATG Theorem 8.3 to bound the rank of approximate Walsh–Hadamard matrices.</li>
+              <li>What if only the signs matter? Wunderlich uses both the real and modular error terms in ATG Theorem 8.1 to prove that <a href="https://arxiv.org/pdf/2612.35214#page=7">randomized PP protocols for inner product modulo two</a> have communication cost Ω(<i>n</i><sup>1/4</sup>) at error 1/3.</li>
+              <li>Zhu, Ren and Liu use ATG Theorem 8.3 to show that the <a href="https://arxiv.org/pdf/2612.31998#page=28">trade-off between flattening ranks across two cuts</a> persists at any fixed relative Frobenius error below one.</li>
+              <li>In their <a href="https://arxiv.org/pdf/2612.29936#page=22">arithmetic circuit lower bound for the Nisan–Wigderson polynomial</a>, Zhu and Ren use the Gaussian cut formula (ATG, Theorem A.1) to compute the exact cost of auxiliary code tensors.</li>
+            </ul>
+          </dd>
+        </div>
+        <div id="quantum-computing">
+          <dt>Quantum computing <small>Talks 02–03</small></dt>
+          <dd>
+            <ul>
+              <li>How many stabilizer states does it take to approximate <i>n</i> copies of the <i>T</i> state? <a href="https://hexagonmath.org/2612.01733v1">Liu and Zhou</a> and <a href="https://arxiv.org/pdf/2612.22763#page=4">Labib and Russo</a> use planar tensor bounds from ATG to show that the number grows exponentially even at fixed Euclidean error below one.</li>
+              <li>Rao applies ATG Theorem 8.3 to <a href="https://arxiv.org/pdf/2612.39574#page=8">post-selected quantum circuits</a>. How accurately can a shallow circuit route qubits between opposite quadrants of a square grid?</li>
+            </ul>
+          </dd>
+        </div>
+        <div id="number-theory-applications">
+          <dt>Number theory</dt>
+          <dd>
+            <ul>
+              <li id="bsd">For elliptic curves over ℚ, compare the <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">rank equality</a> with the <a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">leading coefficient formula</a> in the Birch and Swinnerton-Dyer conjecture. For the tensor input, see “The adelic bound from modular comparison” in the paper on <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers</a>, which uses ATG Theorem 5.8.</li>
               <li>For abelian varieties over number fields, see <a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf">finiteness of Tate–Shafarevich groups</a>, <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf">Synthetic arithmetic cohomology I</a> (Parts III and V on tensor methods), the <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf">volume calculation in IV</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf">full BSD formula</a>. See also <a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf">Artin twists and equivariant BSD</a>.</li>
               <li>Over global function fields, the <a href="https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf">Tate conjecture for divisors</a> leads to BSD. The proof sketch explains how a counterexample would violate a communication lower bound.</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">Algebraic independence of odd zeta values</a></li>
