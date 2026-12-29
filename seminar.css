@@ -46,6 +46,9 @@ h1 {
 p { margin: 0; }
 p + p { margin-top: .45rem; }
 .semester h3 { margin: 0 0 .65rem; font-size: 1.43rem; font-weight: normal; line-height: 1.3; text-wrap: balance; }
+.atg-title { display: flex; align-items: flex-start; gap: .32em; }
+.atg-title img { flex: none; width: .94em; height: auto; margin-top: .11em; }
+.semester .atg-title img { margin-top: .17em; }
 .semester dl { margin: .7rem 0; }
 .semester nav { display: flex; gap: .5rem 1.4rem; flex-wrap: wrap; font-size: 1.05rem; }
 p + table { margin-top: .65rem; }
