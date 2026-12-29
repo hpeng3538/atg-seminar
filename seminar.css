@@ -121,30 +121,6 @@ td.speaker { color: var(--muted); font: .9rem/1.5 var(--sans); }
 .reading-list dd { line-height: 1.33; text-wrap: pretty; }
 .reading-list ul { margin: 0; padding: 0; list-style: none; }
 .reading-list li + li { margin-top: .2rem; }
-#square-example { margin: 0 0 .35em; scroll-margin-top: .8rem; }
-#square-example summary { color: #116864; }
-.square-note { padding: .35em 0 .8em; margin-bottom: .7em; border-bottom: 1px solid var(--rule); }
-.square-note p { margin: .55em 0 0; line-height: 1.45; text-wrap: pretty; }
-.square-note b { color: var(--ink); }
-.square-note sub, .square-note sup { line-height: 0; font-size: .78em; }
-.square-note sub { font-style: italic; }
-.sq-eq { margin: .5em 0; text-align: center; line-height: 1.75; color: var(--ink); }
-.sq-eq span { display: inline-block; }
-.sq-bound { padding: .8em .2em; color: #104c49; background: #f2f8f7; font-size: 1.12em; }
-.sq-bound math { margin: 0; }
-.wirings { margin: .95rem 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .55rem; }
-.wirings div { text-align: center; color: var(--ink); font: 500 .86rem/1.3 var(--sans); }
-.wirings small { display: block; font: 1.05rem/1.4 Georgia, serif; }
-.wirings svg { display: block; margin: 0 auto .12rem; width: min(100%, 6rem); fill: var(--ink); }
-.wirings text { font: italic 16px Georgia, serif; }
-.wirings path { fill: none; stroke: #116864; stroke-width: 2.6; }
-.wirings .cross { stroke: #b8542d; }
-.wirings .guide { stroke: #bbc7d0; stroke-width: 1; stroke-dasharray: 3 3; }
-@media (max-width: 29rem) {
-  .wirings { grid-template-columns: repeat(2, 1fr); gap: .55rem; }
-  .wirings svg { width: 5.2rem; }
-  .sq-bound { font-size: 1em; }
-}
 #dependencies { margin: 1rem 0 0; break-inside: avoid; }
 .talk-map, .map-key { --arrow: #345472; --context: #99561f; }
 .map-key {

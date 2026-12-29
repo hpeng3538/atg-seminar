@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>Arithmetic Tensor Geometry and Its Applications · Number Theory Learning Seminar · Princeton, Spring 2027</title>
   <link rel="icon" href="atg-triangle.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="seminar.css?v=16">
+  <link rel="stylesheet" href="seminar.css?v=17">
 </head>
 <body class="term">
   <header>
@@ -142,7 +142,7 @@
             <td>
               <details>
                 <summary>From matrix rank to adelic comparison on a square</summary>
-                <p>The matrix with rows (1, 8) and (8, −1) has determinant −65, so its rank drops modulo 5 and 13. For diag(1, <i>p</i><sup><i>m</i></sup>), reduction modulo <i>p</i> loses the exponent <i>m</i>. How does adelic comparison recover this information? We’ll finish with a tensor that pairs opposite corners of a square modulo 2. For which odd prime powers can we replace the diagonals by computations along the sides? We’ll bound the product of those prime powers in terms of the size of the entries.</p>
+                <p>The matrix with rows (1, 8) and (8, −1) has determinant −65, so its rank drops modulo 5 and 13. But for diag(1, <i>p</i><sup><i>m</i></sup>), reduction modulo <i>p</i> loses the exponent <i>m</i>. We’ll see how adelic comparison detects multiplicities and bounds the product of prime powers for a tensor on a square.</p>
                 <p><em>We’ll use the wire lengths and direct sum rule from <a href="#feb-04">Talk 02</a>, switching to natural logarithms. The finite-place sum rule and height bound will carry over to Talk 04.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Height theory, arithmetic tensor geometry</span></p>
@@ -150,7 +150,7 @@
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· §A1 through the diagonal example. Quote Thm. A.1(1)–(3). Recover the scalar product formula first. Keep one geometric functional <i>H</i> for all places and parameters.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Derive the sum rule (5.1) by folding blocks at one finite place. Identify the height bound in (5.2) using Thm. A.1. These are the two inputs for Talk 04.</span></li>
-                    <li><a href="#square-example">Crossing a square modulo prime powers</a> <span>· Allow about 20 minutes at the end for this example. Compare the two diagonals with the three diagrams along the sides, then use tensor powers to count divisibility with multiplicity.</span></li>
+                    <li id="square-example"><a href="ATG-on-a-square.pdf">Crossing a square modulo prime powers</a> <span>· PDF, 2 pages · Final 20 minutes</span></li>
                     <li><a href="ATG-and-primes.pdf">Counting primes with arithmetic tensor geometry</a> <span>· Optional. Compare the matrix proof of Chebyshev’s upper bound on p. 2 with the tensor proof on pp. 3–4. How do the three corners in the picture on p. 1 give a bound on the number of primes?</span></li>
                     <li><a href="https://rh-polymath.zulipchat.com/#narrow/channel/665185-Arithmetic-tensor-geometry/topic/F_q.5BT.5D-analogues/near/653695352">Nelson and Sawin on 𝔽<sub><i>q</i></sub>[<i>T</i>]</a> <span>· Optional. Use the block matrix for <i>k</i> = 4 to see how a gap in the coefficients bounds the rank of a single coefficient.</span></li>
                   </ul>
@@ -454,74 +454,6 @@
         <div>
           <dt>Adelic comparison <small>Talk 03</small></dt>
           <dd>
-            <details id="square-example">
-              <summary>Crossing a square modulo prime powers · Worked example</summary>
-              <div class="square-note">
-                <p>Place four indices <i>i, j, k, ℓ</i> clockwise around a unit square, each taking <i>n</i> = 1024 values. Suppose the entries of an integer tensor <i>T</i> are odd exactly when <i>i</i> = <i>k</i> and <i>j</i> = <i>ℓ</i>. Thus modulo 2 we see two independent wires crossing without interacting.</p>
-                <figure class="wirings" aria-label="Four tensors on a square with their normalized geometric values">
-                  <div>
-                    <svg viewBox="0 0 100 88" aria-hidden="true">
-                      <defs>
-                        <g id="corners">
-                          <circle cx="22" cy="16" r="3.5"/><circle cx="78" cy="16" r="3.5"/>
-                          <circle cx="78" cy="72" r="3.5"/><circle cx="22" cy="72" r="3.5"/>
-                          <text x="9" y="20">i</text><text x="87" y="20">j</text>
-                          <text x="86" y="77">k</text><text x="8" y="77">ℓ</text>
-                        </g>
-                      </defs>
-                      <path class="guide" d="M22 16H78V72H22Z"/>
-                      <path class="cross" d="M22 16L78 72M78 16L54 40M46 48L22 72"/>
-                      <use href="#corners"/>
-                    </svg>
-                    Diagonals<small><i>n</i><sup>√2</sup></small>
-                  </div>
-                  <div>
-                    <svg viewBox="0 0 100 88" aria-hidden="true">
-                      <path class="guide" d="M22 16V72M78 16V72"/>
-                      <path d="M22 16H78M22 72H78"/><use href="#corners"/>
-                    </svg>
-                    Horizontal<small>≤ <i>n</i></small>
-                  </div>
-                  <div>
-                    <svg viewBox="0 0 100 88" aria-hidden="true">
-                      <path class="guide" d="M22 16H78M22 72H78"/>
-                      <path d="M22 16V72M78 16V72"/><use href="#corners"/>
-                    </svg>
-                    Vertical<small>≤ <i>n</i></small>
-                  </div>
-                  <div>
-                    <svg viewBox="0 0 100 88" aria-hidden="true">
-                      <path d="M22 16H78V72H22Z"/><use href="#corners"/>
-                    </svg>
-                    Cycle<small>≤ <i>n</i></small>
-                  </div>
-                </figure>
-                <p><b>Question.</b> How often can the last three diagrams together reproduce <i>T</i> modulo an odd prime power? Take a finite set <i>S</i> of odd primes. For each <i>p</i> in <i>S</i>, choose an integer <i>m</i><sub><i>p</i></sub> ≥ 1 and suppose that, modulo <i>p</i><sup><i>mₚ</i></sup>,</p>
-                <div class="sq-eq"><span><i>T</i><sub>ijkℓ</sub> ≡ <i>A</i><sub>ij</sub><i>B</i><sub>kℓ</sub></span> <span>+ <i>C</i><sub>iℓ</sub><i>D</i><sub>jk</sub></span> <span>+ tr(<i>M</i><sub>i</sub><i>N</i><sub>j</sub><i>P</i><sub>k</sub><i>Q</i><sub>ℓ</sub>).</span></div>
-                <p>The first two terms use <i>n</i> × <i>n</i> matrices. The trace uses 32 × 32 matrices. All of them may depend on <i>p</i> and have entries in the residue ring. We claim that</p>
-                <div class="sq-eq sq-bound">
-                  <math display="block" aria-label="The product over p in S of p to the power m sub p is at most the squared Frobenius norm of T">
-                    <munder><mo>∏</mo><mrow><mi>p</mi><mo>∈</mo><mi>S</mi></mrow></munder>
-                    <msup><mi>p</mi><msub><mi>m</mi><mi>p</mi></msub></msup>
-                    <mo>≤</mo><msubsup><mrow><mo>‖</mo><mi>T</mi><mo>‖</mo></mrow><mi mathvariant="normal">F</mi><mn>2</mn></msubsup>
-                    <mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>ℓ</mi></mrow></munder><msubsup><mi>T</mi><mrow><mi>i</mi><mi>j</mi><mi>k</mi><mi>ℓ</mi></mrow><mn>2</mn></msubsup><mo>.</mo>
-                  </math>
-                </div>
-                <p>Why is a single cut inconclusive? Across the cut separating the top row from the bottom row, the vertical term alone can have rank <i>n</i>². Across the left–right cut, the horizontal term can do the same.</p>
-                <p><b>Input.</b> This seminar example is a corollary of adelic comparison. Use the formulation over ℚ in <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=28">Dedekind zeta, §§4.2–4.3, Theorem 4.2</a>. The half-perimeter is 2. Write <i>R</i> = exp(<i>H</i>/2) and <i>r</i><sub>p,s</sub> = exp(<i>B</i><sub>p</sub>/2), where <i>B</i><sub>p</sub> is the local supremum at parameter 2<i>s</i>. For a nonzero integral tensor <i>Y</i> and any <i>s</i> &gt; 0,</p>
-                <div class="sq-eq"><span><i>r</i><sub>p,s</sub>(<i>Y</i>) ≤ <i>R</i>(<i>Y</i>),</span> &nbsp; <span>∑<sub>p</sub> log(<i>R</i>(<i>Y</i>)/<i>r</i><sub>p,s</sub>(<i>Y</i>)) ≤ <i>s</i> log ‖<i>Y</i>‖<sub>F</sub>.</span></div>
-                <p>The direct sum rule gives subadditivity by folding the blocks together. The geometric value <i>R</i> is multiplicative. The local supremum respects powers of a single tensor since taking a positive power commutes with taking a supremum. Multiplication by <i>p</i> preserves <i>R</i> and multiplies <i>r</i><sub>p,s</sub> by <i>p</i><sup>−<i>s</i></sup>. Use the same <i>H</i> for all primes and scales.</p>
-                <p><b>1. Price the wires.</b> A wire of dimension <i>d</i> and length <i>L</i> contributes a factor <i>d</i><sup><i>L</i>/2</sup> to the normalized value. For the crossing <i>X</i><sub>ijkℓ</sub> = δ<sub>ik</sub>δ<sub>jℓ</sub>, both diagonals have length √2. Write <i>X</i> = <i>T</i> + 2<i>F</i> with <i>F</i> integral. Then</p>
-                <div class="sq-eq"><i>n</i><sup>√2</sup> = <i>r</i><sub>2,s</sub>(<i>X</i>) ≤ <i>R</i>(<i>T</i>) + 2<sup>−<i>s</i></sup><i>R</i>(<i>F</i>).</div>
-                <p>Let <i>s</i> tend to infinity to get <i>R</i>(<i>T</i>) ≥ <i>n</i><sup>√2</sup>. For a fixed odd prime in <i>S</i>, lift the matrices to integers and call their three-term expression <i>U</i>. Each pairing uses two unit wires of dimension <i>n</i>. Expanding the trace gives four unit wires of dimension 32, one summation index per edge. Local maps cannot increase <i>R</i>, so each term costs at most <i>n</i> = 32². Thus <i>R</i>(<i>U</i>) ≤ 3<i>n</i> ≤ <i>R</i>(<i>T</i>)/5. This last inequality explains the choice of 1024.</p>
-                <p><b>2. Amplify the saving.</b> Write <i>T</i> = <i>U</i> + <i>p</i><sup><i>mₚ</i></sup><i>E</i>. Then <i>E</i> is integral and <i>R</i>(<i>E</i>) ≤ 6<i>R</i>(<i>T</i>)/5. Expand an even tensor power of order <i>k</i>, grouping the factors at each vertex. Let <i>L</i> be the sum of the terms with at most <i>k</i>/2 copies of <i>E</i>. Each has at least <i>k</i>/2 copies of <i>U</i>. There are at most 2<sup><i>k</i></sup> terms, so</p>
-                <div class="sq-eq"><i>R</i>(<i>L</i>) ≤ <i>c</i><sup><i>k</i></sup><i>R</i>(<i>T</i>)<sup><i>k</i></sup>, &nbsp; <i>c</i> = 2√6/5 &lt; 1.</div>
-                <p>The remaining sum <i>T</i><sup>⊗<i>k</i></sup> − <i>L</i> is divisible entrywise by <i>p</i><sup><i>mₚk</i>/2</sup>. Dividing by this power leaves an integral tensor of geometric value at most (1 + <i>c</i><sup><i>k</i></sup>)<i>R</i>(<i>T</i>)<sup><i>k</i></sup>. Applying the local sum bound gives</p>
-                <div class="sq-eq"><span>(<i>r</i><sub>p,s</sub>(<i>T</i>)/<i>R</i>(<i>T</i>))<sup><i>k</i></sup> ≤ <i>c</i><sup><i>k</i></sup></span> <span>+ (1 + <i>c</i><sup><i>k</i></sup>) <i>p</i><sup>−<i>smₚk</i>/2</sup>.</span></div>
-                <p><b>3. Sum over primes.</b> Taking <i>k</i>th roots and letting <i>k</i> grow gives <i>r</i><sub>p,s</sub>(<i>T</i>)/<i>R</i>(<i>T</i>) ≤ max(<i>c</i>, <i>p</i><sup>−<i>smₚ</i>/2</sup>). Choose one <i>s</i> &gt; 0 small enough that the second term wins for every <i>p</i> in the finite set <i>S</i>. Each contributes at least (<i>s mₚ</i>/2) log <i>p</i> to the comparison inequality. Cancel <i>s</i> and exponentiate to obtain the claim.</p>
-                <p><a href="#feb-11">Back to Talk 03</a></p>
-              </div>
-            </details>
             <ul>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the planar case of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=16">ATG Thm. 5.8</a>, and §H for the separate comparison of Hodge filtrations</li>
             </ul>
@@ -672,8 +604,8 @@
     function revealReading(hash, focus) {
       const target = document.getElementById(hash.slice(1));
       if (!target) return;
-      const panel = target.matches('details') ? target : target.querySelector('details');
-      if (!panel || (!target.matches('tr') && target !== panel)) return;
+      const panel = target.closest('details') || (target.matches('tr') && target.querySelector('details'));
+      if (!panel) return;
       panel.open = true;
       if (focus) panel.querySelector('summary').focus({preventScroll: true});
     }
