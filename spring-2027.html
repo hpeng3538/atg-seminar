@@ -64,7 +64,7 @@
       <dd><a href="https://hpeng3538.github.io/">Hao Peng</a> and
         <a href="https://www.math.princeton.edu/people/shou-wu-zhang">Shou-Wu Zhang</a></dd>
       <dt>Meetings</dt>
-      <dd>70 minutes, with 60 minutes for the talk and 10 for discussion or extra time at the board.
+      <dd>Each session lasts an hour, including questions. We’ll reserve up to 10 extra minutes if needed.
         Day, time and location to be confirmed.</dd>
       <dt>Format</dt>
       <dd>There will be no Zoom sessions, and talks will not be recorded.
@@ -94,14 +94,14 @@
             <td>
               <details>
                 <summary>Tensor rank, flattenings and matrix multiplication</summary>
-                <p>How many scalar multiplications does it take to multiply two 2 × 2 matrices? We’ll write the usual eight products as a tensor, group the factors at each point and make a cut of rank four. We’ll use this example to define tensor products, direct sums and restrictions, then show why a bilinear algorithm with <i>r</i> products is equivalent to a restriction of coordinatewise multiplication in dimension <i>r</i>.</p>
+                <p>How many scalar multiplications does it take to multiply two 2 × 2 matrices? We’ll write the usual eight products as a tensor, group the factors at each point and make a cut of rank four. We’ll use this example to define tensor products, direct sums and restrictions, then show why four products cannot suffice even though the flattening has rank four.</p>
                 <p><em>We’ll start from basic linear algebra. No background in tensor theory or algorithms is assumed.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Algebraic complexity theory, fast matrix multiplication</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2">Arithmetic tensor geometry (ATG), p. 2</a> <span>· §1.1, the conventions for grouping, restrictions and direct sums.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">ATG, p. 6</a> <span>· First two paragraphs of §2. Why does the flattening <i>A</i> ↦ (<i>B</i> ↦ <i>AB</i>) have rank four? Try <i>B</i> = <i>I</i>.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">ATG, p. 6</a> <span>· First two paragraphs of §2. Why does the flattening <i>A</i> ↦ (<i>B</i> ↦ <i>AB</i>) have rank four? Why does its image contain no rank-one operator?</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">ATG, pp. 7–8</a> <span>· §3.1 through the definition of tensor rank. Skip Prop. 3.1.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf#page=2">Matrix multiplication, pp. 2–3</a> <span>· Use the opening paragraph of §1.1 and Fig. 1 to label the three indices in the 2 × 2 example. Stop there.</span></li>
                   </ul>
@@ -151,7 +151,7 @@
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· Quote Thm. A.1(1)–(3). One <i>H</i> works for all places and parameters. For each <i>v</i> and λ &gt; 0 we get a distribution on local functionals <i>P</i><sub>v</sub>. Each draw evaluates all tensors. The theorem makes no uniqueness claim. Why do the scalar and direct sum rules still determine the diagonal example?</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Fold blocks to prove (5.1) for <i>H</i>. The finite-place rule just below (5.2) holds for each draw of <i>P</i><sub>v</sub>. Use (5.2) to recover the product formula for scalars and bound the weighted sum of expected gaps by λ times the height.</span></li>
-                    <li id="square-example"><a href="ATG-on-a-square.pdf">Crossing a square modulo prime powers</a> <span>· Final 20 minutes. The two-page example uses local suprema. With Thm. A.1, bound each draw before averaging. If time is short, quote the tensor-power estimate in Step 2.</span></li>
+                    <li id="square-example"><a href="ATG-on-a-square.pdf">Crossing a square modulo prime powers</a> <span>· The two-page example uses local suprema. With Thm. A.1, bound each draw before averaging. Quote the tensor-power estimate in Step 2 and show how it bounds the product over the odd primes.</span></li>
                     <li><a href="ATG-and-primes.pdf">Counting primes with arithmetic tensor geometry</a> <span>· Optional. Compare the matrix proof of Chebyshev’s upper bound on p. 2 with the tensor proof on pp. 3–4. How do the three corners in the picture on p. 1 give a bound on the number of primes?</span></li>
                     <li><a href="https://rh-polymath.zulipchat.com/#narrow/channel/665185-Arithmetic-tensor-geometry/topic/F_q.5BT.5D-analogues/near/653695352">Nelson and Sawin on 𝔽<sub><i>q</i></sub>[<i>T</i>]</a> <span>· Optional. Use the block matrix for <i>k</i> = 4 to see how a gap in the coefficients bounds the rank of a single coefficient.</span></li>
                   </ul>
@@ -172,15 +172,15 @@
             <td>
               <details>
                 <summary>Local recovery and the entropy bound</summary>
-                <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Can we recover it modulo 5 and modulo 13? We’ll compare stacking two rows with taking their direct sum. Since deletion and recovery act at the same point, the error is itself a restriction of the original tensor. We’ll use this observation to prove the entropy bound (5.3).</p>
-                <p><em><a href="#feb-11">Talk 03</a> supplies the finite-place sum rule and the height bound. The local recovery map may vary with the prime.</em></p>
+                <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Why can we recover it modulo 5 and 13 but not modulo 25? A determinant bounds the rank lost when rows can be recovered at many primes. We’ll extend the argument to tensor slices and see how optimizing a single variable gives the binary entropy bound.</p>
+                <p><em>We’ll use the comparison from <a href="#feb-11">Talk 03</a> in its integer form. We’ll work with integer arrays and ordinary congruences.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Information theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· Prove Lemma 5.1. Write the error as (<i>I</i> − φ<sub>v</sub>π)<i>Y</i>, where π deletes the block and φ<sub>v</sub> restores it approximately. Substitute the given value of <i>z</i> to obtain (5.3).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, p. 29</a> <span>· Take the parameter bounds as given. To check (5.8), track the powers of <i>e</i><sup><i>X</i></sup> using the weaker bound on <i>R</i>. Why does −512 + 410 + 1 + 100 = −1 suffice?</span></li>
-                    <li><span>Optional. In a tensor power, count the ways to choose which factors contribute an error. How does binary entropy enter the count?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· Prove the integer case of Lemma 5.1. If <i>Y</i> = <i>V</i> + <i>p</i><sup><i>k</i></sup><i>E</i>, why is the divided error <i>E</i> itself a restriction at one site? Quote the integer form of the product inequality from (5.2).</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, p. 28</a> <span>· In (5.3), write ρ for the fraction of the spectral value retained. Put <i>x</i> = exp(−<i>z</i>) to get ρ ≥ <i>x</i><sup><i>u</i></sup> − <i>x</i>. Choose <i>x</i><sup>1−<i>u</i></sup> = <i>u</i>. Optional. Use the binomial theorem to check optimality.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, p. 29</a> <span>· For (5.8), use the supplied parameter bounds. Stack the helpers and append the block carrying <i>S</i>₁ − <i>S</i>₂. Why does its extra cost stay below one even after taking many copies?</span></li>
                   </ul>
                 </div>
               </details>
@@ -194,18 +194,19 @@
             <td>
               <details>
                 <summary>Vojta’s inequality and the <i>abc</i> conjecture</summary>
-                <p>Why does 1 + 8 = 9 give a truncated count of log 6? We’ll pass from [1 : 9] to [<i>a</i> : <i>c</i>] and deduce <i>abc</i> from Theorem A on the line marked at 0, 1 and ∞.
-                  <br>How do tensors enter the proof? Suppose the joint count on a product of marked lines fell too far below the height. The multiplicities omitted from the count would supply extra divisibility. Together with local simulations, this would let us insert a block at bounded extra cost. One point records its position. Two others use a polynomial test to check a shared guess. In the ideal output only correct guesses survive, so all three points share the position at a geometric cost that grows with the word length.</p>
-                <p><em>We’ll quote the reduction in §§6–7 and the insertion bound (Lemma 5.2), which uses the entropy estimate from <a href="#feb-25">Talk 04</a>.</em></p>
+                <p>If two coordinates hit marked points modulo the same prime, the joint count records that prime once. Where does the extra multiplicity go? After deducing <i>abc</i> on the three-marked line, we’ll see how a shortfall in the joint count would produce two matrices of Taylor coefficients. The first has small entries and the second has a large common divisor.
+                  <br>At each simulation prime we can recover their difference. Yet the polynomial test annihilates that difference at the target. How does the arithmetic saving let us insert the first matrix alone, and why does recognizing its position cost more?</p>
+                <p><em>We’ll use the recovery bound from <a href="#feb-25">Talk 04</a> and work out the three-position test. We’ll quote the auxiliary polynomial construction and the decoder estimates.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Diophantine geometry, Diophantine approximation</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=2">Vojta, pp. 2–3</a> <span>· Thm. A and Cor. 1.1 over ℚ. Reduce [1 : 9] modulo 2 and 3. For coprime <i>a</i> + <i>b</i> = <i>c</i>, which primes send [<i>a</i> : <i>c</i>] to each mark?</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=6">Vojta, pp. 6–7</a> <span>· §1.6, “Encoding the gain” through “Why the test is impossible.” In 1 × 8 × 9, the repeated factors give 72/6 = 12. Explain why log 12 − log 8 = log 9 − log 6, then identify log(<i>abc</i>/rad(<i>abc</i>)) − log(<i>ab</i>) with the height minus the truncated count.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=16">Vojta, pp. 16–18</a> <span>· Thm. 3.1 and Fig. 1 only. At each simulation prime ℓ, a group of helpers sums to <i>S</i>₁ − <i>S</i>₂ modulo a high power of ℓ. At each certificate prime <i>p</i>, one polynomial matrix <i>G</i> of bounded degree must satisfy <i>GS</i>₁ ≡ <i>I</i> at the target and <i>GD</i><sub><i>i</i></sub> ≡ 0 at each helper’s own label, to the prescribed jet order.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, pp. 28–30</a> <span>· Fig. 3 and (5.10). Write out the three terms for <i>m</i> = 3. Which point records the position? Lemma 5.2 bounds the extra cost uniformly up to a cutoff.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">Vojta, p. 33</a> <span>· §5.5, ideal output only. Why do just three of the nine pairs of positions survive? The full proof needs large <i>m</i> and a bound on the error between the actual and ideal outputs.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=6">Vojta, pp. 6–7</a> <span>· §1.6, “Encoding the gain” through “Why the test is impossible.” Use 1 + 8 = 9 to compare log 12 − log 8 with log 9 − log 6. Take Theorem A on the marked line as given.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=36">Vojta, pp. 36–37</a> <span>· §6.1 through (6.1). Which marked form is smallest at infinity? Which has the highest order at a given prime?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=48">Vojta, pp. 48–50</a> <span>· Read (7.10), (7.12) and (7.13). Find the common factor in <i>S</i>₂ and see why helpers keep more Taylor coefficients. Quote the construction of the labels.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=16">Vojta, pp. 16–17</a> <span>· Thm. 3.1 and Fig. 1. Compare the local congruences (3.2) with the single test (3.3). The construction on p. 51 gives the identity on both target matrices.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, pp. 29–31</a> <span>· Fig. 3, (5.8), (5.10) and Lemma 5.2. Choose <i>S</i>₁ at infinity and <i>S</i>₂ at finite primes. Check the two global norm bounds and quote the placewise comparison inequality.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">Vojta, pp. 33–34</a> <span>· §5.5. Write out the nine pairs of positions for <i>m</i> = 3. Quote the large-<i>m</i> estimates, including Lemma 5.3. The error grouping is optional.</span></li>
                   </ul>
                 </div>
               </details>
@@ -224,15 +225,17 @@
             <td>
               <details>
                 <summary>From simultaneous comparison to the fixed line test</summary>
-                <p>How can a bound on the mean order of a filtration rule out an algebraic relation among periods? We’ll start with the images of one subgroup of (ℤ/2<sup><i>j</i></sup>ℤ)² under <i>x</i> and <i>x</i> + 2<i>y</i>. At a number field point, we’ll take the mean order bound as given. If an algebraic line lay in the kernel of a row satisfying the spanning condition, we could give it an arbitrarily high filtration index. The resulting contradiction gives the fixed line test.</p>
-                <p><em><a href="#feb-11">Talk 03</a> gives background on adelic comparison. We’ll state the spanning hypothesis needed in Talk 07.</em></p>
+                <p>Integrating <i>dz</i>/<i>z</i> once counterclockwise around zero gives 2π<i>i</i>. How can the Galois action on roots of unity tell us about linear relations among periods? We’ll compare the images of one input under several rows, derive a bound on the mean order of a filtration at a point, and use it to rule out an algebraic line in the kernel.</p>
+                <p><em>We’ll use adelic comparison from <a href="#feb-11">Talk 03</a> as background. We’ll quote Theorems 5.2 and 5.5 and prove the point case of Proposition 7.1 needed for Corollary 7.2.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Periods, Galois representations, transcendence theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=2">Periods, pp. 2–3</a> <span>· Read “Mean orders of vanishing” and the paragraph on arithmetic tensor geometry. Why must both projections use the same subgroup?</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Periods, p. 39</a> <span>· Quote Proposition 7.1. Track which subgroup stays fixed as the rows change. Use the mean order bound without proof.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40">Periods, p. 40</a> <span>· Prove Corollary 7.2 at a point. Repeat the proposed line at each step of a filtration and explain why the spanning condition must survive a finite extension.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=42">Periods, pp. 42–43</a> <span>· §8.1, “Systems and compatible maps.” Use the loop on the punctured line to identify the three realizations. Which way does the matrix of integrals go?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=26">Periods, pp. 26–28</a> <span>· Use one subgroup for all the rows. Read the subgroup model for a state and the two size inequalities (5.1)–(5.2). Skip the construction of the state space.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=30">Periods, pp. 30–31</a> <span>· Quote Thm. 5.2, parts (1) and (3). In (5.3), distinguish the test flag from the Hodge flag. Why is a uniform lower bound on the active length essential?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=33">Periods, pp. 33–34</a> <span>· Quote Thm. 5.5. Hold the complex point fixed and vary the finite marking. Why must one choice work for every row and every short interval of digits?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Periods, pp. 39–40</a> <span>· Prove Prop. 7.1 for the full system at a point. Distinguish transport of the row from equality of the limiting sizes in (7.1). Cancel 2<i>Rq</i> using (7.2). Then prove Cor. 7.2 by repeating one line. Why must spanning survive every finite extension?</span></li>
                   </ul>
                 </div>
               </details>
@@ -246,15 +249,15 @@
             <td>
               <details>
                 <summary>From 2π<i>i</i> and log 2 to elliptic periods</summary>
-                <p>Could 2π<i>i</i> and log 2 satisfy a polynomial relation over the algebraic numbers? Integrating <i>dz</i>/<i>z</i> around 0 and from 1 to 2 gives the period matrix. We’ll turn a quadratic relation into a linear one among six monomials, then use Kummer theory and the fixed line test to handle any degree. We’ll close with a short application of the orbit bound to the two periods and two quasiperiods of a non-CM elliptic curve.</p>
+                <p>Could 2π<i>i</i> and log 2 satisfy a polynomial relation over the algebraic numbers? Adding the path from 1 to 2 to the loop around 0 gives a second period. We’ll use the fourth root of 2 to find an independent direction in the Galois action, then turn a polynomial relation of any degree into a single row to which the fixed line test applies. We’ll close with a short application of the orbit bound to the two periods and two quasiperiods of a non-CM elliptic curve.</p>
                 <p><em>Use the fixed line test from <a href="#mar-18">Talk 06</a>. We’ll need the spanning condition after every finite extension of the base field.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Transcendence theory, Kummer theory, elliptic curves</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=9">Schanuel, pp. 9–10</a> <span>· Loop and path matrix in §3.1, action on roots in §3.2 and Lemma 3.1 (statement only).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=11">Schanuel, pp. 11–12</a> <span>· Use the substitution in §3.3 and prove Prop. 3.2 for the single endpoint 2. Explain why a polynomial vanishing on a dense orbit is zero. Take compatibility of the polynomial spaces as given.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40">Periods, p. 40</a> <span>· Apply Corollary 7.2 to the polynomial itself.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=9">Schanuel, pp. 9–10</a> <span>· Read the comparison matrix in §3.1 and the action on roots in §3.2. For Lemma 3.1, prove only the case of the endpoint 2. Why can’t its positive fourth root lie in the tower of 2-power roots of unity?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf#page=11">Schanuel, pp. 11–12</a> <span>· Check the substitution in §3.3 on the monomial <i>XY</i>. Explain how the symmetric power gives the same polynomial space in all three realizations, then prove Prop. 3.2 for the endpoint 2.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40">Periods, p. 40</a> <span>· Apply Corollary 7.2 to the coefficient vector. Check why the translates still span after extending the coefficient field.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">Periods, p. 41</a> <span>· Quote Theorem 7.3 and Serre’s open image theorem. Why does the orbit of the period matrix contain every invertible matrix? Why would testing one row at a time miss some relations?</span></li>
                   </ul>
                 </div>
@@ -269,14 +272,14 @@
             <td>
               <details>
                 <summary>Approximate Walsh–Hadamard rigidity and threshold circuits</summary>
-                <p>The Walsh–Hadamard matrix has entries (−1)<sup><i>x</i>·<i>y</i></sup> for <i>n</i>-bit strings <i>x</i> and <i>y</i>. How low can its rank drop if we allow small errors almost everywhere and arbitrary changes on a small fraction of entries? We’ll use three XOR operations to swap two registers, draw the swap in a rectangle and apply the ATG correlation bound to prove a rank lower bound of 2<sup>Ω(√<i>n</i>)</sup> over the reals. For depth-two threshold circuits, what changes when only the signs matter?</p>
-                <p><em>We’ll begin with a brief review of wire lengths and the sum bound from <a href="#feb-04">Talk 02</a>. We’ll use base-two logarithms. No number theory is needed.</em></p>
+                <p>The Walsh–Hadamard matrix has entries (−1)<sup><i>x</i>·<i>y</i></sup> for <i>n</i>-bit strings <i>x</i> and <i>y</i>. How low can its rank drop if we allow small errors almost everywhere and arbitrary changes on a small fraction of entries? Three XOR operations turn the problem into a swap of two registers. Low rank and sparse corrections shorten different sides of a rectangle. We’ll use the ATG correlation bound to show that even an approximate swap forces a rank lower bound of 2<sup>Ω(√<i>n</i>)</sup> over the reals. Why does getting the signs right in a threshold circuit require a separate argument?</p>
+                <p><em>We’ll start with a brief review of wire lengths and the sum bound from <a href="#feb-04">Talk 02</a>, using base-two logarithms. No number theory is needed.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Circuit complexity, asymptotic tensor theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=2">Inner product is hard for depth-two threshold circuits, §§1–2</a> <span>· Read the opening theorem for motivation. In §2, work through Figs. 1–2. Why do low rank and sparsity shorten the network in different directions?</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2389">ATG, Thm. 8.3</a> <span>· Quote the correlation bound in the plane, taking Thm. 5.8 for granted. Correct the exceptional entries. Compare the resulting swap construction first with the low-rank approximation to bound ranks, then with the exact Walsh matrix to bound the error.</span></li>
+                    <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=2">Inner product is hard for depth-two threshold circuits, §§1–2</a> <span>· Read Theorem 1.1 for motivation. Use Figs. 1–2 to draw the two cuts and three networks. How should the rectangle’s height depend on <i>n</i>?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2389">ATG, Thm. 8.3</a> <span>· Quote the planar bound using Thm. 5.8. Compare the corrected matrix with the low-rank matrix for the two rank bounds, then with the exact Walsh matrix for the error. Check the cosine penalty on a truncated diagonal.</span></li>
                     <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/tex/error.tex#L5-L17">Threshold circuits, §4</a> <span>· Optional. Compare the numerical error allowed here with the paper’s auxiliary polynomial argument. Leave the full circuit lower bound to further reading.</span></li>
                   </ul>
                 </div>
@@ -291,14 +294,14 @@
             <td>
               <details>
                 <summary>RH I. A prime sum criterion and the size of a binary output</summary>
-                <p>We’ll state the Riemann hypothesis for ζ(<i>s</i>) and take for granted that Zhuang’s prime sum estimate implies it. What does the tensor argument have to prove? We’ll split (1, 2] into intervals and shift each by a power of two. We’ll find a single dilation that works for two choices of shifts. When a dilation fails the test, how much larger is the weighted prime sum, counted with multiplicity <i>m</i>, than the logarithmic height of an integer written in <i>m</i> + <i>a</i> bits?</p>
+                <p>We’ll state the Riemann hypothesis for ζ(<i>s</i>) and take for granted that Zhuang’s prime sum estimate implies it. What does the tensor argument have to prove? We’ll split (1, 2] into intervals and shift each by a power of two. We’ll find a single dilation that works for two choices of shifts and see why consecutive estimates must use the same dilation. When a dilation fails the test, how much larger is the weighted prime sum, counted with multiplicity <i>m</i>, than the logarithmic height of an integer written in <i>m</i> + <i>a</i> bits?</p>
                 <p><em>No prior talks or background in analytic number theory are required. We’ll take the multiplicity as given and return to the comparison in Talk 13.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, height theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=5">Zhuang v2, pp. 5–8</a> <span>· Read §1.2 through Theorem 2 and Example 3. Explain the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>² and distinguish the individual shifts from the common dilation.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Work out Example 92 at <i>s</i> = 3/2. Bound the logarithmic measure of the union of the two exceptional sets. Use §17 only for the statement that Theorem 2 implies RH.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Use Example 92 at <i>s</i> = 3/2. Check one endpoint and use the intervals in Figure 32 to bound the union of the two exceptional sets. Explain why varying the dilation can change the phase of an oscillating term. Quote the analytic implication in §17.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=109">Zhuang, p. 109</a> <span>· Read only the opening of §13.2. When the test in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=7">(2)–(3) on p. 7</a> fails, compare <i>mG</i><sub><i>e</i></sub>(<i>s</i>) with (<i>m</i> + <i>a</i>) log 2. Assume <i>a</i> log 2 &lt; 8 log <i>m</i> and skip the interval estimates.</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-line-one">Nelson, ERH Part V</a> <span>· Optional. See how the arithmetic bound works in a simpler setting on the line Re <i>s</i> = 1.</span></li>
                   </ul>
@@ -314,7 +317,7 @@
             <td>
               <details>
                 <summary>RH II. Binary carries and digit recovery</summary>
-                <p>A change in one summand turns the corrected binary sum 22 into 30. Which bit changes, and why do the lower bits stay fixed? In the same example the output remainders are 7 and 5. They agree modulo two, but evaluating <i>y</i>(<i>y</i> − 1)/2 before reducing modulo two distinguishes them. We’ll use two copies of a coefficient table to read a bit of the remainder while keeping the original shared index.</p>
+                <p>A change in one summand turns the corrected binary sum 22 into 30. Which bit changes, and why do the lower bits stay fixed? In the same example the output remainders are 7 and 5. They agree modulo two, but evaluating <i>y</i>(<i>y</i> − 1)/2 before reducing modulo two distinguishes them. In this example two copies of a coefficient table let us read a bit while keeping the original shared index. We’ll see where this calculation breaks down and how the full construction places the recovered bit at a new site.</p>
                 <p><em>Use the local maps and shared indices from <a href="#feb-04">Talk 02</a>. This talk is independent of the prime sum criterion.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elementary number theory, algebraic complexity theory</span></p>
@@ -322,7 +325,7 @@
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=73">Zhuang, p. 73</a> <span>· In Example 51, change only the split in row 3. Account for bit 3 already present in the partial sum 14. Keep the remainders 7 and 5 for Example 74.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–117</a> <span>· Use (144)–(145) to read bit 1 of each remainder. Compute the slice for (5, 7) in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=117">Example 74</a> and reduce it modulo two.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=58">Zhuang, p. 58</a> <span>· In Example 40, which bit of the column index recovers the row, and which gives the new label? For the full output, quote the placement estimate on <a href="https://hexagonmath.org/pdf/2612.04488v2#page=118">p. 118</a>.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=58">Zhuang, p. 58</a> <span>· In Example 40, which bit of the column index recovers the row, and which gives the new label? Why does the same slice fail for (5, 5)? Quote Lemma 48 and check the two cases for the output on <a href="https://hexagonmath.org/pdf/2612.04488v2#page=118">p. 118</a>.</span></li>
                   </ul>
                 </div>
               </details>
@@ -336,14 +339,14 @@
             <td>
               <details>
                 <summary>RH III. The geometric gain from reading extra digits</summary>
-                <p>Where should we read the extra digits? We’ll write the same output in two ways and cancel the matching low bits. The half-perimeter of a triangle then bounds the cost of copying the remaining bits to <i>D</i>. Comparing the origin with <i>D</i>/16 gives a saving of (log 2)/32 per extra bit in this estimate, before the cost of recording the quotient and the other errors.</p>
+                <p>The same residue can be expressed as a sum on either side of a midpoint. Why can the midpoint recover it at no extra cost? We’ll use this fact to cancel the matching low bits. The half-perimeter of a triangle then bounds the cost of copying the remaining bits to <i>D</i>. Comparing the origin with <i>D</i>/16 gives a saving of (log 2)/32 per extra bit in this estimate, before the cost of recording the quotient and the other errors.</p>
                 <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the corrected sum from <a href="#apr-15">Talk 10</a>. Talk 12 needs the two formulas for the output. Talk 13 needs the geometric lower bound.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">Zhuang, pp. 71–74</a> <span>· Recall (65). Use Theorem 52(ii) and Proposition 54 to explain why the correction is available at <i>D</i> before canceling the low bits. Quote (71) and skip §§10.2–10.6.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· Use (112) to locate both expressions for the output and the signed quotient. Cancel the low bits, derive (114) and compare the bounds at 0 and 1/16. Quote the error estimates and the final bound (113) in Proposition 64.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">Zhuang, pp. 71–74</a> <span>· Recall (65). Quote Theorem 52(ii). In Proposition 54, follow a single group element along the two rays from <i>D</i>. Why does the wire left between the endpoints cost exactly as much as the two wires used? Quote (71) and skip §§10.2–10.6.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· Use (112) to locate both expressions for the output and the signed quotient. Cancel the low bits and compare the two triangles in (114). Use (115) to obtain the gain in (116). Quote the error estimates for (113).</span></li>
                   </ul>
                 </div>
               </details>
@@ -357,13 +360,13 @@
             <td>
               <details>
                 <summary>RH IV. Prime divisibility at two sites</summary>
-                <p>How can we apply Fermat’s congruence when two different sites hold the summands of an integer? We’ll prove a divisibility estimate for a polynomial remainder and work out the local changes of indices at <i>p</i> = 3. Using one formula for the output in each half-plane, we’ll deduce the multiplicity bound needed for the prime sum.</p>
+                <p>How can we apply Fermat’s congruence when two different sites hold the summands of an integer? At <i>p</i> = 3 we’ll see how two changes of indices reveal divisibility while preserving the score assigned to the degrees. Using one formula for the output in each half-plane, we’ll deduce the multiplicity bound needed for the prime sum.</p>
                 <p><em>Use the coefficient indices from <a href="#apr-15">Talk 10</a> and the two expressions in (112) from <a href="#apr-22">Talk 11</a>. <a href="#apr-08">Talk 09</a> explains the prime weight.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elementary number theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=96">Zhuang, pp. 96–99</a> <span>· Prove Lemma 65. In Example 66, use (119) to follow one coefficient through 8 → 4 → 6 → 4 → 8. Quote Theorem 67 for the general comparison.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=96">Zhuang, pp. 96–99</a> <span>· Prove Lemma 65. In Example 66, use (119) to follow one coefficient through 8 → 4 → 6 → 4 → 8. Check why borrowing a power at either site preserves the score. Quote Theorem 67 and omit the general inverse.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=102">Zhuang, p. 102</a> <span>· Quote Theorem 68 for the increase in multiplicity from 1 to <i>m</i>. In <a href="https://hexagonmath.org/pdf/2612.04488v2#page=105">Corollary 69 on p. 105</a>, use the second expression in (112) above the axis and the first below it. Quote Lemma 70.</span></li>
                   </ul>
                 </div>
@@ -378,14 +381,14 @@
             <td>
               <details>
                 <summary>RH V. Two bounds on the same tables and the deduction of RH</summary>
-                <p>Suppose the exceptional dilations have too large a logarithmic measure. A weighted binomial sum turns the excess in the prime sum into an upper bound for every table in a finite list. Digit recovery gives a lower bound for at least one table. Why must we fix the list before choosing the prices? We’ll put the two bounds together at the same prices, prove Theorem 2 and deduce RH.</p>
+                <p>Suppose the exceptional dilations have too large a logarithmic measure. We’ll see how a weighted binomial sum cancels the degree dependence in the product inequality. With the interval estimates this gives an upper bound for every table in a finite list. Digit recovery gives a lower bound for at least one table. Why must we fix the list before choosing the prices? We’ll put the two bounds together at the same prices, prove Theorem 2 and deduce RH.</p>
                 <p><em>Use the height comparison from <a href="#apr-08">Talk 09</a>, the geometric lower bound from <a href="#apr-22">Talk 11</a> and the multiplicity estimate from <a href="#apr-29">Talk 12</a>. Finish by invoking the analytic implication stated in Talk 09.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Recall the product inequality (41) for one integer tensor at several primes.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=107">Zhuang, pp. 107–109</a> <span>· Derive (130) for a single coefficient row by the binomial theorem. Use Talk 09 to check the height margin. Quote the interval estimates in §13.2.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=107">Zhuang, pp. 107–109</a> <span>· Derive (130) for a single row. Use the affine dependence on the score parameter on p. 109 and quote the cancellation step. Check the height margin from Talk 09 and quote the interval estimates through (143).</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–119</a> <span>· Quote Lemma 73. Use (148)–(149) to identify the binary rows common to both estimates. Take (151)–(152) as given. In <a href="https://hexagonmath.org/pdf/2612.04488v2#page=119">§14.2</a>, fix the list, choose common prices and compare (153) with the upper bound. Which table can depend on the prices?</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">Nelson, ZH 33</a> <span>· Optional. Theorem 33.3.3 separates the two estimates from the final contradiction.</span></li>
                   </ul>
@@ -406,8 +409,9 @@
 
     <section aria-labelledby="speakers">
       <h2 id="speakers">Guide for speakers</h2>
-      <p>Please prepare 50 minutes of material, allowing time to write formulas and draw diagrams.
-        You may assume the prerequisites listed for your talk. Questions are welcome throughout.</p>
+      <p>Please prepare 50 minutes of material, including time to write formulas and draw diagrams.
+        Questions are welcome throughout the hour. You may assume the prerequisites listed for your talk.
+        Leave optional calculations for the notes.</p>
       <p>Start with a general version of the result that is easy to state. Then choose
         a special case that is easier to prove and still interesting in its own right.
         Walk us through the proof, pointing out where the main idea of the general
@@ -467,7 +471,7 @@
           <dt>Vojta and <i>abc</i> <small>Talks 04–05</small></dt>
           <dd>
             <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a>, §5.1 on local approximation, §§5.2–5.3 on the insertion bound and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=31">§§5.4–5.5</a> on the actual test. The end of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">p. 33</a> explains how grouping the errors reduces <i>m</i>² terms to 2<i>m</i></li>
+              <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a>, §5.1 on local approximation, §§5.2–5.3 on the insertion bound and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=31">§§5.4–5.5</a> on the actual test. The end of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">p. 33</a> explains how grouping the errors reduces <i>m</i>² terms to 2<i>m</i>. See §§6–7 for the construction of the two target matrices.</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The <i>abc</i> conjecture</a>, §1.6 on the direct proof</li>
             </ul>
           </dd>
@@ -476,7 +480,7 @@
           <dt>Periods and logarithms <small>Talks 06–07</small></dt>
           <dd>
             <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §5.3 on simultaneous comparison and §7 on the fixed line test. The proof of <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Proposition 7.1, pp. 39–40</a>, including (7.1)–(7.2), is optional for Talk 06.</li>
+              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §§5.1–5.3 on states, flags and simultaneous comparison. For Talk 06, use the point case of <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Proposition 7.1, pp. 39–40</a>, including (7.1)–(7.2). The moving case and the packet mass estimates are optional.</li>
               <li>For the non-CM elliptic curve example in Talk 07, see the <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">period orbit bound, Thm. 7.3</a>. For a direct argument, compute the <i>j</i>-invariant of <i>y</i>² = <i>x</i>³ − <i>x</i> + 1 and apply Corollary 7.2 to polynomials in the four matrix entries. Why does the <a href="https://dlmf.nist.gov/23.2#E14">Legendre relation</a> allow algebraic independence over the algebraic numbers?</li>
               <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a>, including the case of transcendental endpoints</li>
             </ul>
