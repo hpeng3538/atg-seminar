@@ -9,14 +9,47 @@
   <link rel="icon" href="atg-triangle.svg" type="image/svg+xml">
   <link rel="stylesheet" href="seminar.css?v=17">
   <style>
-    .talk-map .input03 {display:flex;align-items:center;gap:.36em;margin-top:.42em;color:var(--arrow);font:600 .82rem/1.28 var(--sans)}
-    .talk-map .input03.background {color:var(--context)}
-    .input03 .across {width:1.9em;padding:0}
-    @media (max-width:48rem) {
-      .talk-map .input03 {font-size:.72rem;gap:.23em}
-      .input03 .across {width:1.3em}
-      .input03 .kind {display:none}
+    .term .talk-map {display:block; position:relative; margin:0; height:35rem}
+    .talk-map .routes {position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none}
+    .talk-map .routes path[data-edge], .talk-map .routes path[data-route] {fill:none; stroke:var(--arrow); stroke-width:1.75; vector-effect:non-scaling-stroke}
+    .talk-map .routes path.background {stroke:var(--context); stroke-dasharray:5 4}
+    .term .talk-map a {
+      box-sizing:border-box; position:absolute; left:var(--x); top:var(--y); width:var(--w); height:var(--h);
+      padding:.52rem .68rem; font:1.035rem/1.17 Georgia,serif; display:flex; justify-content:center; flex-direction:column
     }
+    .term .talk-map b {font-size:.8rem; line-height:1.2; margin-bottom:.23rem}
+    .term .talk-map b::before {content:none}
+    .term .talk-map time {font-weight:500}
+    .talk-map .wire-tag {position:absolute; transform:translate(-50%,-50%); color:var(--arrow); background:white; padding:.14rem .38rem; font:600 .84rem/1.1 var(--sans); white-space:nowrap; pointer-events:none}
+    .talk-map .wire-tag.local {left:35.71%;top:46.43%;color:var(--context)}
+    .talk-map .wire-tag.total {left:66.96%;top:46.43%}
+    .talk-map .narrow {display:none}
+    .talk-map .arr {fill:var(--arrow)}
+    .talk-map .aux {fill:var(--context)}
+    .term .map-note {font-size:.92rem; color:var(--muted); line-height:1.35; margin:.4rem 0 0}
+    .term .talk-map a:hover,.term .talk-map a:focus-visible {box-shadow:0 0 0 1px var(--accent)}
+    @media screen and (min-width:46.01rem) and (max-width:54rem), print {
+      .term .talk-map a {font-size:.94rem; padding:.42rem}
+      .term .talk-map b {font-size:.76rem}
+    }
+    @media screen and (max-width:46rem) {
+      .term .talk-map {height:39.5rem}
+      .term .talk-map:has(a:nth-of-type(14)) {height:44.5rem}
+      .talk-map .wide {display:none}
+      .talk-map .narrow {display:block}
+      .term .talk-map a {left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh);padding:.37rem;font-size:clamp(.83rem,3.45vw,1rem);line-height:1.15;overflow-wrap:normal}
+      .term .talk-map b {font-size:.73rem;gap:.1rem;flex-wrap:nowrap}
+      .term .talk-map .wire-tag {font-size:.75rem;padding:.1rem .18rem}
+      .talk-map .wire-tag.local {left:48%;top:54.75%}
+      .talk-map .wire-tag.total {left:73.33%;top:54.75%}
+      .talk-map:has(a:nth-of-type(14)) .wire-tag {top:59.83%}
+      .term .map-note {font-size:.83rem}
+    }
+    @media screen and (max-width:22rem) {
+      .term .talk-map a {font-size:.795rem;padding:.26rem}
+      .term .talk-map b {font-size:.685rem}
+    }
+    @media print {.term .talk-map {height:32rem}}
   </style>
 </head>
 <body class="term">
@@ -451,38 +484,65 @@
         <p class="map-key"><span>Main input</span><span>Background or notation</span></p>
       </figcaption>
       <div class="talk-map">
-        <a href="#jan-28" class="basics" style="grid-area:1/1"><b>01 <time datetime="2027-01-28">Jan 28</time></b>Tensor rank and matrix multiplication</a>
-        <a href="#feb-04" class="basics" style="grid-area:3/1"><b>02 <time datetime="2027-02-04">Feb 4</time></b>Spectral points and cuts</a>
-        <a href="#feb-11" class="basics" style="grid-area:5/1"><b>03 <time datetime="2027-02-11">Feb 11</time></b>Adelic comparison on a square</a>
-        <a href="#feb-25" class="vojta" style="grid-area:7/1"><b>04 <time datetime="2027-02-25">Feb 25</time></b>Recovery and entropy</a>
-        <a href="#mar-04" class="vojta" style="grid-area:9/1"><b>05 <time datetime="2027-03-04">Mar 4</time></b>The <i>abc</i> position test</a>
-        <a href="#mar-18" class="periods" style="grid-area:7/3"><b>06 <time datetime="2027-03-18">Mar 18</time></b>Mean orders and the fixed line test</a>
-        <a href="#mar-25" class="periods" style="grid-area:7/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>2π<i>i</i>, log 2 and elliptic periods</a>
-        <a href="#apr-01" class="basics" style="grid-area:1/3"><b>08 <time datetime="2027-04-01">Apr 1</time></b>Approximate Walsh–Hadamard rigidity</a>
-        <a href="#apr-08" class="rh" style="grid-area:3/3"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Binary carries and digit recovery</a>
-        <a href="#apr-15" class="rh" style="grid-area:1/5"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Prime sums and bit length</a>
-        <a href="#apr-22" class="rh" style="grid-area:5/3"><b>11 <time datetime="2027-04-22">Apr 22</time></b>The gain from geometry</a>
-        <a href="#apr-29" class="rh" style="grid-area:3/5"><b>12 <time datetime="2027-04-29">Apr 29</time></b>Divisibility at two sites<span class="input03 background" data-edge="03-12">03<span class="across background" aria-hidden="true"></span><span class="kind">local bound</span>(38)</span></a>
-        <a href="#may-06" class="rh" style="grid-area:5/5"><b>13 <time datetime="2027-05-06">May 6</time></b>Two bounds and RH<span class="input03" data-edge="03-13">03<span class="across" aria-hidden="true"></span><span class="kind">product bound</span>(41)</span></a>
-        <span class="down" data-edge="01-02" style="grid-area:2/1" aria-hidden="true"></span>
-        <span class="down" data-edge="02-03" style="grid-area:4/1" aria-hidden="true"></span>
-        <span class="down" data-edge="03-04" style="grid-area:6/1" aria-hidden="true"></span>
-        <span class="down" data-edge="04-05" style="grid-area:8/1" aria-hidden="true"></span>
-        <span class="across background descending" data-edge="03-06" style="grid-area:6/2" aria-hidden="true"></span>
-        <span class="across" data-edge="06-07" style="grid-area:7/4" aria-hidden="true"></span>
-        <span class="across diagonal" data-edge="02-08" style="grid-area:2/2" aria-hidden="true"></span>
-        <span class="across" data-edge="02-09" style="grid-area:3/2" aria-hidden="true"></span>
-        <span class="across descending" data-edge="02-11" style="grid-area:4/2" aria-hidden="true"></span>
-        <span class="down" data-edge="09-11" style="grid-area:4/3" aria-hidden="true"></span>
-        <span class="across" data-edge="09-12" style="grid-area:3/4" aria-hidden="true"></span>
-        <span class="across diagonal" data-edge="11-12" style="grid-area:4/4" aria-hidden="true"></span>
-        <span class="down background" data-edge="10-12" style="grid-area:2/5" aria-hidden="true"></span>
-        <span class="across" data-edge="11-13" style="grid-area:5/4" aria-hidden="true"></span>
-        <span class="down" data-edge="12-13" style="grid-area:4/5" aria-hidden="true"></span>
-        <span class="return-link" data-edge="10-13" style="grid-area:1/5/6/6" aria-hidden="true"></span>
-        <p style="grid-area:9/3">Talk 03 gives a local estimate (38) and bounds the sum of losses in (41). Talk 10 gives the height margin and the RH criterion.</p>
-        <p style="grid-area:9/5">From Talk 11, use (112) in Talk 12 and the geometric bound (113) in Talk 13.</p>
-      </div>
+        <a href="#jan-28" class="basics" data-talk="01" aria-label="Talk 01, Jan 28, Tensor rank, flattenings and matrix multiplication" style="--x:2.67857%;--y:0%;--w:20.5357%;--h:15%;--mx:4.72222%;--my:18.1962%;--mw:27.5%;--mh:13.1329%"><b>01 <time datetime="2027-01-28">Jan 28</time></b><span class="wide">Tensor rank and matrix multiplication</span><span class="narrow">Tensor rank</span></a>
+        <a href="#feb-04" class="basics" data-talk="02" aria-label="Talk 02, Feb 4, The asymptotic spectrum of tensors and what flattenings miss. Main inputs from 01" style="--x:2.67857%;--y:23.9286%;--w:20.5357%;--h:15%;--mx:4.72222%;--my:36.3924%;--mw:27.5%;--mh:13.1329%"><b>02 <time datetime="2027-02-04">Feb 4</time></b><span class="wide">Spectral points and cuts</span><span class="narrow">Spectrum and cuts</span></a>
+        <a href="#feb-11" class="basics" data-talk="03" aria-label="Talk 03, Feb 11, From matrix rank to adelic comparison on a square. Main inputs from 02" style="--x:28.3482%;--y:23.9286%;--w:20.5357%;--h:15%;--mx:38.6111%;--my:36.3924%;--mw:27.5%;--mh:13.1329%"><b>03 <time datetime="2027-02-11">Feb 11</time></b><span class="wide">Adelic comparison on a square</span><span class="narrow">Adelic comparison</span></a>
+        <a href="#feb-25" class="vojta" data-talk="04" aria-label="Talk 04, Feb 25, Local recovery and the entropy bound. Main inputs from 03" style="--x:54.0179%;--y:0%;--w:20.5357%;--h:15%;--mx:38.6111%;--my:18.1962%;--mw:27.5%;--mh:13.1329%"><b>04 <time datetime="2027-02-25">Feb 25</time></b><span class="wide">Recovery and entropy</span><span class="narrow">Recovery and entropy</span></a>
+        <a href="#mar-04" class="vojta" data-talk="05" aria-label="Talk 05, Mar 4, The abc conjecture through a position test. Main inputs from 04" style="--x:79.4643%;--y:0%;--w:20.5357%;--h:15%;--mx:38.6111%;--my:0%;--mw:27.5%;--mh:13.1329%"><b>05 <time datetime="2027-03-04">Mar 4</time></b><span class="wide">The <i>abc</i> position test</span><span class="narrow">The <i>abc</i> test</span></a>
+        <a href="#mar-18" class="periods" data-talk="06" aria-label="Talk 06, Mar 18, From simultaneous comparison to the fixed line test. Background from 03" style="--x:54.0179%;--y:23.9286%;--w:20.5357%;--h:15%;--mx:72.5%;--my:18.1962%;--mw:27.5%;--mh:13.1329%"><b>06 <time datetime="2027-03-18">Mar 18</time></b><span class="wide">Mean orders and the fixed line test</span><span class="narrow">Fixed line test</span></a>
+        <a href="#mar-25" class="periods" data-talk="07" aria-label="Talk 07, Mar 25, From 2πi and log 2 to elliptic periods. Main inputs from 06" style="--x:79.4643%;--y:23.9286%;--w:20.5357%;--h:15%;--mx:72.5%;--my:0%;--mw:27.5%;--mh:13.1329%"><b>07 <time datetime="2027-03-25">Mar 25</time></b><span class="wide">Logarithms and elliptic periods</span><span class="narrow">Elliptic periods</span></a>
+        <a href="#apr-01" class="basics" data-talk="08" aria-label="Talk 08, Apr 1, Approximate Walsh–Hadamard rigidity and threshold circuits. Main inputs from 02" style="--x:28.3482%;--y:0%;--w:20.5357%;--h:15%;--mx:4.72222%;--my:0%;--mw:27.5%;--mh:13.1329%"><b>08 <time datetime="2027-04-01">Apr 1</time></b><span class="wide">Walsh–Hadamard rigidity</span><span class="narrow">Hadamard rigidity</span></a>
+        <a href="#apr-08" class="rh" data-talk="09" aria-label="Talk 09, Apr 8, RH I. Binary carries and digit recovery. Main inputs from 02" style="--x:2.67857%;--y:53.9286%;--w:20.5357%;--h:15%;--mx:4.72222%;--my:59.9684%;--mw:27.5%;--mh:13.1329%"><b>09 <time datetime="2027-04-08">Apr 8</time></b><span class="wide">Binary carries and digit recovery</span><span class="narrow">Digit recovery</span></a>
+        <a href="#apr-15" class="rh" data-talk="10" aria-label="Talk 10, Apr 15, RH II. A prime sum criterion and the size of a binary output" style="--x:28.3482%;--y:79.2857%;--w:20.5357%;--h:15%;--mx:38.6111%;--my:81.1709%;--mw:27.5%;--mh:13.1329%"><b>10 <time datetime="2027-04-15">Apr 15</time></b><span class="wide">Prime sums and bit length</span><span class="narrow">Prime sums</span></a>
+        <a href="#apr-22" class="rh" data-talk="11" aria-label="Talk 11, Apr 22, RH III. The geometric gain from reading extra digits. Main inputs from 02, 09" style="--x:2.67857%;--y:79.2857%;--w:20.5357%;--h:15%;--mx:4.72222%;--my:81.1709%;--mw:27.5%;--mh:13.1329%"><b>11 <time datetime="2027-04-22">Apr 22</time></b><span class="wide">The gain from geometry</span><span class="narrow">Geometric gain</span></a>
+        <a href="#apr-29" class="rh" data-talk="12" aria-label="Talk 12, Apr 29, RH IV. Prime divisibility at two sites. Main inputs from 09, 11. Background from 03, 10" style="--x:28.3482%;--y:53.9286%;--w:20.5357%;--h:15%;--mx:38.6111%;--my:59.9684%;--mw:27.5%;--mh:13.1329%"><b>12 <time datetime="2027-04-29">Apr 29</time></b><span class="wide">Divisibility at two sites</span><span class="narrow">Divisibility at two sites</span></a>
+        <a href="#may-06" class="rh" data-talk="13" aria-label="Talk 13, May 6, RH V. Two bounds on the same tables and the deduction of RH. Main inputs from 03, 10, 11, 12" style="--x:69.8661%;--y:65.5357%;--w:27.6786%;--h:17.1429%;--mx:72.5%;--my:70.2532%;--mw:27.5%;--mh:13.2911%"><b>13 <time datetime="2027-05-06">May 6</time></b><span class="wide">Two bounds and the Riemann hypothesis</span><span class="narrow">Two bounds and RH</span></a>
+        <svg class="routes wide" viewBox="0 0 896 560" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs><marker id="wide-aux" markerWidth="8" markerHeight="8" refX="7.8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path class="aux" d="M0 0L8 4L0 8Z"></path></marker><marker id="wide-arr" markerWidth="8" markerHeight="8" refX="7.8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path class="arr" d="M0 0L8 4L0 8Z"></path></marker></defs>
+        <path data-edge="01-02" d="M116 87V130" marker-end="url(#wide-arr)"></path>
+        <path data-edge="02-08" d="M203 131L256 87" marker-end="url(#wide-arr)"></path>
+        <path data-edge="02-03" d="M211 176H250" marker-end="url(#wide-arr)"></path>
+        <path data-edge="03-04" d="M435 131L486 87" marker-end="url(#wide-arr)"></path>
+        <path data-edge="04-05" d="M671 42H708" marker-end="url(#wide-arr)"></path>
+        <path data-edge="03-06" class="background" d="M441 176H480" marker-end="url(#wide-aux)"></path>
+        <path data-edge="06-07" d="M671 176H708" marker-end="url(#wide-arr)"></path>
+        <path data-edge="02-09" d="M116 221V298" marker-end="url(#wide-arr)"></path>
+        <path data-edge="02-11" d="M21 176H13Q2 176 2 187V475Q2 486 13 486H20" marker-end="url(#wide-arr)"></path>
+        <path data-edge="09-11" d="M116 389V440" marker-end="url(#wide-arr)"></path>
+        <path data-edge="09-12" d="M211 344H250" marker-end="url(#wide-arr)"></path>
+        <path data-edge="11-12" d="M204 441L256 389" marker-end="url(#wide-arr)"></path>
+        <path data-edge="03-12" class="background" d="M320 221V298" marker-end="url(#wide-aux)"></path>
+        <path data-edge="03-13" d="M402 221V247Q402 260 415 260H737Q750 260 750 273V363" marker-end="url(#wide-arr)"></path>
+        <path data-edge="10-12" class="background" d="M334 441V390" marker-end="url(#wide-aux)"></path>
+        <path data-edge="10-13" d="M441 486H518C564 486 562 440 608 440H622" marker-end="url(#wide-arr)"></path>
+        <path data-edge="12-13" d="M441 344H518C564 344 562 390 608 390H622" marker-end="url(#wide-arr)"></path>
+        <path data-edge="11-13" d="M116 531V536Q116 548 128 548H738Q750 548 750 536V467" marker-end="url(#wide-arr)"></path>
+        </svg>
+        <svg class="routes narrow" viewBox="0 0 360 632" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs><marker id="narrow-aux" markerWidth="8" markerHeight="8" refX="7.8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path class="aux" d="M0 0L8 4L0 8Z"></path></marker><marker id="narrow-arr" markerWidth="8" markerHeight="8" refX="7.8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path class="arr" d="M0 0L8 4L0 8Z"></path></marker></defs>
+        <path data-route="01-02" d="M66 201V226" marker-end="url(#narrow-arr)"></path>
+        <path data-route="02-03" d="M119 271H135" marker-end="url(#narrow-arr)"></path>
+        <path data-route="02-08" d="M15 271H10Q2 271 2 263V49Q2 41 10 41H14" marker-end="url(#narrow-arr)"></path>
+        <path data-route="03-04" d="M188 227V202" marker-end="url(#narrow-arr)"></path>
+        <path data-route="04-05" d="M188 112V87" marker-end="url(#narrow-arr)"></path>
+        <path data-route="03-06" class="background" d="M235 227L263 201" marker-end="url(#narrow-aux)"></path>
+        <path data-route="06-07" d="M310 112V87" marker-end="url(#narrow-arr)"></path>
+        <path data-route="02-09" d="M66 316V375" marker-end="url(#narrow-arr)"></path>
+        <path data-route="02-11" d="M26 316V323Q26 331 18 331H10Q2 331 2 339V546Q2 554 10 554H14" marker-end="url(#narrow-arr)"></path>
+        <path data-route="09-11" d="M66 465V509" marker-end="url(#narrow-arr)"></path>
+        <path data-route="09-12" d="M119 420H135" marker-end="url(#narrow-arr)"></path>
+        <path data-route="11-12" d="M112 510L142 465" marker-end="url(#narrow-arr)"></path>
+        <path data-route="03-12" class="background" d="M173 316V375" marker-end="url(#narrow-aux)"></path>
+        <path data-route="03-13" d="M219 316V336Q219 346 229 346H300Q310 346 310 356V440" marker-end="url(#narrow-arr)"></path>
+        <path data-route="10-12" class="background" d="M188 510V466" marker-end="url(#narrow-aux)"></path>
+        <path data-route="10-13" d="M241 551H249Q257 551 257 543L263 531" marker-end="url(#narrow-arr)"></path>
+        <path data-route="12-13" d="M241 420H249Q257 420 257 428L263 441" marker-end="url(#narrow-arr)"></path>
+        <path data-route="11-13" d="M66 599V607Q66 618 77 618H299Q310 618 310 607V532" marker-end="url(#narrow-arr)"></path>
+        </svg>
+        <span class="wire-tag local"><span class="wide">Local bound (38)</span><span class="narrow">(38)</span></span>
+        <span class="wire-tag total"><span class="wide">Product bound (41)</span><span class="narrow">(41)</span></span>
+        </div>
+      <p class="map-note">Talk 03 gives the local estimate (38) used in Talk 12 and the product inequality (41) used in Talk 13. Talk 10 supplies the height margin and the RH criterion. Talk 11 gives (112) for Talk 12 and (113) for Talk 13.</p>
     </figure>
 
     <section aria-labelledby="references">
