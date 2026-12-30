@@ -94,7 +94,7 @@
             <td>
               <details>
                 <summary>Tensor rank, flattenings and matrix multiplication</summary>
-                <p>How many scalar multiplications does it take to multiply two 2 × 2 matrices? We’ll write the usual eight products as a tensor, group the factors at each point and make a cut of rank four. We’ll use this example to define tensor products, direct sums and restrictions, then show why four products cannot suffice even though the flattening has rank four.</p>
+                <p>How many scalar multiplications does it take to multiply two 2 × 2 matrices? We’ll write the usual eight products as a tensor and show why four products cannot suffice even though the flattening has rank four. What happens when we take tensor powers? We’ll use direct sums and restrictions to define rank and subrank, then see how a spectral point bounds both.</p>
                 <p><em>We’ll start from basic linear algebra. No background in tensor theory or algorithms is assumed.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Algebraic complexity theory, fast matrix multiplication</span></p>
@@ -102,8 +102,8 @@
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=2">Arithmetic tensor geometry (ATG), p. 2</a> <span>· §1.1, the conventions for grouping, restrictions and direct sums.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">ATG, p. 6</a> <span>· First two paragraphs of §2. Why does the flattening <i>A</i> ↦ (<i>B</i> ↦ <i>AB</i>) have rank four? Why does its image contain no rank-one operator?</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">ATG, pp. 7–8</a> <span>· §3.1 through the definition of tensor rank. Skip Prop. 3.1.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf#page=2">Matrix multiplication, pp. 2–3</a> <span>· Use the opening paragraph of §1.1 and Fig. 1 to label the three indices in the 2 × 2 example. Stop there.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=7">ATG, pp. 7–8</a> <span>· Read §3.1 up to Prop. 3.1. For subrank, reverse the restriction and take the largest possible diagonal. Apply a spectral point to tensor powers and take roots. Quote <a href="https://doi.org/10.1515/crll.1988.384.102">Strassen’s duality theorem</a>.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf#page=2">Matrix multiplication, pp. 2–3</a> <span>· Use the opening paragraph of §1.1 and Fig. 1 to draw the three independent indices of the 2 × 2 example as the edges of a triangle. What changes if all three vertices share one index?</span></li>
                   </ul>
                 </div>
               </details>
@@ -117,16 +117,17 @@
             <td>
               <details>
                 <summary>The asymptotic spectrum of tensors and what flattenings miss</summary>
-                <p>All three flattenings of the little Coppersmith–Winograd tensor in our example have rank 28. Can we obtain a diagonal tensor of dimension 28 by restriction? We’ll introduce Strassen’s asymptotic spectrum and place the three factors at the vertices of an equilateral triangle. Comparing the cost of a bit shared by two vertices with that of a bit shared by all three, we’ll use a single spectral point to bound the dimension by 27.</p>
-                <p><em><a href="#jan-28">Talk 01</a> supplies the cuts, direct sums and restrictions. We’ll use base-two logarithms in this talk.</em></p>
+                <p>All three flattenings of the little Coppersmith–Winograd tensor in our example have rank 28. Can we obtain a diagonal tensor of dimension 28 by restriction? We’ll place the factors at the vertices of an equilateral triangle. Comparing the cost of a bit shared by two vertices with that of a bit shared by all three, we’ll use a single spectral point to bound the dimension by 27.</p>
+                <p><em><a href="#jan-28">Talk 01</a> introduces cuts, direct sums, restrictions and spectral points. We’ll use base-two logarithms.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=1">ATG, pp. 1–3</a> <span>· §1.1 and the two tensors at the bottom of p. 3. Take <i>d</i> = 28. Skip the stability estimate.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Start with the definition of a spectral point. Explain how it behaves under restriction, direct sum and tensor product, then deduce the sum bound (3.2) from the direct sum rule.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Recall the spectral point axioms and fold a direct sum to get (3.2). Why can’t we choose a different cut for each summand?</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Quote the planar existence theorem, Thm. 1.1(1)–(2). Use Fig. 1 to compute both half-perimeters. With the same spectral point for all three summands, each contributes 27<sup>2/3</sup> = 9.</span></li>
                     <li><a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-27-diary-02.html">Baitian Li, §§1–2</a> <span>· Read through the statement of Lemma 1 and then Definition 2. Why can adding a new point change how direct sums behave?</span></li>
+                    <li>Board exercise <span>· Expand a tensor power of a sum of two terms. Count words with a given fraction of each letter and state the binary entropy formula for their growth rate. We’ll use this count in Talks 03 and 04.</span></li>
                     <li><a href="ATG-on-a-triangle.pdf">A tensor functional on an equilateral triangle</a> <span>· Optional. Read the construction on pp. 1–2, then turn to <a href="ATG-on-a-triangle.pdf#page=5">p. 5</a>. Why can’t this particular spectral point extend to the midpoint of an edge while preserving the Euclidean distances?</span></li>
                     <li><a href="https://www.math.ias.edu/~avi/PUBLICATIONS/WigdersonZu_Final_Draft_Oct2023.pdf#page=121">Wigderson–Zuiddam, p. 121</a> <span>· Optional. Use Thm. 12.24 for the triangle and the paragraph after Cor. 12.26. A single spectral point realizes (2/3, 2/3, 2/3) on the three binary wires after taking base-two logarithms. Take the barycenter of the three cut vectors.</span></li>
                     <li><a href="https://arxiv.org/pdf/2612.34058v1#page=14">Bryant–Tupper, §5</a> <span>· Optional. Theorem 5 connects the three-point calculation with the matrix multiplication exponent.</span></li>
@@ -173,13 +174,13 @@
               <details>
                 <summary>Local recovery and the entropy bound</summary>
                 <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Why can we recover it modulo 5 and 13 but not modulo 25? A determinant bounds the rank lost when rows can be recovered at many primes. We’ll extend the argument to tensor slices and see how optimizing a single variable gives the binary entropy bound.</p>
-                <p><em>We’ll use the comparison from <a href="#feb-11">Talk 03</a> in its integer form. We’ll work with integer arrays and ordinary congruences.</em></p>
+                <p><em>We’ll use the comparison from <a href="#feb-11">Talk 03</a> in its integer form and work with ordinary congruences.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Information theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· Prove the integer case of Lemma 5.1. If <i>Y</i> = <i>V</i> + <i>p</i><sup><i>k</i></sup><i>E</i>, why is the divided error <i>E</i> itself a restriction at one site? Quote the integer form of the product inequality from (5.2).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, p. 28</a> <span>· In (5.3), write ρ for the fraction of the spectral value retained. Put <i>x</i> = exp(−<i>z</i>) to get ρ ≥ <i>x</i><sup><i>u</i></sup> − <i>x</i>. Choose <i>x</i><sup>1−<i>u</i></sup> = <i>u</i>. Optional. Use the binomial theorem to check optimality.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, p. 28</a> <span>· In (5.3), write ρ for the fraction of the spectral value retained. Put <i>x</i> = exp(−<i>z</i>) to get ρ ≥ <i>x</i><sup><i>u</i></sup> − <i>x</i>. Choose <i>x</i><sup>1−<i>u</i></sup> = <i>u</i>. The binomial theorem gives an optional check of optimality.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, p. 29</a> <span>· For (5.8), use the supplied parameter bounds. Stack the helpers and append the block carrying <i>S</i>₁ − <i>S</i>₂. Why does its extra cost stay below one even after taking many copies?</span></li>
                   </ul>
                 </div>
