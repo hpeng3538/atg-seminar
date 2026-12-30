@@ -478,90 +478,135 @@
         <div>
           <dt>Tensor geometry <small>Talks 01–02</small></dt>
           <dd>
-            <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">The matrix multiplication exponent is nine fourths</a>, §1.3 for the three wires and §11.3 for the equality case</li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry in the asymptotic spectrum of tensors</a>, Thm. 1.1 on shared indices</li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a>, §§1.1 and 3 for the setup. For the two-error estimate, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">Thm. 2.1</a> on matrix rank. For the field trace argument, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=4">§1.3</a> and <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=79">Thm. 16.4</a>.</li>
-            </ul>
+            <details>
+              <summary>Matrix multiplication, spectral points and the two-error bound</summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">The matrix multiplication exponent is nine fourths</a>, §1.3 for the three wires and §11.3 for the equality case</li>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry in the asymptotic spectrum of tensors</a>, Thm. 1.1 on shared indices</li>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a>, §§1.1 and 3 for the setup. For the two-error estimate, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=6">Thm. 2.1</a> on matrix rank. For the field trace argument, see <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=4">§1.3</a> and <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=79">Thm. 16.4</a>.</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div>
           <dt>Exposition</dt>
           <dd>
-            <ul>
-              <li>David Bryant and Paul Tupper, <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf#page=6">slides 6–11</a> on matrix rank, tensor restriction and spectral points, and <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf#page=14">slides 14–15</a> on mean width</li>
-              <li>Baitian Li, <a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-27-diary-02.html">What is a spectral space?</a> See §4 for Zuiddam’s proof of the interpolation lemma.</li>
-              <li>Mark Goresky kindly shared <a href="ATG-on-a-triangle.pdf">A tensor functional on an equilateral triangle</a> (Talk 02) and <a href="ATG-and-primes.pdf">Counting primes with arithmetic tensor geometry</a> (Talk 03). Both notes were generated with ChatGPT (Astra) in response to his questions.</li>
-              <li>David Bryant and Paul Tupper, <a href="https://arxiv.org/abs/2612.34058">Euclidean Tensor Geometry and Diversity Theory</a>, §5 on the three-point formula for the matrix multiplication exponent</li>
-              <li>Pengbin Feng, <a href="https://arxiv.org/abs/2612.21913">Arithmetic Tensor Geometry and the Cost of Sharing Information</a></li>
-              <li>G.R.H. Polymath, <a href="https://rh-polymath.zulipchat.com/#narrow/channel/665187-overall-structure-.28AST.29">discussion of the tensor proof</a> and <a href="https://rh-polymath.zulipchat.com/#narrow/channel/665188-background-.28AST.29/topic/Asymptotic.20spectra.3A.20theory.20applications.20and.20extensions/near/649978174">Will Sawin’s reading suggestion on spectral points</a></li>
-            </ul>
+            <details>
+              <summary>Slides, worked examples and expository notes</summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li>David Bryant and Paul Tupper, <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf#page=6">slides 6–11</a> on matrix rank, tensor restriction and spectral points, and <a href="https://www.maths.otago.ac.nz/~dbryant/EuclideanTensorSlides.pdf#page=14">slides 14–15</a> on mean width</li>
+                  <li>Baitian Li, <a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-27-diary-02.html">What is a spectral space?</a> See §4 for Zuiddam’s proof of the interpolation lemma.</li>
+                  <li>Mark Goresky kindly shared <a href="ATG-on-a-triangle.pdf">A tensor functional on an equilateral triangle</a> (Talk 02) and <a href="ATG-and-primes.pdf">Counting primes with arithmetic tensor geometry</a> (Talk 03). Both notes were generated with ChatGPT (Astra) in response to his questions.</li>
+                  <li>David Bryant and Paul Tupper, <a href="https://arxiv.org/abs/2612.34058">Euclidean Tensor Geometry and Diversity Theory</a>, §5 on the three-point formula for the matrix multiplication exponent</li>
+                  <li>Pengbin Feng, <a href="https://arxiv.org/abs/2612.21913">Arithmetic Tensor Geometry and the Cost of Sharing Information</a></li>
+                  <li>G.R.H. Polymath, <a href="https://rh-polymath.zulipchat.com/#narrow/channel/665187-overall-structure-.28AST.29">discussion of the tensor proof</a> and <a href="https://rh-polymath.zulipchat.com/#narrow/channel/665188-background-.28AST.29/topic/Asymptotic.20spectra.3A.20theory.20applications.20and.20extensions/near/649978174">Will Sawin’s reading suggestion on spectral points</a></li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div>
           <dt>Adelic comparison <small>Talk 03</small></dt>
           <dd>
-            <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the planar case of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=16">ATG Thm. 5.8</a>, and §H for the separate comparison of Hodge filtrations</li>
-            </ul>
+            <details>
+              <summary>The product inequality and Hodge filtrations</summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the planar case of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=16">ATG Thm. 5.8</a>, and §H for the separate comparison of Hodge filtrations</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div>
           <dt><span>Vojta and <i>abc</i></span> <small>Talks 04–05</small></dt>
           <dd>
-            <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a>, §5.1 on local approximation, §§5.2–5.3 on the insertion bound and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=31">§§5.4–5.5</a> on the actual test. The end of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">p. 33</a> explains how grouping the errors reduces <i>m</i>² terms to 2<i>m</i>. See §§6–7 for the construction of the two target matrices.</li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The <i>abc</i> conjecture</a>, §1.6 on the direct proof</li>
-            </ul>
+            <details>
+              <summary>Local recovery, the insertion bound and the proof of <i>abc</i></summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a>, §5.1 on local approximation, §§5.2–5.3 on the insertion bound and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=31">§§5.4–5.5</a> on the actual test. The end of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">p. 33</a> explains how grouping the errors reduces <i>m</i>² terms to 2<i>m</i>. See §§6–7 for the construction of the two target matrices.</li>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The <i>abc</i> conjecture</a>, §1.6 on the direct proof</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div>
           <dt>Periods and logarithms <small>Talks 06–07</small></dt>
           <dd>
-            <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §§5.1–5.3 on states, flags and simultaneous comparison. For Talk 06, use the point case of <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Proposition 7.1, pp. 39–40</a>, including (7.1)–(7.2). The moving case and the packet mass estimates are optional.</li>
-              <li>For the non-CM elliptic curve example in Talk 07, see the <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">period orbit bound, Thm. 7.3</a>. For a direct argument, compute the <i>j</i>-invariant of <i>y</i>² = <i>x</i>³ − <i>x</i> + 1 and apply Corollary 7.2 to polynomials in the four matrix entries. Why does the <a href="https://dlmf.nist.gov/23.2#E14">Legendre relation</a> allow algebraic independence over the algebraic numbers?</li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a>, including the case of transcendental endpoints</li>
-            </ul>
+            <details>
+              <summary>Monodromy, elliptic periods and Schanuel’s conjecture</summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">Monodromy and algebraic relations among periods</a>, §§5.1–5.3 on states, flags and simultaneous comparison. For Talk 06, use the point case of <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Proposition 7.1, pp. 39–40</a>, including (7.1)–(7.2). The moving case and the packet mass estimates are optional.</li>
+                  <li>For the non-CM elliptic curve example in Talk 07, see the <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=41">period orbit bound, Thm. 7.3</a>. For a direct argument, compute the <i>j</i>-invariant of <i>y</i>² = <i>x</i>³ − <i>x</i> + 1 and apply Corollary 7.2 to polynomials in the four matrix entries. Why does the <a href="https://dlmf.nist.gov/23.2#E14">Legendre relation</a> allow algebraic independence over the algebraic numbers?</li>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf">Schanuel’s conjecture</a>, including the case of transcendental endpoints</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div>
           <dt>Matrix rigidity <small>Talk 08</small></dt>
           <dd>
-            <ul>
-              <li>Josh Alman and Kevin Rao, <a href="https://arxiv.org/abs/2211.06459">Faster Walsh–Hadamard and Discrete Fourier Transforms From Matrix Non-Rigidity</a>. How can a decomposition into low-rank and sparse matrices speed up a transform?</li>
-              <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=9">Inner product is hard for depth-two threshold circuits</a>. See §§4–5 on approximation and large weights, and §10 on sign rank and the circuit lower bound. Talk 08 combines the rectangle construction in §2 with the correlation bound from ATG.</li>
-            </ul>
+            <details>
+              <summary>Walsh–Hadamard transforms and threshold circuits</summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li>Josh Alman and Kevin Rao, <a href="https://arxiv.org/abs/2211.06459">Faster Walsh–Hadamard and Discrete Fourier Transforms From Matrix Non-Rigidity</a>. How can a decomposition into low-rank and sparse matrices speed up a transform?</li>
+                  <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=9">Inner product is hard for depth-two threshold circuits</a>. See §§4–5 on approximation and large weights, and §10 on sign rank and the circuit lower bound. Talk 08 combines the rectangle construction in §2 with the correlation bound from ATG.</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div>
           <dt>Riemann hypothesis <small>Talks 09–13</small></dt>
           <dd>
-            <ul>
-              <li>Siyuan Zhuang, <a href="https://hexagonmath.org/pdf/2612.04488v2">A constructive bound for weighted prime sums in the tensor proof of the Riemann hypothesis</a> (v2). Use this edition for the Zhuang references in Talks 09–13. See the <a href="https://hexagonmath.org/pdf/2612.04488v2#page=6">proof outline</a> and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=162">theorem dependencies</a>.</li>
-              <li>Zhuang’s <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/READING.md">reading guide</a>, <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/EXAMPLES.md">worked examples</a> and <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/CORRESPONDENCE.md">guide to the Lean formalization</a></li>
-              <li>For Talk 09, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=153">§17</a>, especially Lemma 96 and Theorem 97, for the passage from prime sums to zeros.</li>
-              <li>Optional for Talk 10. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=11">Example 6</a> illustrates why interpolation precedes reduction. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=52">Example 36 and Proposition 38, pp. 52–53</a>, explain the cost of recording a permuted word.</li>
-              <li>For Talk 11, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=92">§10.6, pp. 92–94</a>, for the cost of one binary update and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=95">§10.7, p. 95</a>, for the error estimates in (115)–(116).</li>
-            </ul>
+            <details>
+              <summary>Zhuang’s proof (v2), reading guide and worked examples</summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li>Siyuan Zhuang, <a href="https://hexagonmath.org/pdf/2612.04488v2">A constructive bound for weighted prime sums in the tensor proof of the Riemann hypothesis</a> (v2). Use this edition for the Zhuang references in Talks 09–13. See the <a href="https://hexagonmath.org/pdf/2612.04488v2#page=6">proof outline</a> and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=162">theorem dependencies</a>.</li>
+                  <li>Zhuang’s <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/READING.md">reading guide</a>, <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/EXAMPLES.md">worked examples</a> and <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/CORRESPONDENCE.md">guide to the Lean formalization</a></li>
+                  <li>For Talk 09, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=153">§17</a>, especially Lemma 96 and Theorem 97, for the passage from prime sums to zeros.</li>
+                  <li>Optional for Talk 10. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=11">Example 6</a> illustrates why interpolation precedes reduction. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=52">Example 36 and Proposition 38, pp. 52–53</a>, explain the cost of recording a permuted word.</li>
+                  <li>For Talk 11, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=92">§10.6, pp. 92–94</a>, for the cost of one binary update and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=95">§10.7, p. 95</a>, for the error estimates in (115)–(116).</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div>
           <dt>Exercises</dt>
           <dd>
-            <ul>
-              <li>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/erh.html">ERH via exercises</a>. Start with <a href="https://ultronozm.github.io/grh-workbook/tag/E222.html">X1 on the Vandermonde determinant</a> or <a href="https://ultronozm.github.io/grh-workbook/tag/E23E.html">§X2.3 on the 28 versus 27 example</a>.</li>
-              <li>For Zhuang’s proof, see <a href="https://ultronozm.github.io/grh-workbook/20270120T010000--the-riemann-hypothesis-from-a-test-on-primes__workbook.html">ZH 1 on the prime test</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">ZH 33 on the two bounds</a> and <a href="https://ultronozm.github.io/grh-workbook/20270122T060000--fermat-s-congruence-after-two-local-changes-of-indices__workbook.html">ZH 36 on Fermat’s congruence</a>.</li>
-            </ul>
+            <details>
+              <summary>Nelson’s workbook on ERH and Zhuang’s proof</summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/erh.html">ERH via exercises</a>. Start with <a href="https://ultronozm.github.io/grh-workbook/tag/E222.html">X1 on the Vandermonde determinant</a> or <a href="https://ultronozm.github.io/grh-workbook/tag/E23E.html">§X2.3 on the 28 versus 27 example</a>.</li>
+                  <li>For Zhuang’s proof, see <a href="https://ultronozm.github.io/grh-workbook/20270120T010000--the-riemann-hypothesis-from-a-test-on-primes__workbook.html">ZH 1 on the prime test</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">ZH 33 on the two bounds</a> and <a href="https://ultronozm.github.io/grh-workbook/20270122T060000--fermat-s-congruence-after-two-local-changes-of-indices__workbook.html">ZH 36 on Fermat’s congruence</a>.</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div>
           <dt>Original argument <small>Optional comparison</small></dt>
           <dd>
-            <ul>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>. Compare the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">carry argument in Lemma 14.2</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=66">Dwork calculation in §9.2.3</a> with Talks 11 and 12.</li>
-              <li>See Nelson’s <a href="https://ultronozm.github.io/grh-workbook/20261215T060000--the-proof-from-four-statements__workbook.html">overview of the original proof</a> and his exercises on <a href="https://ultronozm.github.io/grh-workbook/tag/E28H.html">the rank table in Problems 4.4.2–4.4.3</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/E369.html">a single carry in §40.1</a> and <a href="https://ultronozm.github.io/grh-workbook/20261217T140000--dwork-s-slope__workbook.html">Dwork’s estimate in §§25.3–25.4</a>.</li>
-            </ul>
+            <details>
+              <summary>Dedekind zeta functions, carries and Dwork’s estimate</summary>
+              <div class="reading reference-notes">
+                <ul>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>. Compare the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">carry argument in Lemma 14.2</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=66">Dwork calculation in §9.2.3</a> with Talks 11 and 12.</li>
+                  <li>See Nelson’s <a href="https://ultronozm.github.io/grh-workbook/20261215T060000--the-proof-from-four-statements__workbook.html">overview of the original proof</a> and his exercises on <a href="https://ultronozm.github.io/grh-workbook/tag/E28H.html">the rank table in Problems 4.4.2–4.4.3</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/E369.html">a single carry in §40.1</a> and <a href="https://ultronozm.github.io/grh-workbook/20261217T140000--dwork-s-slope__workbook.html">Dwork’s estimate in §§25.3–25.4</a>.</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
       </dl>
