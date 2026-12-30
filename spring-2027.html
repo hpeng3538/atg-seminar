@@ -30,7 +30,7 @@
       What limits the total loss over all primes?</p>
 
     <p>We’ll study how a product formula for tensors bounds these losses in terms of height.
-      We’ll see how this enters Vojta’s inequality and the <i>abc</i> conjecture.
+      We’ll follow the proof of <i>abc</i> for integer triples in Appendix A of the paper on Vojta’s conjecture.
       Turning to periods, we’ll ask how to rule out a polynomial relation between
       2π<i>i</i> and log 2 over the algebraic numbers, and what changes for elliptic curves.</p>
 
@@ -126,7 +126,7 @@
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=8">ATG, pp. 8–9</a> <span>· Recall the spectral point axioms and fold a direct sum to get (3.2). Why can’t we choose a different cut for each summand?</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf#page=2">Euclidean geometry, p. 2</a> <span>· Quote the planar existence theorem, Thm. 1.1(1)–(2). Use Fig. 1 to compute both half-perimeters. With the same spectral point for all three summands, each contributes 27<sup>2/3</sup> = 9.</span></li>
                     <li><a href="https://www.cs.columbia.edu/~baitian/writing/asymptotic-spectrum/2026-12-27-diary-02.html">Baitian Li, §§1–2</a> <span>· Read through the statement of Lemma 1 and then Definition 2. Why can adding a new point change how direct sums behave?</span></li>
-                    <li>Board exercise <span>· Expand a tensor power of a sum of two terms. Count words with a given fraction of each letter and state the binary entropy formula for their growth rate. We’ll use this count in Talks 03 and 04.</span></li>
+                    <li>Board exercise <span>· Expand a tensor power of a sum of two terms. Count words with a given fraction of each letter and state the binary entropy formula for their growth rate. We’ll use this count in Talk 03 and in the optional entropy calculation in Talk 04.</span></li>
                     <li><a href="ATG-on-a-triangle.pdf">A tensor functional on an equilateral triangle</a> <span>· Optional. Read the construction on pp. 1–2, then turn to <a href="ATG-on-a-triangle.pdf#page=5">p. 5</a>. Why can’t this particular spectral point extend to the midpoint of an edge while preserving the Euclidean distances?</span></li>
                     <li><a href="https://www.math.ias.edu/~avi/PUBLICATIONS/WigdersonZu_Final_Draft_Oct2023.pdf#page=121">Wigderson–Zuiddam, p. 121</a> <span>· Optional. Use Thm. 12.24 for the triangle and the paragraph after Cor. 12.26. A single spectral point realizes (2/3, 2/3, 2/3) on the three binary wires after taking base-two logarithms. Take the barycenter of the three cut vectors.</span></li>
                     <li><a href="https://arxiv.org/pdf/2612.34058v1#page=14">Bryant–Tupper, §5</a> <span>· Optional. Theorem 5 connects the three-point calculation with the matrix multiplication exponent.</span></li>
@@ -172,15 +172,16 @@
             <td>
               <details>
                 <summary>Local recovery and the entropy bound</summary>
-                <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Why can we recover it modulo 5 and 13 but not modulo 25? A determinant bounds the rank lost when rows can be recovered at many primes. We’ll extend the argument to tensor slices and see how optimizing a single variable gives the binary entropy bound.</p>
-                <p><em>We’ll use the comparison from <a href="#feb-11">Talk 03</a> in its integer form and work with ordinary congruences.</em></p>
+                <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Why is it a multiple of the remaining row modulo 5 and 13 but not modulo 25? For tensors, how much can a missing block contribute if we can recover it at many primes? We’ll need to put it in any one of many positions, so even a small loss per copy can matter.</p>
+                <p><em>We’ll use the integer comparison from <a href="#feb-11">Talk 03</a> to bound the total loss. Optimizing the bound gives binary entropy, but one choice of parameter suffices for the next talk.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Information theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· Prove the integer case of Lemma 5.1. If <i>Y</i> = <i>V</i> + <i>p</i><sup><i>k</i></sup><i>E</i>, why is the divided error <i>E</i> itself a restriction at one site? Quote the integer form of the product inequality from (5.2).</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, p. 28</a> <span>· In (5.3), write ρ for the fraction of the spectral value retained. Put <i>x</i> = exp(−<i>z</i>) to get ρ ≥ <i>x</i><sup><i>u</i></sup> − <i>x</i>. Choose <i>x</i><sup>1−<i>u</i></sup> = <i>u</i>. The binomial theorem gives an optional check of optimality.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, p. 29</a> <span>· For (5.8), use the supplied parameter bounds. Stack the helpers and append the block carrying <i>S</i>₁ − <i>S</i>₂. Why does its extra cost stay below one even after taking many copies?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· Apply (5.2) to a prediction and its error. Why is the divided error itself a restriction when deletion and recovery act at the same point?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, p. 28</a> <span>· In the proof of Lemma 5.1, let ρ be the fraction retained. Substitute <i>x</i> = exp(−<i>z</i>) to get ρ ≥ <i>x</i><sup><i>u</i></sup> − <i>x</i>. What goes wrong if we take <i>x</i> too small?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, p. 29</a> <span>· Draw the three possible positions of an extra block. For (5.8), take <i>x</i> equal to the given upper bound on <i>u</i>. Check that the loss stays small even after taking all the copies.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=28">Vojta, p. 28</a> <span>· Optional. Optimize over <i>x</i> to recover the binary entropy bound (5.3).</span></li>
                   </ul>
                 </div>
               </details>
@@ -193,20 +194,19 @@
             <th scope="row"><time datetime="2027-03-04">Mar 4</time></th>
             <td>
               <details>
-                <summary>Vojta’s inequality and the <i>abc</i> conjecture</summary>
-                <p>If two coordinates hit marked points modulo the same prime, the joint count records that prime once. Where does the extra multiplicity go? After deducing <i>abc</i> on the three-marked line, we’ll see how a shortfall in the joint count would produce two matrices of Taylor coefficients. The first has small entries and the second has a large common divisor.
-                  <br>At each simulation prime we can recover their difference. Yet the polynomial test annihilates that difference at the target. How does the arithmetic saving let us insert the first matrix alone, and why does recognizing its position cost more?</p>
-                <p><em>We’ll use the recovery bound from <a href="#feb-25">Talk 04</a> and work out the three-position test. We’ll quote the auxiliary polynomial construction and the decoder estimates.</em></p>
+                <summary>The <i>abc</i> conjecture through a position test</summary>
+                <p>In 1 + 8 = 9, counting each prime of 1 · 8 · 9 once leaves a factor of 12 from repeated powers. This exceeds 1 · 8 by the ratio 9/6. Could <i>c</i>/rad(<i>abc</i>) exceed a fixed positive power of <i>c</i> for arbitrarily large coprime triples?
+                  <br>Appendix A turns such a large excess into two matrices, one small and one highly divisible. At many primes we can recover their difference. At another prime a single polynomial test sends both matrices to the identity and every helper to zero. It cannot see the difference. Can we insert the first matrix alone at little cost, yet identify its position?</p>
+                <p><em>We’ll use <a href="#feb-25">Talk 04</a> and work out the ideal test for three positions. We’ll quote the auxiliary construction and the estimates that control errors for many positions.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Diophantine geometry, Diophantine approximation</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=6">Vojta, pp. 6–7</a> <span>· §1.6, “Encoding the gain” through “Why the test is impossible.” Use 1 + 8 = 9 to compare log 12 − log 8 with log 9 − log 6. Take Theorem A on the marked line as given.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=36">Vojta, pp. 36–37</a> <span>· §6.1 through (6.1). Which marked form is smallest at infinity? Which has the highest order at a given prime?</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=48">Vojta, pp. 48–50</a> <span>· Read (7.10), (7.12) and (7.13). Find the common factor in <i>S</i>₂ and see why helpers keep more Taylor coefficients. Quote the construction of the labels.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=16">Vojta, pp. 16–17</a> <span>· Thm. 3.1 and Fig. 1. Compare the local congruences (3.2) with the single test (3.3). The construction on p. 51 gives the identity on both target matrices.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, pp. 29–31</a> <span>· Fig. 3, (5.8), (5.10) and Lemma 5.2. Choose <i>S</i>₁ at infinity and <i>S</i>₂ at finite primes. Check the two global norm bounds and quote the placewise comparison inequality.</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">Vojta, pp. 33–34</a> <span>· §5.5. Write out the nine pairs of positions for <i>m</i> = 3. Quote the large-<i>m</i> estimates, including Lemma 5.3. The error grouping is optional.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=96">Vojta, pp. 96–98</a> <span>· Appendix A, Theorem A.1. Compare log 12 − log 8 with log 9 − log 6. Why must a counterexample exceed both thresholds? Optional. On p. 98, see why a change of scale rules out short polynomial relations.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=99">Vojta, pp. 99–100</a> <span>· Follow the two target matrices and the one helper per simulation prime. For the Taylor coefficients in (7.10) and the common factor of <i>S</i>₂, see <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=48">pp. 48–50</a>.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=16">Vojta, pp. 16–17</a> <span>· Theorem 3.1 and Fig. 1. Compare the local congruences (3.2) with the single test (3.3). In the <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=51">construction on p. 51</a>, why does the test kill the difference?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">Vojta, pp. 29–31</a> <span>· Use Fig. 3 and (5.10) to check the two decompositions in Lemma 5.2. Use the small first matrix at infinity and the divisible second matrix at finite primes.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">Vojta, pp. 33–34</a> <span>· In §5.5, draw the three possible positions against three guesses. Which site gains a copy of the position? Quote the estimates for large <i>m</i> and the error bound in <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=32">Lemma 5.3</a>.</span></li>
                   </ul>
                 </div>
               </details>
@@ -326,6 +326,7 @@
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Use Example 92 at <i>s</i> = 3/2. Check one endpoint and use the intervals in Figure 32 to bound the union of the two exceptional sets. Explain why varying the dilation can change the phase of an oscillating term. Quote the analytic implication in §17.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=109">Zhuang, p. 109</a> <span>· Read only the opening of §13.2. When the test in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=7">(2)–(3) on p. 7</a> fails, compare <i>mG</i><sub><i>e</i></sub>(<i>s</i>) with (<i>m</i> + <i>a</i>) log 2. Assume <i>a</i> log 2 &lt; 8 log <i>m</i> and skip the interval estimates.</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-line-one">Nelson, ERH Part V</a> <span>· Optional. See how the arithmetic bound works in a simpler setting on the line Re <i>s</i> = 1.</span></li>
+                    <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-xviii">Nelson, ZH 1–7</a> <span>· Optional. How do the weighted prime sums become coefficients of a power series whose poles reveal zeros of ζ?</span></li>
                   </ul>
                 </div>
               </details>
@@ -347,6 +348,7 @@
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">Zhuang, pp. 71–74</a> <span>· Recall (65). Quote Theorem 52(ii). In Proposition 54, follow a single group element along the two rays from <i>D</i>. Why does the wire left between the endpoints cost exactly as much as the two wires used? Quote (71) and skip §§10.2–10.6.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· Use (112) to locate both expressions for the output and the signed quotient. Cancel the low bits and compare the two triangles in (114). Use (115) to obtain the gain in (116). Quote the error estimates for (113).</span></li>
+                    <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAUF.html">Nelson, ZH 31</a> <span>· Optional. Compute the half-perimeter of the right triangle in §31.1. Use rule (P3) to find the price of one bit shared by its three vertices.</span></li>
                   </ul>
                 </div>
               </details>
@@ -442,7 +444,7 @@
         <a href="#feb-04" class="basics" style="grid-area:3/1"><b>02 <time datetime="2027-02-04">Feb 4</time></b>Spectral points and cuts</a>
         <a href="#feb-11" class="basics" style="grid-area:5/1"><b>03 <time datetime="2027-02-11">Feb 11</time></b>Adelic comparison on a square</a>
         <a href="#feb-25" class="vojta" style="grid-area:7/1"><b>04 <time datetime="2027-02-25">Feb 25</time></b>Recovery and entropy</a>
-        <a href="#mar-04" class="vojta" style="grid-area:9/1"><b>05 <time datetime="2027-03-04">Mar 4</time></b>Vojta and <i>abc</i></a>
+        <a href="#mar-04" class="vojta" style="grid-area:9/1"><b>05 <time datetime="2027-03-04">Mar 4</time></b>The <i>abc</i> position test</a>
         <a href="#mar-18" class="periods" style="grid-area:7/3"><b>06 <time datetime="2027-03-18">Mar 18</time></b>Mean orders and the fixed line test</a>
         <a href="#mar-25" class="periods" style="grid-area:7/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>2π<i>i</i>, log 2 and elliptic periods</a>
         <a href="#apr-01" class="basics" style="grid-area:1/3"><b>08 <time datetime="2027-04-01">Apr 1</time></b>Approximate Walsh–Hadamard rigidity</a>
@@ -528,7 +530,7 @@
               <summary>Local recovery, the insertion bound and the proof of <i>abc</i></summary>
               <div class="reading reference-notes">
                 <ul>
-                  <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a>, §5.1 on local approximation, §§5.2–5.3 on the insertion bound and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=31">§§5.4–5.5</a> on the actual test. The end of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=33">p. 33</a> explains how grouping the errors reduces <i>m</i>² terms to 2<i>m</i>. See §§6–7 for the construction of the two target matrices.</li>
+                  <li>Start with <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=96">Appendix A, pp. 96–100</a> of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s conjecture and strong Bombieri–Lang</a>. It treats integer triples directly. For the ingredients it uses, see <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">§5.1</a> on recovery, <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=29">§§5.2–5.5</a> on insertion and testing, and <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=48">§7, pp. 48–51</a> on the two target matrices.</li>
                   <li><a href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf">The <i>abc</i> conjecture</a>, §1.6 on the direct proof</li>
                 </ul>
               </div>
@@ -585,11 +587,13 @@
           <dt>Exercises</dt>
           <dd>
             <details>
-              <summary>Nelson’s workbook on ERH and Zhuang’s proof</summary>
+              <summary id="nelson-workbook">Nelson’s workbook and routes to the Riemann hypothesis</summary>
               <div class="reading reference-notes">
                 <ul>
                   <li>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/erh.html">ERH via exercises</a>. Start with <a href="https://ultronozm.github.io/grh-workbook/tag/E222.html">X1 on the Vandermonde determinant</a> or <a href="https://ultronozm.github.io/grh-workbook/tag/E23E.html">§X2.3 on the 28 versus 27 example</a>.</li>
+                  <li><a href="https://ultronozm.github.io/grh-workbook/routes.html">Routes to the Riemann hypothesis</a> compares five proofs. Which estimate controls the primes in each proof, and how does it constrain the zeros?</li>
                   <li>For Zhuang’s proof, see <a href="https://ultronozm.github.io/grh-workbook/20270120T010000--the-riemann-hypothesis-from-a-test-on-primes__workbook.html">ZH 1 on the prime test</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">ZH 33 on the two bounds</a> and <a href="https://ultronozm.github.io/grh-workbook/20270122T060000--fermat-s-congruence-after-two-local-changes-of-indices__workbook.html">ZH 36 on Fermat’s congruence</a>.</li>
+                  <li>Can a short list of side tables determine how often both pairs of opposite corners of a square match? Compare Theorem O(a) in <a href="https://ultronozm.github.io/grh-workbook/tag/EA39.html">ZH 13</a> with the crossing obstruction in <a href="https://ultronozm.github.io/grh-workbook/tag/ED46.html">RCC 24</a>. Each implies the other with a change of constants.</li>
                 </ul>
               </div>
             </details>
