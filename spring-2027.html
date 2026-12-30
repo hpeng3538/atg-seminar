@@ -8,6 +8,16 @@
   <title>Arithmetic Tensor Geometry and Its Applications · Number Theory Learning Seminar · Princeton, Spring 2027</title>
   <link rel="icon" href="atg-triangle.svg" type="image/svg+xml">
   <link rel="stylesheet" href="seminar.css?v=17">
+  <style>
+    .talk-map .input03 {display:flex;align-items:center;gap:.36em;margin-top:.42em;color:var(--arrow);font:600 .82rem/1.28 var(--sans)}
+    .talk-map .input03.background {color:var(--context)}
+    .input03 .across {width:1.9em;padding:0}
+    @media (max-width:48rem) {
+      .talk-map .input03 {font-size:.72rem;gap:.23em}
+      .input03 .across {width:1.3em}
+      .input03 .kind {display:none}
+    }
+  </style>
 </head>
 <body class="term">
   <header>
@@ -143,15 +153,16 @@
             <td>
               <details>
                 <summary>From matrix rank to adelic comparison on a square</summary>
-                <p>The matrix with rows (1, 8) and (8, −1) has determinant −65, so its rank drops modulo 5 and 13. For diag(1, <i>p</i><sup><i>m</i></sup>), reduction modulo <i>p</i> loses the exponent <i>m</i>. How can we recover it? We’ll quote the adelic comparison theorem, derive a height bound and use it to bound a product of prime powers on a square.</p>
-                <p><em>We’ll use the wire lengths and direct sum rule from <a href="#feb-04">Talk 02</a>, switching to natural logarithms. The finite-place sum rule and height bound will carry over to Talk 04.</em></p>
+                <p>The matrix with rows (1, 8) and (8, −1) has determinant −65, so its rank drops modulo 5 and 13. For diag(1, <i>p</i><sup><i>m</i></sup>), reduction modulo <i>p</i> loses the exponent <i>m</i>. How can we recover it? Adelic comparison gives a bound in expectation. We’ll choose one local functional at each prime for a fixed integer tensor, derive Zhuang’s product inequality (41) and use it on a square.</p>
+                <p><em>We’ll use the wire lengths and direct sum rule from <a href="#feb-04">Talk 02</a>, switching to natural logarithms. The sum rule and height bound return in Talk 04. The last two RH talks use (38) and (41).</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Height theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· Quote Thm. A.1(1)–(3). One <i>H</i> works for all places and parameters. For each <i>v</i> and λ &gt; 0 we get a distribution on local functionals <i>P</i><sub>v</sub>. Each draw evaluates all tensors. The theorem makes no uniqueness claim. Why do the scalar and direct sum rules still determine the diagonal example?</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Fold blocks to prove (5.1) for <i>H</i>. The finite-place rule just below (5.2) holds for each draw of <i>P</i><sub>v</sub>. Use (5.2) to recover the product formula for scalars and bound the weighted sum of expected gaps by λ times the height.</span></li>
-                    <li id="square-example"><a href="ATG-on-a-square.pdf">Crossing a square modulo prime powers</a> <span>· The two-page example uses local suprema. With Thm. A.1, bound each draw before averaging. Quote the tensor-power estimate in Step 2 and show how it bounds the product over the odd primes.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· Quote Thm. A.1(1)–(3). Fix one <i>H</i>. Each draw gives a whole functional. Compute the diagonal example using the scalar and direct sum rules. What do the large-scale limit and the initial slope detect?</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Apply (5.2) directly to an integer tensor. Bound the weighted sum of expected finite losses by λ times the log of its Euclidean norm. Skip the general height argument. Fold blocks as in (5.1) and just below (5.2).</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Check (38) by projecting onto an entry. Derive (41) for one target. At each prime choose a place and a functional attaining at least the weighted mean on that target. Use it for all auxiliary tensors. Why can’t we simply average the direct sum rule?</span></li>
+                    <li id="square-example"><a href="ATG-on-a-square.pdf">Crossing a square modulo prime powers</a> <span>· Work with each draw in place of the local supremum. At 2 let the scale tend to infinity. Quote Step 2 for the odd primes and choose one small scale for all of them. Keep the stronger Euclidean norm bound.</span></li>
                     <li><a href="ATG-and-primes.pdf">Counting primes with arithmetic tensor geometry</a> <span>· Optional. Compare the matrix proof of Chebyshev’s upper bound on p. 2 with the tensor proof on pp. 3–4. How do the three corners in the picture on p. 1 give a bound on the number of primes?</span></li>
                     <li><a href="https://rh-polymath.zulipchat.com/#narrow/channel/665185-Arithmetic-tensor-geometry/topic/F_q.5BT.5D-analogues/near/653695352">Nelson and Sawin on 𝔽<sub><i>q</i></sub>[<i>T</i>]</a> <span>· Optional. Use the block matrix for <i>k</i> = 4 to see how a gap in the coefficients bounds the rank of a single coefficient.</span></li>
                   </ul>
@@ -294,14 +305,14 @@
             <td>
               <details>
                 <summary>RH I. Binary carries and digit recovery</summary>
-                <p>A change in one summand turns the corrected binary sum 22 into 30. Which bit changes, and why do the lower bits stay fixed? In the same example the output remainders are 7 and 5. They agree modulo two, but evaluating <i>y</i>(<i>y</i> − 1)/2 before reducing modulo two distinguishes them. In this example two copies of a coefficient table let us read a bit while keeping the original shared index. We’ll see where this calculation breaks down and how the full construction places the recovered bit at a new site.</p>
+                <p>A change in one summand turns the corrected binary sum 22 into 30. Which bit changes, and why do the lower bits stay fixed? In the same example the output remainders are 7 and 5. They agree modulo two, but evaluating <i>y</i>(<i>y</i> − 1)/2 before reducing modulo two distinguishes them. Two copies of a coefficient table let us read a bit while keeping the shared index. We’ll fix the total power and row degrees to isolate the integer array used later, then see how to place the recovered bit at a new site.</p>
                 <p><em>Use the local maps and shared indices from <a href="#feb-04">Talk 02</a>. This talk is independent of the prime sum criterion.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elementary number theory, algebraic complexity theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=73">Zhuang, p. 73</a> <span>· In Example 51, change only the split in row 3. Account for bit 3 already present in the partial sum 14. Keep the remainders 7 and 5 for Example 74.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–117</a> <span>· Use (144)–(145) to read bit 1 of each remainder. Compute the slice for (5, 7) in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=117">Example 74</a> and reduce it modulo two.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–117</a> <span>· Use (144)–(145) to read bit 1 of each remainder. Compute the slice for (5, 7) in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=117">Example 74</a> and reduce it modulo two. Which entries belong to the same sector?</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=58">Zhuang, p. 58</a> <span>· In Example 40, which bit of the column index recovers the row, and which gives the new label? Why does the same slice fail for (5, 5)? Quote Lemma 48 and check the two cases for the output on <a href="https://hexagonmath.org/pdf/2612.04488v2#page=118">p. 118</a>.</span></li>
                   </ul>
                 </div>
@@ -317,14 +328,14 @@
               <details>
                 <summary>RH II. A prime sum criterion and the size of a binary output</summary>
                 <p>We’ll state the Riemann hypothesis for ζ(<i>s</i>) and take for granted that Zhuang’s prime sum estimate implies it. What does the tensor argument have to prove? We’ll split (1, 2] into intervals and shift each by a power of two. We’ll find a single dilation that works for two choices of shifts and see why consecutive estimates must use the same dilation. When a dilation fails the test, how much larger is the weighted prime sum, counted with multiplicity <i>m</i>, than the logarithmic height of an integer written in <i>m</i> + <i>a</i> bits?</p>
-                <p><em>No prior talks or background in analytic number theory are required. We’ll take the multiplicity as given and return to the comparison in Talk 13.</em></p>
+                <p><em>No prior talks or background in analytic number theory are required. Take the multiplicity as given. We’ll compute the margin over the bit length here and use it in Talk 13 after adding the savings over primes.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, height theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=5">Zhuang v2, pp. 5–8</a> <span>· Read §1.2 through Theorem 2 and Example 3. Explain the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>² and distinguish the individual shifts from the common dilation.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Use Example 92 at <i>s</i> = 3/2. Check one endpoint and use the intervals in Figure 32 to bound the union of the two exceptional sets. Explain why varying the dilation can change the phase of an oscillating term. Quote the analytic implication in §17.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=109">Zhuang, p. 109</a> <span>· Read only the opening of §13.2. When the test in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=7">(2)–(3) on p. 7</a> fails, compare <i>mG</i><sub><i>e</i></sub>(<i>s</i>) with (<i>m</i> + <i>a</i>) log 2. Assume <i>a</i> log 2 &lt; 8 log <i>m</i> and skip the interval estimates.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=109">Zhuang, p. 109</a> <span>· Read only the opening of §13.2. When the test in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=7">(2)–(3) on p. 7</a> fails, compare <i>mG</i><sub><i>e</i></sub>(<i>s</i>) with (<i>m</i> + <i>a</i>) log 2. Assume <i>a</i> log 2 &lt; 8 log <i>m</i>. How much of the margin remains? Skip the interval estimates.</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-line-one">Nelson, ERH Part V</a> <span>· Optional. See how the arithmetic bound works in a simpler setting on the line Re <i>s</i> = 1.</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-xviii">Nelson, ZH 1–7</a> <span>· Optional. How do the weighted prime sums become coefficients of a power series whose poles reveal zeros of ζ?</span></li>
                   </ul>
@@ -341,13 +352,13 @@
               <details>
                 <summary>RH III. The geometric gain from reading extra digits</summary>
                 <p>The same residue can be expressed as a sum on either side of a midpoint. Why can the midpoint recover it at no extra cost? We’ll use this fact to cancel the matching low bits. The half-perimeter of a triangle then bounds the cost of copying the remaining bits to <i>D</i>. Comparing the origin with <i>D</i>/16 gives a saving of (log 2)/32 per extra bit in this estimate, before the cost of recording the quotient and the other errors.</p>
-                <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the corrected sum from <a href="#apr-08">Talk 09</a>. Talk 12 needs the two formulas for the output. Talk 13 needs the geometric lower bound.</em></p>
+                <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the corrected sum from <a href="#apr-08">Talk 09</a>. Keep the two formulas for Talk 12 and the geometric lower bound for Talk 13.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">Zhuang, pp. 71–74</a> <span>· Recall (65). Quote Theorem 52(ii). In Proposition 54, follow a single group element along the two rays from <i>D</i>. Why does the wire left between the endpoints cost exactly as much as the two wires used? Quote (71) and skip §§10.2–10.6.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· Use (112) to locate both expressions for the output and the signed quotient. Cancel the low bits and compare the two triangles in (114). Use (115) to obtain the gain in (116). Quote the error estimates for (113).</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· Use (112) to locate both expressions for the output and the signed quotient. Cancel the low bits and compare the two triangles in (114). Use (115) to obtain the gain in (116). Distinguish the price over ℚ from the one over 𝔽<sub>2</sub>. Quote the error estimates for (113).</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAUF.html">Nelson, ZH 31</a> <span>· Optional. Compute the half-perimeter of the right triangle in §31.1. Use rule (P3) to find the price of one bit shared by its three vertices.</span></li>
                   </ul>
                 </div>
@@ -362,13 +373,13 @@
             <td>
               <details>
                 <summary>RH IV. Prime divisibility at two sites</summary>
-                <p>How can we apply Fermat’s congruence when two different sites hold the summands of an integer? At <i>p</i> = 3 we’ll see how two changes of indices reveal divisibility while preserving the score assigned to the degrees. Using one formula for the output in each half-plane, we’ll deduce the multiplicity bound needed for the prime sum.</p>
-                <p><em>Use the coefficient indices from <a href="#apr-08">Talk 09</a> and the two expressions in (112) from <a href="#apr-22">Talk 11</a>. <a href="#apr-15">Talk 10</a> explains the prime weight.</em></p>
+                <p>How can we apply Fermat’s congruence when two different sites hold the summands of an integer? At <i>p</i> = 3 we’ll see how two changes of indices reveal divisibility while preserving the score assigned to the degrees. Using one formula for the output in each half-plane, we’ll convert divisibility into a saving at a single prime. How does the multiplicity enter that saving?</p>
+                <p><em>Recall the local bound (38) from <a href="#feb-11">Talk 03</a>. Use the coefficient indices from <a href="#apr-08">Talk 09</a> and the two expressions in (112) from <a href="#apr-22">Talk 11</a>. <a href="#apr-15">Talk 10</a> explains the prime weight.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elementary number theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=96">Zhuang, pp. 96–99</a> <span>· Prove Lemma 65. In Example 66, use (119) to follow one coefficient through 8 → 4 → 6 → 4 → 8. Check why borrowing a power at either site preserves the score. Quote Theorem 67 and omit the general inverse.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=96">Zhuang, pp. 96–99</a> <span>· Use <a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">(38)</a> to price an array divisible by a power of <i>p</i>. Prove Lemma 65. In Example 66, use (119) to follow one coefficient through 8 → 4 → 6 → 4 → 8. Check why borrowing a power at either site preserves the score. Quote Theorem 67 and omit the general inverse.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=102">Zhuang, p. 102</a> <span>· Quote Theorem 68 for the increase in multiplicity from 1 to <i>m</i>. In <a href="https://hexagonmath.org/pdf/2612.04488v2#page=105">Corollary 69 on p. 105</a>, use the second expression in (112) above the axis and the first below it. Quote Lemma 70.</span></li>
                   </ul>
                 </div>
@@ -383,13 +394,13 @@
             <td>
               <details>
                 <summary>RH V. Two bounds on the same tables and the deduction of RH</summary>
-                <p>Suppose the exceptional dilations have too large a logarithmic measure. We’ll see how a weighted binomial sum cancels the degree dependence in the product inequality. With the interval estimates this gives an upper bound for every table in a finite list. Digit recovery gives a lower bound for at least one table. Why must we fix the list before choosing the prices? We’ll put the two bounds together at the same prices, prove Theorem 2 and deduce RH.</p>
-                <p><em>Use the height comparison from <a href="#apr-15">Talk 10</a>, the geometric lower bound from <a href="#apr-22">Talk 11</a> and the multiplicity estimate from <a href="#apr-29">Talk 12</a>. Finish by invoking the analytic implication stated in Talk 10.</em></p>
+                <p>The local maps vary with the prime. Why does the height enter only once? We’ll apply (41) to one fixed integer array and use a weighted binomial sum to cancel the degree dependence. If too many dilations fail, we get an upper bound for every table on a finite list. Digit recovery gives a lower bound for at least one. We’ll see why the two bounds hold at the same prices and deduce RH.</p>
+                <p><em>Use (41) from <a href="#feb-11">Talk 03</a>, the height margin from <a href="#apr-15">Talk 10</a>, the geometric lower bound from <a href="#apr-22">Talk 11</a> and the multiplicity estimate from <a href="#apr-29">Talk 12</a>. Finish by invoking the analytic implication stated in Talk 10.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Recall the product inequality (41) for one integer tensor at several primes.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Fix a nonzero sector before summing (41). For the extra compatibility with reduction modulo two, quote <a href="https://hexagonmath.org/pdf/2612.04488v2#page=51">Theorem 34(ii) and Corollary 35</a>. One geometric price and one mod-two price must work for the whole list.</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=107">Zhuang, pp. 107–109</a> <span>· Derive (130) for a single row. Use the affine dependence on the score parameter on p. 109 and quote the cancellation step. Check the height margin from Talk 10 and quote the interval estimates through (143).</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–119</a> <span>· Quote Lemma 73. Use (148)–(149) to identify the binary rows common to both estimates. Take (151)–(152) as given. In <a href="https://hexagonmath.org/pdf/2612.04488v2#page=119">§14.2</a>, fix the list, choose common prices and compare (153) with the upper bound. Which table can depend on the prices?</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">Nelson, ZH 33</a> <span>· Optional. Theorem 33.3.3 separates the two estimates from the final contradiction.</span></li>
@@ -451,8 +462,8 @@
         <a href="#apr-08" class="rh" style="grid-area:3/3"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Binary carries and digit recovery</a>
         <a href="#apr-15" class="rh" style="grid-area:1/5"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Prime sums and bit length</a>
         <a href="#apr-22" class="rh" style="grid-area:5/3"><b>11 <time datetime="2027-04-22">Apr 22</time></b>The gain from geometry</a>
-        <a href="#apr-29" class="rh" style="grid-area:3/5"><b>12 <time datetime="2027-04-29">Apr 29</time></b>Divisibility at two sites</a>
-        <a href="#may-06" class="rh" style="grid-area:5/5"><b>13 <time datetime="2027-05-06">May 6</time></b>Two bounds and RH</a>
+        <a href="#apr-29" class="rh" style="grid-area:3/5"><b>12 <time datetime="2027-04-29">Apr 29</time></b>Divisibility at two sites<span class="input03 background" data-edge="03-12">03<span class="across background" aria-hidden="true"></span><span class="kind">local bound</span>(38)</span></a>
+        <a href="#may-06" class="rh" style="grid-area:5/5"><b>13 <time datetime="2027-05-06">May 6</time></b>Two bounds and RH<span class="input03" data-edge="03-13">03<span class="across" aria-hidden="true"></span><span class="kind">product bound</span>(41)</span></a>
         <span class="down" data-edge="01-02" style="grid-area:2/1" aria-hidden="true"></span>
         <span class="down" data-edge="02-03" style="grid-area:4/1" aria-hidden="true"></span>
         <span class="down" data-edge="03-04" style="grid-area:6/1" aria-hidden="true"></span>
@@ -469,7 +480,7 @@
         <span class="across" data-edge="11-13" style="grid-area:5/4" aria-hidden="true"></span>
         <span class="down" data-edge="12-13" style="grid-area:4/5" aria-hidden="true"></span>
         <span class="return-link" data-edge="10-13" style="grid-area:1/5/6/6" aria-hidden="true"></span>
-        <p style="grid-area:9/3">Talk 10 gives the height comparison and the RH criterion used in Talk 13.</p>
+        <p style="grid-area:9/3">Talk 03 gives a local estimate (38) and bounds the sum of losses in (41). Talk 10 gives the height margin and the RH criterion.</p>
         <p style="grid-area:9/5">From Talk 11, use (112) in Talk 12 and the geometric bound (113) in Talk 13.</p>
       </div>
     </figure>
@@ -518,6 +529,7 @@
               <div class="reading reference-notes">
                 <ul>
                   <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the planar case of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=16">ATG Thm. 5.8</a>, and §H for the separate comparison of Hodge filtrations</li>
+                  <li>For the RH talks, compare <a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, (38)–(41)</a> with A.1. The argument in Talk 03 gives (41) for one target. See <a href="https://hexagonmath.org/pdf/2612.04488v2#page=50">§7.3.2</a> for the additional step that compares integer lifts with their reductions modulo two.</li>
                 </ul>
               </div>
             </details>
