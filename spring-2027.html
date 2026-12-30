@@ -57,7 +57,7 @@
     <p>For the connection between matrix multiplication and circuit complexity,
       <a href="#jan-28">Talk 01</a> and <a href="#feb-04">Talk 02</a> lead directly to
       <a href="#apr-01">Talk 08</a>. No number theory is assumed.
-      <a href="#apr-08">Talk 09</a> introduces the Riemann hypothesis and a criterion involving sums over primes.</p>
+      The first two RH talks can be attended independently. We’ll cover digit recovery in <a href="#apr-08">Talk 09</a> (RH II) and the prime sum criterion in <a href="#apr-15">Talk 10</a> (RH I).</p>
 
     <dl>
       <dt>Organizers</dt>
@@ -293,29 +293,6 @@
             <th scope="row"><time datetime="2027-04-08">Apr 8</time></th>
             <td>
               <details>
-                <summary>RH I. A prime sum criterion and the size of a binary output</summary>
-                <p>We’ll state the Riemann hypothesis for ζ(<i>s</i>) and take for granted that Zhuang’s prime sum estimate implies it. What does the tensor argument have to prove? We’ll split (1, 2] into intervals and shift each by a power of two. We’ll find a single dilation that works for two choices of shifts and see why consecutive estimates must use the same dilation. When a dilation fails the test, how much larger is the weighted prime sum, counted with multiplicity <i>m</i>, than the logarithmic height of an integer written in <i>m</i> + <i>a</i> bits?</p>
-                <p><em>No prior talks or background in analytic number theory are required. We’ll take the multiplicity as given and return to the comparison in Talk 13.</em></p>
-                <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, height theory</span></p>
-                  <strong>Suggested reading</strong>
-                  <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=5">Zhuang v2, pp. 5–8</a> <span>· Read §1.2 through Theorem 2 and Example 3. Explain the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>² and distinguish the individual shifts from the common dilation.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Use Example 92 at <i>s</i> = 3/2. Check one endpoint and use the intervals in Figure 32 to bound the union of the two exceptional sets. Explain why varying the dilation can change the phase of an oscillating term. Quote the analytic implication in §17.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=109">Zhuang, p. 109</a> <span>· Read only the opening of §13.2. When the test in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=7">(2)–(3) on p. 7</a> fails, compare <i>mG</i><sub><i>e</i></sub>(<i>s</i>) with (<i>m</i> + <i>a</i>) log 2. Assume <i>a</i> log 2 &lt; 8 log <i>m</i> and skip the interval estimates.</span></li>
-                    <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-line-one">Nelson, ERH Part V</a> <span>· Optional. See how the arithmetic bound works in a simpler setting on the line Re <i>s</i> = 1.</span></li>
-                  </ul>
-                </div>
-              </details>
-            </td>
-            <td class="speaker">TBA</td>
-            <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
-          </tr>
-          <tr id="apr-15">
-            <td class="talk-no">10</td>
-            <th scope="row"><time datetime="2027-04-15">Apr 15</time></th>
-            <td>
-              <details>
                 <summary>RH II. Binary carries and digit recovery</summary>
                 <p>A change in one summand turns the corrected binary sum 22 into 30. Which bit changes, and why do the lower bits stay fixed? In the same example the output remainders are 7 and 5. They agree modulo two, but evaluating <i>y</i>(<i>y</i> − 1)/2 before reducing modulo two distinguishes them. In this example two copies of a coefficient table let us read a bit while keeping the original shared index. We’ll see where this calculation breaks down and how the full construction places the recovered bit at a new site.</p>
                 <p><em>Use the local maps and shared indices from <a href="#feb-04">Talk 02</a>. This talk is independent of the prime sum criterion.</em></p>
@@ -333,6 +310,29 @@
             <td class="speaker">TBA</td>
             <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
           </tr>
+          <tr id="apr-15">
+            <td class="talk-no">10</td>
+            <th scope="row"><time datetime="2027-04-15">Apr 15</time></th>
+            <td>
+              <details>
+                <summary>RH I. A prime sum criterion and the size of a binary output</summary>
+                <p>We’ll state the Riemann hypothesis for ζ(<i>s</i>) and take for granted that Zhuang’s prime sum estimate implies it. What does the tensor argument have to prove? We’ll split (1, 2] into intervals and shift each by a power of two. We’ll find a single dilation that works for two choices of shifts and see why consecutive estimates must use the same dilation. When a dilation fails the test, how much larger is the weighted prime sum, counted with multiplicity <i>m</i>, than the logarithmic height of an integer written in <i>m</i> + <i>a</i> bits?</p>
+                <p><em>No prior talks or background in analytic number theory are required. We’ll take the multiplicity as given and return to the comparison in Talk 13.</em></p>
+                <div class="reading">
+                  <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, height theory</span></p>
+                  <strong>Suggested reading</strong>
+                  <ul>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=5">Zhuang v2, pp. 5–8</a> <span>· Read §1.2 through Theorem 2 and Example 3. Explain the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>² and distinguish the individual shifts from the common dilation.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Use Example 92 at <i>s</i> = 3/2. Check one endpoint and use the intervals in Figure 32 to bound the union of the two exceptional sets. Explain why varying the dilation can change the phase of an oscillating term. Quote the analytic implication in §17.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=109">Zhuang, p. 109</a> <span>· Read only the opening of §13.2. When the test in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=7">(2)–(3) on p. 7</a> fails, compare <i>mG</i><sub><i>e</i></sub>(<i>s</i>) with (<i>m</i> + <i>a</i>) log 2. Assume <i>a</i> log 2 &lt; 8 log <i>m</i> and skip the interval estimates.</span></li>
+                    <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-line-one">Nelson, ERH Part V</a> <span>· Optional. See how the arithmetic bound works in a simpler setting on the line Re <i>s</i> = 1.</span></li>
+                  </ul>
+                </div>
+              </details>
+            </td>
+            <td class="speaker"><a href="https://sites.google.com/view/anshul-adve">Anshul Adve</a></td>
+            <td class="prep"><span class="stars" role="img" aria-label="Speaker preparation time, 4 out of 5">★★★★<span class="unfilled">★</span></span></td>
+          </tr>
           <tr id="apr-22">
             <td class="talk-no">11</td>
             <th scope="row"><time datetime="2027-04-22">Apr 22</time></th>
@@ -340,7 +340,7 @@
               <details>
                 <summary>RH III. The geometric gain from reading extra digits</summary>
                 <p>The same residue can be expressed as a sum on either side of a midpoint. Why can the midpoint recover it at no extra cost? We’ll use this fact to cancel the matching low bits. The half-perimeter of a triangle then bounds the cost of copying the remaining bits to <i>D</i>. Comparing the origin with <i>D</i>/16 gives a saving of (log 2)/32 per extra bit in this estimate, before the cost of recording the quotient and the other errors.</p>
-                <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the corrected sum from <a href="#apr-15">Talk 10</a>. Talk 12 needs the two formulas for the output. Talk 13 needs the geometric lower bound.</em></p>
+                <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the corrected sum from <a href="#apr-08">Talk 09</a>. Talk 12 needs the two formulas for the output. Talk 13 needs the geometric lower bound.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
@@ -361,7 +361,7 @@
               <details>
                 <summary>RH IV. Prime divisibility at two sites</summary>
                 <p>How can we apply Fermat’s congruence when two different sites hold the summands of an integer? At <i>p</i> = 3 we’ll see how two changes of indices reveal divisibility while preserving the score assigned to the degrees. Using one formula for the output in each half-plane, we’ll deduce the multiplicity bound needed for the prime sum.</p>
-                <p><em>Use the coefficient indices from <a href="#apr-15">Talk 10</a> and the two expressions in (112) from <a href="#apr-22">Talk 11</a>. <a href="#apr-08">Talk 09</a> explains the prime weight.</em></p>
+                <p><em>Use the coefficient indices from <a href="#apr-08">Talk 09</a> and the two expressions in (112) from <a href="#apr-22">Talk 11</a>. <a href="#apr-15">Talk 10</a> explains the prime weight.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Elementary number theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
@@ -382,13 +382,13 @@
               <details>
                 <summary>RH V. Two bounds on the same tables and the deduction of RH</summary>
                 <p>Suppose the exceptional dilations have too large a logarithmic measure. We’ll see how a weighted binomial sum cancels the degree dependence in the product inequality. With the interval estimates this gives an upper bound for every table in a finite list. Digit recovery gives a lower bound for at least one table. Why must we fix the list before choosing the prices? We’ll put the two bounds together at the same prices, prove Theorem 2 and deduce RH.</p>
-                <p><em>Use the height comparison from <a href="#apr-08">Talk 09</a>, the geometric lower bound from <a href="#apr-22">Talk 11</a> and the multiplicity estimate from <a href="#apr-29">Talk 12</a>. Finish by invoking the analytic implication stated in Talk 09.</em></p>
+                <p><em>Use the height comparison from <a href="#apr-15">Talk 10</a>, the geometric lower bound from <a href="#apr-22">Talk 11</a> and the multiplicity estimate from <a href="#apr-29">Talk 12</a>. Finish by invoking the analytic implication stated in Talk 10.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Analytic number theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Recall the product inequality (41) for one integer tensor at several primes.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=107">Zhuang, pp. 107–109</a> <span>· Derive (130) for a single row. Use the affine dependence on the score parameter on p. 109 and quote the cancellation step. Check the height margin from Talk 09 and quote the interval estimates through (143).</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=107">Zhuang, pp. 107–109</a> <span>· Derive (130) for a single row. Use the affine dependence on the score parameter on p. 109 and quote the cancellation step. Check the height margin from Talk 10 and quote the interval estimates through (143).</span></li>
                     <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–119</a> <span>· Quote Lemma 73. Use (148)–(149) to identify the binary rows common to both estimates. Take (151)–(152) as given. In <a href="https://hexagonmath.org/pdf/2612.04488v2#page=119">§14.2</a>, fix the list, choose common prices and compare (153) with the upper bound. Which table can depend on the prices?</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">Nelson, ZH 33</a> <span>· Optional. Theorem 33.3.3 separates the two estimates from the final contradiction.</span></li>
                   </ul>
@@ -446,8 +446,8 @@
         <a href="#mar-18" class="periods" style="grid-area:7/3"><b>06 <time datetime="2027-03-18">Mar 18</time></b>Mean orders and the fixed line test</a>
         <a href="#mar-25" class="periods" style="grid-area:7/5"><b>07 <time datetime="2027-03-25">Mar 25</time></b>2π<i>i</i>, log 2 and elliptic periods</a>
         <a href="#apr-01" class="basics" style="grid-area:1/3"><b>08 <time datetime="2027-04-01">Apr 1</time></b>Approximate Walsh–Hadamard rigidity</a>
-        <a href="#apr-08" class="rh" style="grid-area:1/5"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Prime sums and bit length</a>
-        <a href="#apr-15" class="rh" style="grid-area:3/3"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Binary carries and digit recovery</a>
+        <a href="#apr-08" class="rh" style="grid-area:3/3"><b>09 <time datetime="2027-04-08">Apr 8</time></b>Binary carries and digit recovery</a>
+        <a href="#apr-15" class="rh" style="grid-area:1/5"><b>10 <time datetime="2027-04-15">Apr 15</time></b>Prime sums and bit length</a>
         <a href="#apr-22" class="rh" style="grid-area:5/3"><b>11 <time datetime="2027-04-22">Apr 22</time></b>The gain from geometry</a>
         <a href="#apr-29" class="rh" style="grid-area:3/5"><b>12 <time datetime="2027-04-29">Apr 29</time></b>Divisibility at two sites</a>
         <a href="#may-06" class="rh" style="grid-area:5/5"><b>13 <time datetime="2027-05-06">May 6</time></b>Two bounds and RH</a>
@@ -458,16 +458,16 @@
         <span class="across background descending" data-edge="03-06" style="grid-area:6/2" aria-hidden="true"></span>
         <span class="across" data-edge="06-07" style="grid-area:7/4" aria-hidden="true"></span>
         <span class="across diagonal" data-edge="02-08" style="grid-area:2/2" aria-hidden="true"></span>
-        <span class="across" data-edge="02-10" style="grid-area:3/2" aria-hidden="true"></span>
+        <span class="across" data-edge="02-09" style="grid-area:3/2" aria-hidden="true"></span>
         <span class="across descending" data-edge="02-11" style="grid-area:4/2" aria-hidden="true"></span>
-        <span class="down" data-edge="10-11" style="grid-area:4/3" aria-hidden="true"></span>
-        <span class="across" data-edge="10-12" style="grid-area:3/4" aria-hidden="true"></span>
+        <span class="down" data-edge="09-11" style="grid-area:4/3" aria-hidden="true"></span>
+        <span class="across" data-edge="09-12" style="grid-area:3/4" aria-hidden="true"></span>
         <span class="across diagonal" data-edge="11-12" style="grid-area:4/4" aria-hidden="true"></span>
-        <span class="down background" data-edge="09-12" style="grid-area:2/5" aria-hidden="true"></span>
+        <span class="down background" data-edge="10-12" style="grid-area:2/5" aria-hidden="true"></span>
         <span class="across" data-edge="11-13" style="grid-area:5/4" aria-hidden="true"></span>
         <span class="down" data-edge="12-13" style="grid-area:4/5" aria-hidden="true"></span>
-        <span class="return-link" data-edge="09-13" style="grid-area:1/5/6/6" aria-hidden="true"></span>
-        <p style="grid-area:9/3">Talk 09 gives the height comparison and the RH criterion used in Talk 13.</p>
+        <span class="return-link" data-edge="10-13" style="grid-area:1/5/6/6" aria-hidden="true"></span>
+        <p style="grid-area:9/3">Talk 10 gives the height comparison and the RH criterion used in Talk 13.</p>
         <p style="grid-area:9/5">From Talk 11, use (112) in Talk 12 and the geometric bound (113) in Talk 13.</p>
       </div>
     </figure>
@@ -573,8 +573,8 @@
                 <ul>
                   <li>Siyuan Zhuang, <a href="https://hexagonmath.org/pdf/2612.04488v2">A constructive bound for weighted prime sums in the tensor proof of the Riemann hypothesis</a> (v2). Use this edition for the Zhuang references in Talks 09–13. See the <a href="https://hexagonmath.org/pdf/2612.04488v2#page=6">proof outline</a> and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=162">theorem dependencies</a>.</li>
                   <li>Zhuang’s <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/READING.md">reading guide</a>, <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/EXAMPLES.md">worked examples</a> and <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/CORRESPONDENCE.md">guide to the Lean formalization</a></li>
-                  <li>For Talk 09, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=153">§17</a>, especially Lemma 96 and Theorem 97, for the passage from prime sums to zeros.</li>
-                  <li>Optional for Talk 10. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=11">Example 6</a> illustrates why interpolation precedes reduction. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=52">Example 36 and Proposition 38, pp. 52–53</a>, explain the cost of recording a permuted word.</li>
+                  <li>Optional for Talk 09. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=11">Example 6</a> illustrates why interpolation precedes reduction. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=52">Example 36 and Proposition 38, pp. 52–53</a>, explain the cost of recording a permuted word.</li>
+                  <li>For Talk 10, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=153">§17</a>, especially Lemma 96 and Theorem 97, for the passage from prime sums to zeros.</li>
                   <li>For Talk 11, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=92">§10.6, pp. 92–94</a>, for the cost of one binary update and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=95">§10.7, p. 95</a>, for the error estimates in (115)–(116).</li>
                 </ul>
               </div>
