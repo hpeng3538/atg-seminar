@@ -529,39 +529,195 @@
 
     <section id="other-applications" aria-labelledby="applications-title">
       <h2 id="applications-title">Other applications</h2>
+      <p class="prep-key">Where does arithmetic enter? Each entry points to the ATG estimate, an intermediate theorem, or an independent comparison argument used in the proof.</p>
       <dl class="reading-list">
         <div id="tcs-applications">
-          <dt>Theoretical computer science <small>Talks 01–02 and 08</small></dt>
+          <dt>Communication <small>Talks 03 and 08</small></dt>
           <dd>
-            <ul>
-              <li><a href="#apr-01">Talk 08</a> combines the crossing construction from <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=2">depth-two threshold circuits</a> with ATG Theorem 8.3 to bound the rank of approximate Walsh–Hadamard matrices.</li>
-              <li>What if only the signs matter? Wunderlich uses both the real and modular error terms in ATG Theorem 8.1 to prove that <a href="https://arxiv.org/pdf/2612.35214#page=7">randomized PP protocols for inner product modulo two</a> have communication cost Ω(<i>n</i><sup>1/4</sup>) at error 1/3.</li>
-              <li>Zhu, Ren and Liu use ATG Theorem 8.3 to show that the <a href="https://arxiv.org/pdf/2612.31998#page=28">trade-off between flattening ranks across two cuts</a> persists at any fixed relative Frobenius error below one.</li>
-              <li>In their <a href="https://arxiv.org/pdf/2612.29936#page=22">arithmetic circuit lower bound for the Nisan–Wigderson polynomial</a>, Zhu and Ren use the Gaussian cut formula (ATG, Theorem A.1) to compute the exact cost of auxiliary code tensors.</li>
-            </ul>
+            <details>
+              <summary>Inner product, depth-two threshold circuits and learning parities</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Wunderlich uses both real and divisibility errors to prove an Ω(<i>n</i><sup>1/4</sup>) communication lower bound for <a href="https://arxiv.org/pdf/2612.35214#page=7">randomized PP protocols for inner product modulo two</a> at error 1/3.</li>
+                  <li>The <a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=15">depth-two threshold circuit argument</a> proves its own crossing estimate (Theorem 7.2). It controls approximation modulo integer tensors at several scales.</li>
+                  <li>Wunderlich also obtains a <a href="https://arxiv.org/pdf/2612.35214#page=5">margin bound for learning parities with random features</a> under the uniform distribution.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="fixed-precision">
+          <dt>Finite precision <small>Talks 03 and 08</small></dt>
+          <dd>
+            <details>
+              <summary>Why two lookup tables with identical singular values can behave differently</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Feng constructs <a href="https://arxiv.org/pdf/2612.21913#page=105">two families of lookup tables</a> with identical singular values across every cut. The same resources give exact recovery for one and optimal relative modular error tending to one for the other.</li>
+                  <li>Feng’s <a href="https://arxiv.org/pdf/2612.21913#page=97">Theorem 14.3</a> treats rounding as a real error and overflow as a multiple of the modulus. Gao applies this comparison to <a href="https://hexagonmath.org/pdf/2612.08701v1#page=11">networks with a fixed output order</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="recurrences">
+          <dt>Linear recurrences <small>Talks 03–05</small></dt>
+          <dd>
+            <details>
+              <summary>The Skolem problem and positivity</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Does an integer linear recurrence ever vanish? Jian and He use <a href="https://arxiv.org/pdf/2612.20482#page=19">a simultaneous height bound</a> at many primes in their approach to the <a href="https://arxiv.org/pdf/2612.20482#page=4">Skolem problem</a>.</li>
+                  <li>Baccetti uses the <a href="https://arxiv.org/pdf/2612.33319#page=3">arithmetic Jacobian estimate</a> behind Vojta’s inequality to study zero sets and, for distinct nonzero characteristic roots, positivity.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="tensor-stability">
+          <dt>Approximate rank <small>Talks 02 and 08</small></dt>
+          <dd>
+            <details>
+              <summary>Walsh–Hadamard rigidity, cut ranks and code tensors</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>The proof of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418">ATG’s correlation bound</a> uses a modular spectral plane and the two-error theorem with divisibility error zero. Applications include <a href="#apr-01">approximate Walsh–Hadamard rigidity</a> and the <a href="https://arxiv.org/pdf/2612.31998#page=28">advantage of three cuts over two at fixed error</a>.</li>
+                  <li>Wang applies ATG’s <a href="https://hexagonmath.org/pdf/2612.04691v1#page=3">boundary flux estimate</a> to the cost of producing MDS code tensors at positive fidelity. Bergamo uses it for <a href="https://hexagonmath.org/pdf/2612.08487v1#page=5">circuit approximations of contracted code tensors</a>.</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div id="quantum-computing">
-          <dt>Quantum computing <small>Talks 02 and 08</small></dt>
+          <dt>Quantum computing <small>Talks 03 and 08</small></dt>
           <dd>
-            <ul>
-              <li>How many stabilizer states does it take to approximate <i>n</i> copies of the <i>T</i> state? <a href="https://hexagonmath.org/2612.01733v1">Liu and Zhou</a> and <a href="https://arxiv.org/pdf/2612.22763#page=4">Labib and Russo</a> use planar tensor bounds from ATG to show that the number grows exponentially even at fixed Euclidean error below one.</li>
-              <li>Rao applies ATG Theorem 8.3 to <a href="https://arxiv.org/pdf/2612.39574#page=8">post-selected quantum circuits</a>. How accurately can a shallow circuit route qubits between opposite quadrants of a square grid?</li>
-            </ul>
+            <details>
+              <summary>Approximate stabilizer rank and routing after post-selection</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>For <i>T</i> and CCZ states, Ryan uses <a href="https://hexagonmath.org/pdf/2612.01669v1#page=14">adelic comparison</a> to obtain an exponential lower bound on approximate stabilizer rank at exponentially small error. <a href="https://arxiv.org/pdf/2612.22763#page=4">Labib and Russo</a> use ATG’s correlation bound to get exponential growth at fixed error below one.</li>
+                  <li>For the <i>T</i> state, compare <a href="https://hexagonmath.org/pdf/2612.01733v1#page=1">Liu and Zhou</a> and <a href="https://hexagonmath.org/pdf/2612.01599v1#page=1">Lu and Ding</a>. Gamboa Salazar reduces <a href="https://hexagonmath.org/pdf/2612.04009v1#page=1">general pure non-stabilizer states</a> to this case.</li>
+                  <li>Rao uses ATG’s correlation bound to control <a href="https://arxiv.org/pdf/2612.39574#page=8">routing fidelity in post-selected circuits</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="algebra-topology">
+          <dt>Algebra and topology <small>Talks 02–03</small></dt>
+          <dd>
+            <details>
+              <summary>Cluster monomials and lattice knots</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>In Tang’s <a href="https://hexagonmath.org/pdf/2612.03326v1#page=9">separation test for ratios of cluster monomials</a>, a square comparison gives a lower bound for every integral lift even after some samples are lost and bits are flipped.</li>
+                  <li>Ozawa encodes unknot tests by triples of tangles. With simultaneous norm and divisibility errors, the <a href="https://hexagonmath.org/2612.04735">lower bound on the asymptotic copy ratio</a> approaches 3/2 for one family.</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
         <div id="number-theory-applications">
-          <dt>Number theory</dt>
+          <dt>Diophantine geometry <small>Talks 03–05</small></dt>
           <dd>
-            <ul>
-              <li id="bsd">For elliptic curves over ℚ, compare the <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">rank equality</a> with the <a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">leading coefficient formula</a> in the Birch and Swinnerton-Dyer conjecture. For the tensor input, see “The adelic bound from modular comparison” in the paper on <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers</a>, which uses ATG Theorem 5.8.</li>
-              <li>For abelian varieties over number fields, see <a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf">finiteness of Tate–Shafarevich groups</a>, <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf">Synthetic arithmetic cohomology I</a> (Parts III and V on tensor methods), the <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf">volume calculation in IV</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf">full BSD formula</a>. See also <a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf">Artin twists and equivariant BSD</a>.</li>
-              <li>Over global function fields, the <a href="https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf">Tate conjecture for divisors</a> leads to BSD. The proof sketch explains how a counterexample would violate a communication lower bound.</li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">Algebraic independence of odd zeta values</a></li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">Beal’s conjecture and primes of order three</a></li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf">Effective Zilber–Pink for mixed Shimura varieties</a></li>
-              <li><a href="https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf">The Mumford–Tate conjecture for abelian varieties</a></li>
-            </ul>
+            <details>
+              <summary>Beal’s conjecture, powerful numbers, Diophantine quadruples and Bombieri–Lang</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">Simultaneous adelic comparison</a> bounds gains at finite places in terms of size at infinity. See <a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">Beal’s conjecture</a> via <a href="https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf">heights on the projective line</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf">Erdős–Mollin–Walsh conjecture</a> on three consecutive powerful numbers.</li>
+                  <li>Assuming two comparison estimates from the paper on powerful numbers, Bo He derives <a href="https://arxiv.org/pdf/2612.31374#page=2">regularity of Diophantine quadruples</a>.</li>
+                  <li>Vojta’s height inequality leads to <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">strong Bombieri–Lang</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="harmonic-analysis">
+          <dt>Harmonic analysis <small>Talk 05</small></dt>
+          <dd>
+            <details>
+              <summary>Bourgain’s conjecture on eigenfunctions of the flat two-torus</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Lin Zhang and Wei Zhang apply the empty-boundary case of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s inequality</a> to vanishing sums of lattice points on a circle. This is the arithmetic step in their argument for <a href="https://arxiv.org/pdf/2612.21341#page=1">Bourgain’s conjecture on the flat two-torus</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="period-applications">
+          <dt>Periods <small>Talks 06–07</small></dt>
+          <dd>
+            <details>
+              <summary>Mumford–Tate, Zilber–Pink, Gamma and zeta values, and Ising periods</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Adelic comparison bounds the heights of Hodge tensors in <a href="https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L8729-L8741">effective Zilber–Pink</a>. The <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">monodromy argument</a> enters <a href="https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf">Mumford–Tate for abelian varieties</a> and <a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">algebraic independence of odd zeta values</a>.</li>
+                  <li>Li Xiang combines results on periods and Dirichlet values to study <a href="https://arxiv.org/pdf/2612.21001#page=4">Gamma values, prime logarithms, odd zeta and even beta values</a>. Jia Li’s <a href="https://arxiv.org/pdf/2612.44802#page=24">Appendix A on Chowla–Milnor</a> uses the Dirichlet input for joint linear independence at a fixed denominator.</li>
+                  <li>Assuming period orbit and dyadic comparison estimates, Diaz determines <a href="https://arxiv.org/pdf/2612.33855#page=16">the polynomial relations among odd Ising periods</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="padic-applications">
+          <dt><i>p</i>-adic logarithms <small>Talks 03, 06 and 07</small></dt>
+          <dd>
+            <details>
+              <summary>Leopoldt, Gross–Kuz’min, Schanuel, Waldschmidt and cyclotomic heights</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>The argument for <a href="https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L879-L904">Leopoldt and Gross–Kuz’min</a> uses both error terms to bound relations among logarithms. Compare the choice of places in <a href="https://github.com/openai/math/blob/main/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf">the <i>p</i>-adic Schanuel conjecture</a>.</li>
+                  <li>Fan and Wan test grids of division points against a <a href="https://hexagonmath.org/pdf/2612.01654v1#page=8">tensor obstruction</a> to study Schneider’s cyclotomic height at good ordinary primes. He and Jian adapt the grids to <a href="https://hexagonmath.org/pdf/2612.08419v1#page=16">Waldschmidt’s rank conjecture</a>.</li>
+                  <li>See also <a href="https://hexagonmath.org/pdf/2612.03870v1#page=13">Bernardi heights</a> and <a href="https://hexagonmath.org/pdf/2612.10242v1#page=1">abelian logarithms on universal vector extensions</a>.</li>
+                  <li>Price uses the finite-place estimates in arguments for <a href="https://hexagonmath.org/pdf/2612.09802v1#page=18">finite generation in the cyclotomic tower</a> and <a href="https://hexagonmath.org/pdf/2612.10632v1#page=15">relations among Morita’s Gamma values</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="l-functions">
+          <dt>Zeta and <i>L</i>-functions <small>Talks 03 and 09–13</small></dt>
+          <dd>
+            <details>
+              <summary>Two approaches to ERH, Hecke <i>L</i>-functions and Artin holomorphy</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Eto identifies the arithmetic preorder in the <a href="https://math.mit.edu/~drew/alpoge-anon-claude/">Alpöge–Anonymous–Claude project</a> with <a href="https://hexagonmath.org/pdf/2612.04265v4#page=6">ATG’s two-error preorder</a> on integral tensors (Theorem 4.10).</li>
+                  <li>Baiying Liu combines a covolume argument with adelic comparison for <a href="https://arxiv.org/pdf/2612.21460#page=7">Dedekind zeta functions and finite-order Hecke <i>L</i>-functions</a>.</li>
+                  <li>A proof of <a href="https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf">Artin holomorphy and RH for finite-image representations</a> uses a uniform prime sum estimate from the paper on <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers of elliptic curves</a>, which invokes ATG Theorem 5.8.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="bsd">
+          <dt>Birch and Swinnerton-Dyer <small>Talks 03 and 09–13</small></dt>
+          <dd>
+            <details>
+              <summary>Rank, leading coefficients, Tate–Shafarevich groups and Artin twists</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>For elliptic curves over ℚ, the <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">rank formula</a> uses tensor estimates developed for <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers</a> and <a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf">finiteness of Tate–Shafarevich groups</a>. Compare the <a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">leading coefficient formula</a>.</li>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L9570-L9586">Synthetic arithmetic cohomology I</a> compares local coefficient bounds simultaneously. The <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf">volume calculation in IV</a> enters the <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf">BSD formula over number fields</a>. See also <a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf">Artin twists and equivariant BSD</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="gln">
+          <dt>The GL<sub>n</sub> project <small>Talks 03 and 09–13</small></dt>
+          <dd>
+            <details>
+              <summary>Langlands reciprocity and the critical line for automorphic <i>L</i>-functions</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>The <a href="https://github.com/constantterm/gln">anonymous Lean project</a> develops its own <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/MaassForms/HardSubspace/Cost/Main.lean#L30-L45">product inequality and local comparison</a>. These enter the <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/LanglandsGroup/Models/MatrixModel.lean#L20-L24">arithmetic model</a> used in the <a href="https://github.com/constantterm/gln/blob/main/AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GoodField/ReciprocitySteps.lean#L7-L24">reciprocity argument</a>.</li>
+                  <li>For Hecke <i>L</i>-functions, the <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/Foundations/CostComplexityMeasures/Defs.lean#L105-L120">average of local costs</a> bounds the cost at the trivial absolute value from above. This yields <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/Foundations/Cube/Volumes/Main.lean#L15-L39">compatible local volumes</a>.</li>
+                  <li>For higher ranks, see the <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/AllRanks/ModeratePlaces/Main.lean#L12-L21">construction of shtukas</a> and its use in the <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/AllRanks/Main.lean#L7-L11">critical line argument</a>.</li>
+                </ul>
+              </div>
+            </details>
           </dd>
         </div>
       </dl>
