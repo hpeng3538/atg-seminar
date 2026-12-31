@@ -383,14 +383,14 @@
             <td>
               <details>
                 <summary>RH III. The geometric gain from reading extra digits</summary>
-                <p>The same residue can be expressed as a sum on either side of a midpoint. Why can the midpoint recover it at no extra cost? We’ll use this fact to cancel the matching low bits. The half-perimeter of a triangle then bounds the cost of copying the remaining bits to <i>D</i>. Comparing the origin with <i>D</i>/16 gives a saving of (log 2)/32 per extra bit in this estimate, before the cost of recording the quotient and the other errors.</p>
+                <p>Why does a cheaper way to reconstruct the corrected bits at <i>D</i> give a stronger lower bound on the price of the starting table? We’ll begin with two triangles whose copying bounds differ by (log 2)/32 per bit. By definition, the starting table <i>T</i><sup>+</sup> already records the output <i>y</i> at <i>D</i>/16. We’ll recover a correction at zero net cost and cancel the common low bits. How much of the gain survives after paying for the signed quotient and the errors?</p>
                 <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the corrected sum from <a href="#apr-08">Talk 09</a>. Keep the two formulas for Talk 12 and the geometric lower bound for Talk 13.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong> &nbsp;<span>Asymptotic tensor theory, convex geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">Zhuang, pp. 71–74</a> <span>· Recall (65). Quote Theorem 52(ii). In Proposition 54, follow a single group element along the two rays from <i>D</i>. Why does the wire left between the endpoints cost exactly as much as the two wires used? Quote (71) and skip §§10.2–10.6.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· Use (112) to locate both expressions for the output and the signed quotient. Cancel the low bits and compare the two triangles in (114). Use (115) to obtain the gain in (116). Distinguish the price over ℚ from the one over 𝔽<sub>2</sub>. Quote the error estimates for (113).</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=57">Zhuang, p. 57</a> and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">pp. 71–74</a> <span>· Recall the copying bound (48). Identify the records in each table and the allowance in (67). Quote Theorem 52(i)–(iii). In Proposition 54, why does summing over <i>h</i> leave an independent wire between the endpoints? Show that its price equals the total cost of the two wires used. Skip §§10.2–10.6.</span></li>
+                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· Use (112) to identify the signed quotient. Cancel the common low bits and compare the two configurations in (114). Distinguish the prices over ℚ and 𝔽<sub>2</sub>. Sum (71) and subtract the costs in (115) to derive (116). Quote the error estimates to finish the proof of (113).</span></li>
                     <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAUF.html">Nelson, ZH 31</a> <span>· Optional. Compute the half-perimeter of the right triangle in §31.1. Use rule (P3) to find the price of one bit shared by its three vertices.</span></li>
                   </ul>
                 </div>
