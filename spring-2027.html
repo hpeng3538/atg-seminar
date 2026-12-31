@@ -680,15 +680,28 @@
       <h2 id="applications-title">Other applications</h2>
       <p class="prep-key">Where does arithmetic enter? Each entry points to the ATG estimate, an intermediate theorem, or an independent comparison argument used in the proof.</p>
       <dl class="reading-list">
+        <div id="arithmetic-circuits">
+          <dt>Arithmetic circuits <small>Talks 02 and 08</small></dt>
+          <dd>
+            <details>
+              <summary>Beyond VP vs VNP. Can small circuits approximate the permanent?</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Xu uses ATG’s correlation bound (Theorem 8.3, with Theorem 5.8) to show that small circuits have little correlation with <a href="https://nextrxiv.org/papers/NR-2026.3300">certain grid polynomials</a>. A second preprint <a href="https://nextrxiv.org/papers/NR-2026.3301">proposes a transfer to the permanent</a> under complex Gaussian inputs via random row and column phases. The bound concerns mean-square error and leaves the Permanent-of-Gaussians Conjecture open.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
         <div id="tcs-applications">
           <dt>Communication <small>Talks 03 and 08</small></dt>
           <dd>
             <details>
-              <summary>Randomized PP protocols for inner product and learning parities</summary>
+              <summary>Randomized PP and the signs of the inner product matrix</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>Wunderlich uses both real and divisibility errors to prove an Ω(<i>n</i><sup>1/4</sup>) communication lower bound for <a href="https://arxiv.org/pdf/2612.35214#page=7">randomized PP protocols for inner product modulo two</a> at error 1/3.</li>
-                  <li>Wunderlich also obtains a <a href="https://arxiv.org/pdf/2612.35214#page=5">margin bound for learning parities with random features</a> under the uniform distribution.</li>
+                  <li>Suppose a nonzero integer score predicts the parity of an <i>n</i>-bit inner product on at least two thirds of input pairs by its sign. Wunderlich uses <a href="https://arxiv.org/pdf/2612.35214#page=7">ATG, Theorems 5.8 and 8.1</a>, to show that the score matrix must have large rank or large entries. The argument controls real and divisibility errors simultaneously.</li>
+                  <li>The <a href="https://arxiv.org/pdf/2612.35214#page=2">trade-off</a> gives a lower bound of Ω(<i>n</i><sup>1/4</sup>) for randomized PP protocols for inner product modulo two at error 1/3. This separates BP·PP<sup>cc</sup> from PP·PP<sup>cc</sup>, and hence PH<sup>cc</sup> from PSPACE<sup>cc</sup>. It also bounds the <a href="https://arxiv.org/pdf/2612.35214#page=5">weights needed to learn parities with random features</a>.</li>
                 </ul>
               </div>
             </details>
@@ -712,11 +725,12 @@
           <dt>Linear recurrences <small>Talks 03–05</small></dt>
           <dd>
             <details>
-              <summary>The Skolem problem and positivity</summary>
+              <summary>The Skolem problem, positivity and model checking</summary>
               <div class="reading application-notes">
                 <ul>
                   <li>Does an integer linear recurrence ever vanish? Jian and He use <a href="https://arxiv.org/pdf/2612.20482#page=19">a simultaneous height bound</a> at many primes in their approach to the <a href="https://arxiv.org/pdf/2612.20482#page=4">Skolem problem</a>.</li>
                   <li>Baccetti uses the <a href="https://arxiv.org/pdf/2612.33319#page=3">arithmetic Jacobian estimate</a> behind Vojta’s inequality to study zero sets and, for distinct nonzero characteristic roots, positivity.</li>
+                  <li>Kravatskiy uses effective Vojta to <a href="https://arxiv.org/pdf/2612.25347#page=5">bound the search for zeros</a> of a rational recurrence. This supplies the Skolem oracle in <a href="https://people.mpi-sws.org/~joel/publications/algebraic-MC-dLDS22.pdf#page=8">Theorem 7 on algebraic model checking</a> for linear dynamical systems.</li>
                 </ul>
               </div>
             </details>
@@ -743,7 +757,7 @@
               <summary>Approximate stabilizer rank and routing after post-selection</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>For <i>T</i> and CCZ states, Ryan uses <a href="https://hexagonmath.org/pdf/2612.01669v1#page=14">adelic comparison</a> to obtain an exponential lower bound on approximate stabilizer rank at exponentially small error. <a href="https://arxiv.org/pdf/2612.22763#page=4">Labib and Russo</a> use ATG’s correlation bound to get exponential growth at fixed error below one.</li>
+                  <li>For <i>T</i> and CCZ states, Ryan uses <a href="https://hexagonmath.org/pdf/2612.01669v1#page=14">adelic comparison</a> to obtain an exponential lower bound on approximate stabilizer rank at exponentially small error. <a href="https://arxiv.org/pdf/2612.22763#page=4">Labib and Russo</a> apply ATG’s modular approximation theorem with zero divisibility error to obtain exponential growth at fixed error below one.</li>
                   <li>For the <i>T</i> state, compare <a href="https://hexagonmath.org/pdf/2612.01733v1#page=1">Liu and Zhou</a> and <a href="https://hexagonmath.org/pdf/2612.01599v1#page=1">Lu and Ding</a>. Gamboa Salazar reduces <a href="https://hexagonmath.org/pdf/2612.04009v1#page=1">general pure non-stabilizer states</a> to this case.</li>
                   <li>Rao uses ATG’s correlation bound to control <a href="https://arxiv.org/pdf/2612.39574#page=8">routing fidelity in post-selected circuits</a>.</li>
                 </ul>
@@ -769,12 +783,26 @@
           <dt>Diophantine geometry <small>Talks 03–05</small></dt>
           <dd>
             <details>
-              <summary>Beal’s conjecture, powerful numbers, Diophantine quadruples and Bombieri–Lang</summary>
+              <summary>Beal’s conjecture, powerful numbers and Diophantine quadruples</summary>
               <div class="reading application-notes">
                 <ul>
                   <li><a href="https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">Simultaneous adelic comparison</a> bounds gains at finite places in terms of size at infinity. See <a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">Beal’s conjecture</a> via <a href="https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf">heights on the projective line</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf">Erdős–Mollin–Walsh conjecture</a> on three consecutive powerful numbers.</li>
                   <li>Assuming two comparison estimates from the paper on powerful numbers, Bo He derives <a href="https://arxiv.org/pdf/2612.31374#page=2">regularity of Diophantine quadruples</a>.</li>
-                  <li>Vojta’s height inequality leads to <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">strong Bombieri–Lang</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="bombieri-lang">
+          <dt>Rational points <small>Talks 03–05</small></dt>
+          <dd>
+            <details>
+              <summary>From Bombieri–Lang to rational distances and Waring’s problem</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>The <a href="https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L649-L666">adelic comparison across primes</a> enters the proof of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">strong Bombieri–Lang (Theorem C)</a>. Both applications below need only the weak form, which says that rational points on a variety of general type are not Zariski dense.</li>
+                  <li>Can a dense set in the plane have all pairwise distances rational? <a href="https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/">Tao’s reduction of the Erdős–Ulam problem</a> rules this out by passing to a surface of general type.</li>
+                  <li>Davidson and Wooley use weak Bombieri–Lang to count <a href="https://hexagonmath.org/pdf/2612.01182v2#page=2">equal sums of like powers</a> (Hypothesis K<sup>*</sup>). This gives the upper bound in <i>G</i>(8) = 32. Every sufficiently large integer is a sum of at most 32 positive eighth powers.</li>
                 </ul>
               </div>
             </details>
