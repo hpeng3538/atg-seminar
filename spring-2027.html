@@ -1114,12 +1114,71 @@ directly. Do not give me the lecture plan first.</textarea>
           <dt><span>The GL<sub><i>n</i></sub> project</span> <small>Talks 03 and 10–14</small></dt>
           <dd>
             <details>
-              <summary>Langlands reciprocity and the critical line for automorphic <i>L</i>-functions</summary>
+              <summary id="gln-project">Langlands reciprocity and the critical line for automorphic <i>L</i>-functions</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>The <a href="https://github.com/constantterm/gln">anonymous Lean project</a> develops its own <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/MaassForms/HardSubspace/Cost/Main.lean#L30-L45">product inequality and local comparison</a>. These enter the <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/LanglandsGroup/Models/MatrixModel.lean#L20-L24">arithmetic model</a> used in the <a href="https://github.com/constantterm/gln/blob/main/AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GoodField/ReciprocitySteps.lean#L7-L24">reciprocity argument</a>.</li>
-                  <li>For Hecke <i>L</i>-functions, the <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/Foundations/CostComplexityMeasures/Defs.lean#L105-L120">average of local costs</a> bounds the cost at the trivial absolute value from above. This yields <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/Foundations/Cube/Volumes/Main.lean#L15-L39">compatible local volumes</a>.</li>
-                  <li>For higher ranks, see the <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/AllRanks/ModeratePlaces/Main.lean#L12-L21">construction of shtukas</a> and its use in the <a href="https://github.com/constantterm/gln/blob/main/GaussianModel/AllRanks/Main.lean#L7-L11">critical line argument</a>.</li>
+                  <li>The <a href="https://github.com/constantterm/gln">anonymous Lean project</a> develops its own <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Cost/Main.lean#L30-L45">product inequality and local comparison</a>. These enter the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/LanglandsGroup/Models/MatrixModel.lean#L20-L24">arithmetic model</a> used in the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GoodField/ReciprocitySteps.lean#L7-L24">reciprocity argument</a>.</li>
+                  <li>For Hecke <i>L</i>-functions, the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/CostComplexityMeasures/Defs.lean#L105-L120">average of local costs</a> bounds the cost at the trivial absolute value from above. This yields <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/Cube/Volumes/Main.lean#L15-L39">compatible local volumes</a>.</li>
+                  <li>For higher ranks, see the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AllRanks/ModeratePlaces/Main.lean#L12-L21">construction of shtukas</a> and its use in the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AllRanks/Main.lean#L7-L11">critical line argument</a>. Examples include <a href="https://math.mit.edu/~drew/gln/bridges/index.html#newforms">classical newforms</a> and <a href="https://math.mit.edu/~drew/gln/bridges/index.html#delta">Ramanujan’s Δ</a>.</li>
+                  <li>The next four entries rely on gln’s own arithmetic comparisons through intermediate theorems. <a href="https://math.mit.edu/~drew/gln/bridges/index.html">Andrew Sutherland’s index</a> lists 52 short Lean statements. The checks concern formal derivations. Interpreting the definitions requires separate review.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="gln-maass-entry">
+          <dt>Maass forms <small>Talks 03 and 06</small></dt>
+          <dd>
+            <details>
+              <summary id="gln-maass">Selberg’s bound, Ramanujan–Petersson and the case λ = 1/4</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>For a nonzero Maass cusp form of weight zero on Γ₀(<i>N</i>) with character, <a href="https://math.mit.edu/~drew/gln/bridges/index.html#selberg">Selberg’s bound</a> gives λ ≥ 1/4. In gln, the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Cost/Main.lean#L30-L45">local cost comparison</a> helps build the model used to prove temperedness. At infinity, the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/AllFields/ArchimedeanWeights/LaplaceEigenvalueBounds.lean#L128-L135">Casimir eigenvalue</a> gives the bound.</li>
+                  <li>For a Hecke eigenform, temperedness at <i>p</i> ∤ <i>N</i> puts the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/NumberFields/ReciprocityModels/RamanujanGrandRiemann.lean#L30-L39">normalized Satake parameters</a> on the unit circle. This is the <a href="https://math.mit.edu/~drew/gln/bridges/index.html#ramanujan-petersson">Ramanujan–Petersson bound</a>.</li>
+                  <li>At λ = 1/4, a further argument using <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/AutomorphicForms/MaassForms/EigenvaluesAndCoefficients.lean#L135-L150">roots of unity</a> gives <a href="https://math.mit.edu/~drew/gln/bridges/index.html#eigenvalue-one-quarter">algebraic Hecke eigenvalues</a> for bounded simultaneous eigenforms. The <a href="https://math.mit.edu/~drew/gln/bridges/index.html#strong-artin">strong Artin result</a> attaches a Maass form at this eigenvalue to each even irreducible complex Artin representation of dimension two over ℚ.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="gln-adic-entry">
+          <dt><span>ℓ-adic representations</span> <small>Talks 03 and 06</small></dt>
+          <dd>
+            <details>
+              <summary id="gln-adic">Hasse–Weil for pure representations and a finite-image criterion</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>The gln proof bounds the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Model/Gaussian/ProductFormula/LocalFunctional.lean#L129-L142">size of a tensor</a> by local sizes and a term for its coefficients. This controls the total loss at finite places and gives an <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Basic/Main.lean#L19-L22">adelic model</a> used in both arguments.</li>
+                  <li>For <a href="https://math.mit.edu/~drew/gln/bridges/index.html#hasse-weil-galois">pure representations</a> over a number field with integral Frobenius polynomials in a fixed number field outside finitely many places, the normalized completion, after removal of poles, has its zeros on Re <i>s</i> = 1/2. The <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/Automorphy/HasseWeil/EulerFactors/Main.lean#L79-L106">Euler factors</a> are prescribed even at ramified places away from ℓ. Above ℓ the statement gives only bounded replacement parameters.</li>
+                  <li>In the <a href="https://math.mit.edu/~drew/gln/bridges/index.html#fontaine-mazur">finite-image case of Fontaine–Mazur</a>, a continuous representation unramified outside finitely many places has finite image if inertia has finite image at every place above ℓ. The model supplies a <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/Model/Limit/Volume.lean#L235-L250">volume identity</a> used in the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/WeightZeroFiniteImage.lean#L7-L16">trace argument</a>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="gln-p-curvature-entry">
+          <dt>Differential equations <small>Talk 03</small></dt>
+          <dd>
+            <details>
+              <summary id="gln-p-curvature">Grothendieck’s <i>p</i>-curvature conjecture on the affine line</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Consider <i>qY</i>′ = <i>AY</i> with polynomial coefficients over a number field <i>K</i> and <i>q</i> ≠ 0. If there is a polynomial solution matrix with nonzero determinant modulo almost every prime, the system has an <a href="https://math.mit.edu/~drew/gln/bridges/index.html#p-curvature">invertible solution matrix</a> over a finite extension of <i>K</i>(<i>x</i>).</li>
+                  <li>The gln proof uses <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Volume/LocalVolumes.lean#L30-L74">simultaneous local volume bounds</a> to <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/PCurvature/Hull/Unit/World/Scales.lean#L136-L141">construct flags</a>. These enter a <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/PCurvature/ConjugateConnections/Family.lean#L18-L31">Lucas-type congruence</a> comparing truncated solutions at orders <i>n</i> and <i>pn</i>.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="gln-sections-entry">
+          <dt>Anabelian geometry <small>Talks 03 and 06</small></dt>
+          <dd>
+            <details>
+              <summary id="gln-sections">Grothendieck’s section conjecture for curves over number fields</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>For a smooth, proper, geometrically connected curve of genus at least two, the <a href="https://math.mit.edu/~drew/gln/bridges/index.html#section-conjecture">section conjecture</a> identifies rational points with sections of the étale fundamental group sequence up to conjugation by its kernel.</li>
+                  <li>The gln <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/Cube/Volumes/Main.lean#L15-L62">comparison of local volumes</a> enters the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/IntegralRepresentations/AdmissibleSystems.lean#L36-L51">purity theorem</a>. In the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ReciprocityLaw/GaloisRepresentations/WeilPolynomials.lean#L122-L141">local-to-global argument</a>, purity upgrades a weight-one condition on Frobenius polynomials from a density-one set of places to all but finitely many.</li>
                 </ul>
               </div>
             </details>
