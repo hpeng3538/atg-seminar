@@ -22,9 +22,6 @@
     .term .talk-map b::before {content:none}
     .term .talk-map time {display:block;font-weight:500}
     .term .talk-map .wide {text-wrap:balance}
-    .talk-map .wire-tag {position:absolute;transform:translate(-50%,-50%);color:var(--arrow);background:white;padding:.14rem .38rem;font:600 .84rem/1.1 var(--sans);white-space:nowrap;pointer-events:none}
-    .talk-map .wire-tag.local {left:71.65%;top:71.28%;color:var(--context)}
-    .talk-map .wire-tag.total {left:86.05%;top:71.28%}
     .talk-map .narrow,.talk-map .mini {display:none}
     .talk-map .arr {fill:var(--arrow)}
     .talk-map .aux {fill:var(--context)}
@@ -41,9 +38,6 @@
       .talk-map .narrow {display:block}
       .term .talk-map a {left:var(--mx);top:var(--my);width:var(--mw);height:var(--mh);padding:.3rem;font-size:clamp(.82rem,3.25vw,.94rem);line-height:1.14;overflow-wrap:normal}
       .term .talk-map b {font-size:.71rem;gap:.06rem;flex-wrap:nowrap}
-      .term .talk-map .wire-tag {font-size:.75rem;padding:.1rem .18rem}
-      .talk-map .wire-tag.local {left:71.53%;top:69.76%}
-      .talk-map .wire-tag.total {left:86.39%;top:69.76%}
       .term .map-note {font-size:.83rem}
     }
     @media screen and (max-width:26rem) {
@@ -97,6 +91,9 @@
     #tutor #talkname {min-width:0; overflow-wrap:anywhere}
     #tutor #manual {display:block; margin-block:.5rem; line-height:1.45; resize:vertical}
     @media print {#tutor {display:none}}
+    #other-applications li {scroll-margin-top:1rem}
+    #other-applications li + li {margin-top:.48rem}
+    #other-applications li:target, #other-applications li:has(strong:target) {border-left:2px solid #99561f;padding-left:.65rem}
   </style>
 </head>
 <body class="term">
@@ -126,12 +123,11 @@
 
     <p>How much of a Walsh–Hadamard matrix survives low-rank approximation? We’ll see how to measure the cost of an approximate swap and then ask a related question about arithmetic circuits. A perfect matching picks one entry in every row and column. What lies beyond VP vs VNP? We’ll study a proposed lower bound on how well a small circuit can approximate the permanent, the sum of the matching weights, on random complex inputs.</p>
 
-    <p>The final five talks follow
-      <a href="https://hexagonmath.org/pdf/2612.04488v2">Siyuan Zhuang’s version of the tensor proof</a>
-      of the Riemann hypothesis for ζ(<i>s</i>). If a weighted sum over primes were too large
-      too often, divisibility estimates would give an upper bound on the tensor cost of every
-      coefficient table in a finite family. Yet recovering binary digits would force the cost
-      of at least one table above that bound.</p>
+    <p>The final five talks examine the proposed argument in <a href="ATG-two-intervals.pdf"><i>Two intervals and the Riemann hypothesis</i></a> (PDF, 65 pages).
+      How can we bound a sum over primes by counting binary digits?
+      We’ll estimate the cost of recording the same integers in two ways.
+      Reading their digits gives a lower bound. Divisibility of polynomial coefficients
+      gives an upper bound. Comparing the two leads to a one-sided estimate for primes.</p>
 
     <p>Even with a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formal proof in Lean</a>,
       it can be hard to see why an argument works. By bringing together people who know
@@ -140,7 +136,7 @@
       genuinely new ideas lie. This may be messier than a typical learning seminar.
       No one is expected to know all these areas.</p>
 
-    <p>For the circuit complexity talks on <a href="#apr-01">April 1</a> and <a href="#apr-08">April 8</a>, the background is <a href="#jan-28">Talk 01</a> and <a href="#feb-04">Talk 02</a>. No number theory is assumed. <a href="#apr-15">Talk 10</a> starts the series on the Riemann hypothesis with a criterion involving sums over primes.</p>
+    <p>For the circuit complexity talks on <a href="#apr-01">April 1</a> and <a href="#apr-08">April 8</a>, the background is <a href="#jan-28">Talk 01</a> and <a href="#feb-04">Talk 02</a>. No number theory is assumed. You can join the last five talks at <a href="#apr-15">Talk 10</a>, which assumes no tensor theory.</p>
 
     <dl>
       <dt>Organizers</dt>
@@ -225,16 +221,16 @@
             <td>
               <details>
                 <summary>From matrix rank to adelic comparison on a square</summary>
-                <p>The determinant of the matrix with rows (1, 8) and (8, −1) is −65. Its rank drops modulo 5 and 13, but rank modulo a prime cannot detect how many powers of that prime divide a determinant. What plays the role of multiplicity for a tensor? We’ll derive Zhuang’s (41) for one integer tensor and return to the square. Can a congruence bridge the gap between the diagonals and the sides?</p>
-                <p><em>Bring the two estimates on the square and the direct sum rule from <a href="#feb-04">Talk 02</a>. We’ll switch to natural logarithms. Talk 04 uses the height bound. The last two RH talks use (38) and (41).</em></p>
+                <p>The determinant of the matrix with rows (1, 8) and (8, −1) is −65. Its rank drops modulo 5 and 13, but rank modulo a prime cannot detect how many powers of that prime divide a determinant. What plays the role of multiplicity for a tensor? We’ll bound the total loss at finite primes for one integer tensor and return to the square. Can a congruence bridge the gap between the diagonals and the sides? To prepare for periods, we’ll ask how much of a subgroup we can see one binary digit at a time.</p>
+                <p><em>Bring the two estimates on the square and the direct sum rule from <a href="#feb-04">Talk 02</a>. We’ll switch to natural logarithms. Talk 04 uses the height bound. Talk 06 uses the two inequalities for subgroups.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong>  <span>Height theory, arithmetic tensor geometry</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=5">Adelic comparison, pp. 5–7</a> <span>· Quote Thm. A.1(1)–(3). Fix one <i>H</i>. Each draw gives a whole functional. Compute the diagonal example using the scalar and direct sum rules. What do the large-scale limit and the initial slope detect?</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, p. 27</a> <span>· Apply (5.2) directly to an integer tensor. Bound the weighted sum of expected finite losses by λ times the log of its Euclidean norm. Skip the general height argument. Fold blocks as in (5.1) and just below (5.2).</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Check (38) by projecting onto an entry. Derive (41) for one target. At each prime choose a place and a functional attaining at least the weighted mean on that target. Use it for all auxiliary tensors. Why can’t we simply average the direct sum rule?</span></li>
                     <li id="square-example"><a href="ATG-on-a-square.pdf">Crossing a square modulo prime powers</a> <span>· Lift the matrices before taking their products. Use the geometric bounds from Talk 02 for each draw. On pp. 1–2, let the scale at 2 tend to infinity. Quote Step 2 at odd primes and choose one small scale for all of them. Keep the Euclidean norm bound.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=28">Periods, p. 28</a> <span>· End with the finite models of (5.1) and (5.2), measuring size by log cardinality. Bound a subgroup of (ℤ/4)² by its two coordinate images. Then multiply by 2 on ℤ/4. What happens to the image on passing to the two graded pieces of 0 ⊂ 2ℤ/4 ⊂ ℤ/4?</span></li>
                     <li><a href="ATG-and-primes.pdf">Counting primes with arithmetic tensor geometry</a> <span>· Optional. Compare the matrix proof of Chebyshev’s upper bound on p. 2 with the tensor proof on pp. 3–4. How do the three corners in the picture on p. 1 give a bound on the number of primes?</span></li>
                     <li><a href="https://rh-polymath.zulipchat.com/#narrow/channel/665185-Arithmetic-tensor-geometry/topic/F_q.5BT.5D-analogues/near/653695352">Nelson and Sawin on 𝔽<sub><i>q</i></sub>[<i>T</i>]</a> <span>· Optional. Use the block matrix for <i>k</i> = 4 to see how a gap in the coefficients bounds the rank of a single coefficient.</span></li>
                   </ul>
@@ -306,13 +302,13 @@
               <details>
                 <summary>From simultaneous comparison to the fixed line test</summary>
                 <p>The integral of <i>dz</i>/<i>z</i> around the origin is 2π<i>i</i>. How do its different realizations fit together? For a general period relation we’ll compare several rows on the same input, bound the mean order of a filtration at a point and repeat a putative kernel line until it violates the bound. Why must the rows still span after every finite extension?</p>
-                <p><em>We’ll use adelic comparison from <a href="#feb-11">Talk 03</a> as background. We’ll quote Theorems 5.2 and 5.5 and prove the point case of Proposition 7.1 needed for Corollary 7.2.</em></p>
+                <p><em>Bring the subgroup examples from <a href="#feb-11">Talk 03</a>. We’ll quote Theorems 5.2 and 5.5 and prove the point case of Proposition 7.1 needed for Corollary 7.2.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong>  <span>Periods, Galois representations, transcendence theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=42">Periods, pp. 42–43</a> <span>· §8.1, “Systems and compatible maps.” Use the loop on the punctured line to identify the three realizations. Which way does the matrix of integrals go?</span></li>
-                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=26">Periods, pp. 26–28</a> <span>· Use one subgroup for all the rows. Read the subgroup model for a state and the two size inequalities (5.1)–(5.2). Skip the construction of the state space.</span></li>
+                    <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=26">Periods, pp. 26–28</a> <span>· Use the same state for every row. Quote (5.1)–(5.2) for states. Apply (5.1) on each short band, then use (5.2) to bound the sum for each row on the full band.</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=30">Periods, pp. 30–31</a> <span>· Quote Thm. 5.2, parts (1) and (3). In (5.3), distinguish the test flag from the Hodge flag. Why is a uniform lower bound on the active length essential?</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=33">Periods, pp. 33–34</a> <span>· Quote Thm. 5.5. Hold the complex point fixed and vary the finite marking. Why must one choice work for every row and every short interval of digits?</span></li>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=39">Periods, pp. 39–40</a> <span>· Prove Prop. 7.1 at a point. Distinguish transport of the row from equality of limiting sizes in (7.1), then cancel 2<i>Rq</i> in (7.2). For Cor. 7.2, fix the bound before choosing the length and the extension. Leave the loop example to Talk 07.</span></li>
@@ -329,7 +325,7 @@
               <details>
                 <summary>From 2π<i>i</i> to Euler’s constant</summary>
                 <p>Why does an elliptic curve of conductor 32 enter a question about Euler’s constant γ? We’ll first use the fixed line test to prove that 2π<i>i</i> is transcendental. To study γ, we’ll combine the functional equations of ζ and the curve’s <i>L</i>-function to cancel the gamma factors. The conductor contributes a multiple of the period log 2. Using the comparison results of Paper XXIX, we’ll see why a rational value of γ would force a matrix of trace one to have trace zero.</p>
-                <p><em>Use the fixed line test from <a href="#mar-18">Talk 06</a> for the loop. For γ, take the encoding and transfer theorems of the arithmetic tensor curve preprint as given.</em></p>
+                <p><em>Use the fixed line test from <a href="#mar-18">Talk 06</a> for the loop. Its proof uses the size inequalities introduced in <a href="#feb-11">Talk 03</a>. For γ, take the encoding and transfer theorems of the arithmetic tensor curve preprint as given.</em></p>
                 <div class="reading">
                   <p class="keywords"><strong>Keywords</strong>  <span>Transcendence theory, Kummer theory, elliptic curves</span></p>
                   <strong>Suggested reading</strong>
@@ -387,19 +383,16 @@
             <th scope="row"><time datetime="2027-04-15">Apr 15</time></th>
             <td>
               <details>
-                <summary>RH I. A prime sum criterion and the size of a binary output</summary>
-                <p>How can a split integer supply the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>² in Zhuang’s prime sum? We’ll prove a divisibility estimate, then see why two choices of shifts need a common dilation. If the prime sum test fails, how much does the weighted sum with multiplicity exceed the logarithmic height of the binary output?</p>
-                <p><em>No prior talks are required. We’ll take the multiplicity and the implication from the prime sum estimate to RH for ζ(<i>s</i>) as given.</em></p>
+                <summary>RH I. How a one-sided bound on primes detects zeros</summary>
+                <p>For 1 &lt; <i>u</i> &lt; 2, how often does <i>pu</i> lie between <i>X</i> and 2<i>X</i>? The overlap gives a prime sum whose Mellin transform detects zeros of ζ. We’ll see why an upper bound alone suffices, then compare the two estimates we need for a single table of integers.</p>
+                <p><em>No earlier talks are required. Assume the functional equation of ζ. Take the two bounds on <i>L</i> as given until Talks 12 and 14.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Analytic number theory, height theory</span></p>
-                  <strong>Suggested reading</strong>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Analytic number theory, complex analysis</span></p>
+                  <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=5">Zhuang v2, pp. 5–8</a> <span>· Read §1.2 through Theorem 2 and Example 3. Explain the weight (<i>p</i> − 1) log <i>p</i> / <i>p</i>² and distinguish the individual shifts from the common dilation.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=96">Zhuang, pp. 96–97</a> <span>· Prove the integer case of Lemma 65, (118). For an integer <i>x</i> = <i>u</i> + <i>v</i>, impose <i>A</i><sup><i>p</i></sup> = <i>u</i> and <i>B</i><sup><i>p</i></sup> = <i>v</i>. Why does each block of <i>p</i> powers of <i>x</i> − <i>A</i> − <i>B</i> contribute a factor of <i>p</i>? Check the slope in the lower bound.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=155">Zhuang, p. 155</a> <span>· Use Example 92 at <i>s</i> = 3/2. Check one endpoint and use the intervals in Figure 32 to bound the union of the two exceptional sets. Explain why varying the dilation can change the phase of an oscillating term. Quote the analytic implication in §17.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=109">Zhuang, p. 109</a> <span>· Read only the opening of §13.2. When the test in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=7">(2)–(3) on p. 7</a> fails, compare <i>mG</i><sub><i>e</i></sub>(<i>s</i>) with (<i>m</i> + <i>a</i>) log 2. Assume <i>a</i> log 2 &lt; 8 log <i>m</i>. How much of the margin remains? Skip the interval estimates.</span></li>
-                    <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-line-one">Nelson, ERH Part V</a> <span>· Optional. See how the arithmetic bound works in a simpler setting on the line Re <i>s</i> = 1.</span></li>
-                    <li><a href="https://ultronozm.github.io/grh-workbook/erh.html#erh-part-xviii">Nelson, ZH 1–7</a> <span>· Optional. How do the weighted prime sums become coefficients of a power series whose poles reveal zeros of ζ?</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=6">pp. 6–8</a> <span>· Draw Figure 2 at <i>p</i>/<i>X</i> = 3/4. Add the prime powers and compute the two Mellin factors in Proposition 1.2. Why can neither cancel a pole in the open strip? Where does positivity enter?</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=8">p. 8</a> <span>· At the start of §2 compare <i>T</i> with <i>T</i><sup>+</sup>. Cancel <i>W</i>/2 in the two bounds on <i>L</i> and choose <i>m</i> to recover (1.1).</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=22">p. 22</a> <span>· For Talk 13, check (4.1) at <i>p</i> = 3, <i>x</i> = 2 and <i>a</i> = <i>b</i> = 1. Why does every block of three factors give a factor of 3?</span></li>
                   </ul>
                 </div>
               </details>
@@ -411,17 +404,16 @@
             <th scope="row"><time datetime="2027-04-22">Apr 22</time></th>
             <td>
               <details>
-                <summary>RH II. Binary carries and digit recovery</summary>
-                <p>Changing one summand turns the corrected binary sum 22 into 30. The corresponding remainders, 7 and 5, agree modulo two. How can we read bit 1 and keep the shared index? We’ll form two copies of a coefficient table and fix the total power and row degrees. This also gives every term the same weight, letting us bound the size of the table before we choose any primes.</p>
-                <p><em>Use the local maps and shared indices from <a href="#feb-04">Talk 02</a>. This talk is independent of the prime sum criterion.</em></p>
+                <summary>RH II. Reading a residue and keeping a wire</summary>
+                <p>The integers 6 and 2 have the same residue modulo 4. How can a local map read that residue from polynomial coefficients while preserving a second, independent index? We’ll see why the index matters when we account for the cost of the extra records in <i>T</i><sup>+</sup>.</p>
+                <p><em>Start with the tables from <a href="#apr-15">Talk 10</a>. Recall adelic comparison from <a href="#feb-11">Talk 03</a>. Quote Proposition 2.1 and the bounds for splitting a record.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Elementary number theory, algebraic complexity theory</span></p>
-                  <strong>Suggested reading</strong>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Tensor theory, modular arithmetic</span></p>
+                  <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=73">Zhuang, p. 73</a> <span>· In Example 51, change only the split in row 3. Account for bit 3 already present in the partial sum 14. Keep the remainders 7 and 5 for Example 74.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–117</a> <span>· Use (144)–(145) to read bit 1 of each remainder. Compute the slice for (5, 7) in <a href="https://hexagonmath.org/pdf/2612.04488v2#page=117">Example 74</a> and reduce it modulo two. Which entries belong to the same sector?</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=58">Zhuang, p. 58</a> <span>· In Example 40, which bit of the column index recovers the row, and which gives the new label? Why does the same slice fail for (5, 5)? Quote Lemma 48 and check the two cases for the output on <a href="https://hexagonmath.org/pdf/2612.04488v2#page=118">p. 118</a>.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=107">Zhuang, pp. 107–108</a> <span>· For total degrees (3, 1), check that each entry carries weight <i>q</i>²<i>v</i>. For a fixed power, sum over the row indices by the binomial theorem. Then sum over the powers by a geometric series under (127). Obtain the weighted norm bound used in (130). Take the weights as given.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=10">pp. 10–11</a> <span>· Read (2.3)–(2.5) in Proposition 2.1. Which prices are fixed, and which may depend on the target? Apply (2.3) to the reduction modulo two. Leave the proof to further reading.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=36">pp. 36–38</a> <span>· Follow a single pair of cuts in (6.10)–(6.14). Subtract the two divisions to get <i>z</i><sub><i>j</i></sub> − <i>E</i><sub><i>j</i></sub> = 2<sup><i>j</i></sup><i>o</i><sub><i>j</i></sub>. Identify the fixed list of translates before the label is selected. Take the size estimates as given.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=39">pp. 39–41</a> <span>· Use Figure 9 to locate the correction. Work through Lemma 6.2 at <i>q</i> = 4 for <i>z</i> = 6 and 2. Why does keeping the coefficient with <i>e</i> = <i>j</i> preserve the wire, while taking <i>j</i> = 0 loses it?</span></li>
                   </ul>
                 </div>
               </details>
@@ -433,16 +425,16 @@
             <th scope="row"><time datetime="2027-04-29">Apr 29</time></th>
             <td>
               <details>
-                <summary>RH III. The geometric gain from reading extra digits</summary>
-                <p>Why does a cheaper way to reconstruct the corrected bits at <i>D</i> give a stronger lower bound on the price of the starting table? We’ll begin with two triangles whose copying bounds differ by (log 2)/32 per bit. By definition, the starting table <i>T</i><sup>+</sup> already records the output <i>y</i> at <i>D</i>/16. We’ll recover a correction at zero net cost and cancel the common low bits. How much of the gain survives after paying for the signed quotient and the errors?</p>
-                <p><em>Use the half-perimeter rule from <a href="#feb-04">Talk 02</a> and the corrected sum from <a href="#apr-22">Talk 11</a>. Keep the two formulas for Talk 13 and the geometric lower bound for Talk 14.</em></p>
+                <summary>RH III. Why each extra digit costs nearly half a bit</summary>
+                <p>An extra digit can be free if it is already known. What forces the digits in our table to be expensive? If a digit cost too little, we could complete a copy of a permuted word for less than its geometric lower bound. We’ll calculate the resulting gain on a half-plane.</p>
+                <p><em>Use the correction from <a href="#apr-22">Talk 11</a>. Quote Proposition 5.4 and Lemmas 7.3–7.5. The goal is the lower bound in Proposition 7.1.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Asymptotic tensor theory, convex geometry</span></p>
-                  <strong>Suggested reading</strong>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Tensor theory, convex geometry</span></p>
+                  <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=57">Zhuang, p. 57</a> and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=71">pp. 71–74</a> <span>· Recall the copying bound (48). Identify the records in each table and the allowance in (67). Quote Theorem 52(i)–(iii). In Proposition 54, why does summing over <i>h</i> leave an independent wire between the endpoints? Show that its price equals the total cost of the two wires used. Skip §§10.2–10.6.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=94">Zhuang, pp. 94–95</a> <span>· Use (112) to identify the signed quotient. Cancel the common low bits and compare the two configurations in (114). Distinguish the prices over ℚ and 𝔽<sub>2</sub>. Sum (71) and subtract the costs in (115) to derive (116). Quote the error estimates to finish the proof of (113).</span></li>
-                    <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAUF.html">Nelson, ZH 31</a> <span>· Optional. Compute the half-perimeter of the right triangle in §31.1. Use rule (P3) to find the price of one bit shared by its three vertices.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=31">pp. 31–32</a> <span>· Locate the permuted word in Proposition 5.4. Which two independent wires remain after the commutator in Figure 7?</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=41">pp. 41–43</a> <span>· In (7.1) separate the carry from the new bit. Identify the terms already paid for in the increment Δ<sub><i>j</i></sub>. Why is (7.2) a bound on the net cost?</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=47">pp. 47–49</a> <span>· Compare the endpoints in (7.9), then use Figure 10 to integrate (7.10). Find the factor 1/2 and the factor log 2 separately. Sum over the <i>w</i> − <i>m</i> positions.</span></li>
                   </ul>
                 </div>
               </details>
@@ -454,15 +446,16 @@
             <th scope="row"><time datetime="2027-05-06">May 6</time></th>
             <td>
               <details>
-                <summary>RH IV. Prime divisibility at two sites</summary>
-                <p>Lemma 65 gives divisibility for a sum. What can we do when the two summands sit at different sites? At <i>p</i> = 3 we’ll follow one coefficient through two changes of indices that preserve its score. We’ll then see how the two expressions for the output transfer the saving, with multiplicity, to the two halves of the test plane.</p>
-                <p><em>Use Lemma 65 from <a href="#apr-15">Talk 10</a>, the coefficient indices from <a href="#apr-22">Talk 11</a> and the two expressions in (112) from <a href="#apr-29">Talk 12</a>. Recall the local bound (38) from <a href="#feb-11">Talk 03</a>.</em></p>
+                <summary>RH IV. Why one prime counts more than once</summary>
+                <p>How can one application of Fermat’s congruence lead to an estimate of order <i>m</i>? We’ll expand the same polynomial about two centres and follow the first omitted Taylor coefficient. The order measures a bound on transformed coefficients. The output itself need not be divisible by <i>p</i><sup><i>m</i></sup>.</p>
+                <p><em>Return to the congruence from <a href="#apr-15">Talk 10</a> and the fixed list of translates from <a href="#apr-22">Talk 11</a>. Talk 12 is independent. Use Proposition 8.1 for general <i>m</i>.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Elementary number theory, arithmetic tensor geometry</span></p>
-                  <strong>Suggested reading</strong>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Polynomial methods, local arithmetic</span></p>
+                  <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=96">Zhuang, pp. 96–99</a> <span>· Use <a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">(38)</a> to price an array divisible by a power of <i>p</i>. Use the divisibility bound from Talk 10 directly. In Example 66, use (119) to follow one coefficient through 8 → 4 → 6 → 4 → 8. Check why borrowing a power at either site preserves the score. Quote Theorem 67 and omit the general inverse.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=102">Zhuang, p. 102</a> <span>· Quote Theorem 68 for the increase in multiplicity from 1 to <i>m</i>. In <a href="https://hexagonmath.org/pdf/2612.04488v2#page=105">Corollary 69 on p. 105</a>, use the second expression in (112) above the axis and the first below it. Quote Lemma 70.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=22">pp. 22–24</a> <span>· Read (4.1)–(4.2) and the definition of order in §4.2. Track what each of the two sites can change. Quote the local comparison in Proposition 4.3.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=50">pp. 50–52</a> <span>· Read Proposition 8.1 and §§8.2–8.3. Why do all rows have to use the same cut? Use Lemma 8.3 as stated.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=53">pp. 53–54</a> <span>· Expand (8.4) with <i>m</i> = 2, then read the column <i>i</i> = 4 in Figure 11. Why do its terms reach the same threshold? When can we choose the label?</span></li>
                   </ul>
                 </div>
               </details>
@@ -474,17 +467,16 @@
             <th scope="row"><time datetime="2027-05-13">May 13</time></th>
             <td>
               <details>
-                <summary>RH V. Two bounds on the same tables and the deduction of RH</summary>
-                <p>The local maps vary with the prime. Why does the height of an integer table enter only once? We’ll match the weights on a fixed sector to the changes in its score and apply (41). Too many failed dilations would give an upper bound for every table on a finite list. Digit recovery forces a larger lower bound for at least one table. How do we ensure that both estimates use the same prices?</p>
-                <p><em>Combine (41) from <a href="#feb-11">Talk 03</a> with the weighted norm from <a href="#apr-22">Talk 11</a>. Use the height margin and RH criterion from <a href="#apr-15">Talk 10</a>, the geometric lower bound from <a href="#apr-29">Talk 12</a> and the multiplicity estimate from <a href="#may-06">Talk 13</a>.</em></p>
+                <summary>RH V. Two bounds for one table and the prime sum</summary>
+                <p>Each prime can use its own local change of basis. Why does the height of the table enter only once? We’ll combine the local savings on two grids, recover the outputs and cancel the costs of the wires. Comparing the two bounds gives the prime sum estimate from Talk 10.</p>
+                <p><em>Use Proposition 7.1 from <a href="#apr-29">Talk 12</a> and Proposition 8.1 from <a href="#may-06">Talk 13</a>. Quote Proposition 4.3, Corollary 4.4 and the error estimates for the two grids.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Analytic number theory, arithmetic tensor geometry</span></p>
-                  <strong>Suggested reading</strong>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Arithmetic tensor geometry, analytic number theory</span></p>
+                  <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, p. 46</a> <span>· Fix a nonzero sector before summing (41). For the extra compatibility with reduction modulo two, quote <a href="https://hexagonmath.org/pdf/2612.04488v2#page=51">Theorem 34(ii) and Corollary 35</a>. One geometric price and one mod-two price must work for the whole list.</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=107">Zhuang, pp. 107–109</a> <span>· Start with the weighted norm bound from Talk 11. For the temporary rows match the weight at degrees (3, 1) to the change of score. The digit rows enter later. Derive (130) for one row. Quote the cancellation step on p. 109 and the interval estimates through (143).</span></li>
-                    <li><a href="https://hexagonmath.org/pdf/2612.04488v2#page=115">Zhuang, pp. 115–119</a> <span>· Quote Lemma 73. Use (148)–(149) to identify the binary rows common to both estimates. Take (151)–(152) as given. In <a href="https://hexagonmath.org/pdf/2612.04488v2#page=119">§14.2</a>, fix the list, choose common prices and compare (153) with the upper bound. Which table can depend on the prices?</span></li>
-                    <li><a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">Nelson, ZH 33</a> <span>· Optional. Theorem 33.3.3 separates the two estimates from the final contradiction.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=55">pp. 55–57</a> <span>· Use Figure 12 to distinguish the grid that gives the prime sum from the one that recovers the whole output. Why do their orders give different weights?</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=57">pp. 57–60</a> <span>· Apply <a href="ATG-two-intervals.pdf#page=10">(2.5)</a> to one fixed sector before taking a supremum. Use Lemma 9.1 and Proposition 9.2 to identify the saving <i>mG</i>(<i>X</i>).</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=60">pp. 60–62</a> <span>· In §9.4 recover the outputs at <i>D</i> using Lemma 6.2. Cancel the common costs before taking the limit. Compare with Proposition 7.1 and invoke <a href="#apr-15">Talk 10</a> for Corollary 9.3.</span></li>
                   </ul>
                 </div>
               </details>
@@ -547,6 +539,12 @@ Preparation
    papers linked on the website, including the specific
    examples, definitions and theorem statements. Follow
    the version and reading instructions specified there.
+   For Talks 10–14 use the notation and numbering in the seminar
+   notes Two intervals and the Riemann hypothesis. Follow the
+   selected pages and distinguish quoted results from the steps
+   proved in the lecture. The notes are available at
+
+https://hpeng3538.github.io/atg-seminar/ATG-two-intervals.pdf
 
 3. Prepare approximately 50 minutes of actual blackboard
    material for a 60-minute seminar. Account realistically
@@ -648,17 +646,17 @@ directly. Do not give me the lecture plan first.</textarea>
         <a href="#mar-25" class="periods" data-talk="07" aria-label="Talk 07, Mar 25, From 2πi to Euler’s constant. Main input from 06" style="--x:36.0491%;--y:0%;--w:27.9018%;--h:14.1869%;--mx:36.3889%;--my:0%;--mw:27.2222%;--mh:14.3357%"><b>07 <time datetime="2027-03-25">Mar 25</time></b><span class="wide">From 2π<i>i</i> to Euler’s constant</span><span class="narrow">Euler’s constant</span><span class="mini">2π<i>i</i> and γ</span></a>
         <a href="#apr-01" class="tcs" data-talk="08" aria-label="Talk 08, Apr 1, Approximate Walsh–Hadamard rigidity and threshold circuits. Main inputs from 02" style="--x:0%;--y:20.0692%;--w:27.9018%;--h:14.1869%;--mx:0%;--my:19.7552%;--mw:27.2222%;--mh:14.3357%"><b>08 <time datetime="2027-04-01">Apr 1</time></b><span class="wide">Walsh–Hadamard rigidity</span><span class="narrow">Rigidity</span><span class="mini">Rigidity</span></a>
         <a href="#apr-08" class="tcs" data-talk="09" aria-label="Talk 09, Apr 8, Beyond VP vs VNP. Can small circuits approximate the permanent? Background from 08" style="--x:0%;--y:0%;--w:27.9018%;--h:14.1869%;--mx:0%;--my:0%;--mw:27.2222%;--mh:14.3357%"><b>09 <time datetime="2027-04-08">Apr 8</time></b><span class="wide">From a grid bound to the permanent</span><span class="narrow">Permanent</span><span class="mini">Permanent</span></a>
-        <a href="#apr-15" class="rh" data-talk="10" aria-label="Talk 10, Apr 15, RH I. A prime sum criterion and the size of a binary output" style="--x:0%;--y:85.8131%;--w:27.9018%;--h:14.1869%;--mx:0%;--my:85.6643%;--mw:27.2222%;--mh:14.3357%"><b>10 <time datetime="2027-04-15">Apr 15</time></b><span class="wide">Prime sums and the divisibility lemma</span><span class="narrow">Prime sums</span><span class="mini">Prime sums and the divisibility lemma</span></a>
-        <a href="#apr-22" class="rh" data-talk="11" aria-label="Talk 11, Apr 22, RH II. Binary carries and digit recovery. Main inputs from 02" style="--x:0%;--y:65.7439%;--w:27.9018%;--h:14.1869%;--mx:0%;--my:64.1608%;--mw:27.2222%;--mh:14.3357%"><b>11 <time datetime="2027-04-22">Apr 22</time></b><span class="wide">Digit recovery and weighted sums</span><span class="narrow">Digit recovery</span><span class="mini">Digit recovery</span></a>
-        <a href="#apr-29" class="rh" data-talk="12" aria-label="Talk 12, Apr 29, RH III. The geometric gain from reading extra digits. Main inputs from 11" style="--x:36.0491%;--y:65.7439%;--w:27.9018%;--h:14.1869%;--mx:36.3889%;--my:64.1608%;--mw:27.2222%;--mh:14.3357%"><b>12 <time datetime="2027-04-29">Apr 29</time></b><span class="wide">The geometric gain from reading extra digits</span><span class="narrow">Geometric gain</span><span class="mini">Geometric gain</span></a>
-        <a href="#may-06" class="rh" data-talk="13" aria-label="Talk 13, May 6, RH IV. Prime divisibility at two sites. Main inputs from 10, 12. Background from 03" style="--x:36.0491%;--y:85.8131%;--w:27.9018%;--h:14.1869%;--mx:36.3889%;--my:85.6643%;--mw:27.2222%;--mh:14.3357%"><b>13 <time datetime="2027-05-06">May 6</time></b><span class="wide">Prime divisibility at two sites</span><span class="narrow">Divisibility at two sites</span><span class="mini">Prime divisibility</span></a>
-        <a href="#may-13" class="rh" data-talk="14" aria-label="Talk 14, May 13, RH V. Two bounds on the same tables and the deduction of RH. Main inputs from 03, 13" style="--x:72.0982%;--y:85.8131%;--w:27.9018%;--h:14.1869%;--mx:72.7778%;--my:85.6643%;--mw:27.2222%;--mh:14.3357%"><b>14 <time datetime="2027-05-13">May 13</time></b><span class="wide">Comparing two bounds at the same prices</span><span class="narrow">Two bounds and RH</span><span class="mini">Proof of RH</span></a>
+        <a href="#apr-15" class="rh" data-talk="10" aria-label="Talk 10, Apr 15, RH I. How a one-sided bound on primes detects zeros" style="--x:0%;--y:65.7439%;--w:27.9018%;--h:14.1869%;--mx:0%;--my:64.1608%;--mw:27.2222%;--mh:14.3357%"><b>10 <time datetime="2027-04-15">Apr 15</time></b><span class="wide">A one-sided test for zeros</span><span class="narrow">Prime sum test</span><span class="mini">Prime sums</span></a>
+        <a href="#apr-22" class="rh" data-talk="11" aria-label="Talk 11, Apr 22, RH II. Reading a residue and keeping a wire. Main input from 10. Background from 03" style="--x:36.0491%;--y:65.7439%;--w:27.9018%;--h:14.1869%;--mx:36.3889%;--my:64.1608%;--mw:27.2222%;--mh:14.3357%"><b>11 <time datetime="2027-04-22">Apr 22</time></b><span class="wide">Reading a residue and keeping a wire</span><span class="narrow">Residue and wire</span><span class="mini">Read a residue</span></a>
+        <a href="#apr-29" class="rh" data-talk="12" aria-label="Talk 12, Apr 29, RH III. Why each extra digit costs nearly half a bit. Main inputs from 11" style="--x:72.0982%;--y:65.7439%;--w:27.9018%;--h:14.1869%;--mx:72.7778%;--my:64.1608%;--mw:27.2222%;--mh:14.3357%"><b>12 <time datetime="2027-04-29">Apr 29</time></b><span class="wide">The gain from each digit</span><span class="narrow">Digit prices</span><span class="mini">Digit prices</span></a>
+        <a href="#may-06" class="rh" data-talk="13" aria-label="Talk 13, May 6, RH IV. Why one prime counts more than once. Main inputs from 11" style="--x:36.0491%;--y:85.8131%;--w:27.9018%;--h:14.1869%;--mx:36.3889%;--my:85.6643%;--mw:27.2222%;--mh:14.3357%"><b>13 <time datetime="2027-05-06">May 6</time></b><span class="wide">Why one prime counts more than once</span><span class="narrow">Prime multiplicity</span><span class="mini">Multiplicity</span></a>
+        <a href="#may-13" class="rh" data-talk="14" aria-label="Talk 14, May 13, RH V. Two bounds for one table and the prime sum. Main inputs from 12, 13" style="--x:72.0982%;--y:85.8131%;--w:27.9018%;--h:14.1869%;--mx:72.7778%;--my:85.6643%;--mw:27.2222%;--mh:14.3357%"><b>14 <time datetime="2027-05-13">May 13</time></b><span class="wide">Two bounds for the same table</span><span class="narrow">The prime bound</span><span class="mini">Prime bound</span></a>
         <svg class="routes wide" viewBox="0 0 896 578" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs><marker id="wide-aux" markerWidth="8" markerHeight="8" refX="7.8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path class="aux" d="M0 0L8 4L0 8Z"></path></marker><marker id="wide-arr" markerWidth="8" markerHeight="8" refX="7.8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path class="arr" d="M0 0L8 4L0 8Z"></path></marker></defs>
         <path data-edge="01-02" d="M253 287H319" marker-end="url(#wide-arr)"></path>
         <path data-edge="02-03" d="M576 287H642" marker-end="url(#wide-arr)"></path>
-        <path data-edge="11-12" d="M253 421H319" marker-end="url(#wide-arr)"></path>
-        <path data-edge="10-13" d="M253 537H319" marker-end="url(#wide-arr)"></path>
+        <path data-edge="10-11" d="M253 421H319" marker-end="url(#wide-arr)"></path>
+        <path data-edge="11-12" d="M576 421H642" marker-end="url(#wide-arr)"></path>
         <path data-edge="13-14" d="M576 537H642" marker-end="url(#wide-arr)"></path>
         <path data-edge="04-05" d="M771 113V86" marker-end="url(#wide-arr)"></path>
         <path data-edge="06-07" d="M448 113V86" marker-end="url(#wide-arr)"></path>
@@ -666,17 +664,16 @@ directly. Do not give me the lecture plan first.</textarea>
         <path data-edge="08-09" class="background" d="M125 113V86" marker-end="url(#wide-aux)"></path>
         <path data-edge="02-08" d="M328 243L245 201" marker-end="url(#wide-arr)"></path>
         <path data-edge="03-06" class="background" d="M651 243L568 201" marker-end="url(#wide-aux)"></path>
-        <path data-edge="02-11" d="M328 331L245 377" marker-end="url(#wide-arr)"></path>
-        <path data-edge="12-13" d="M448 465V492" marker-end="url(#wide-arr)"></path>
-        <path data-edge="03-14" d="M771 331V492" marker-end="url(#wide-arr)"></path>
-        <path data-edge="03-13" class="background" d="M716 331L568 493" marker-end="url(#wide-aux)"></path>
+        <path data-edge="03-11" class="background" d="M651 331L568 377" marker-end="url(#wide-aux)"></path>
+        <path data-edge="11-13" d="M448 465V492" marker-end="url(#wide-arr)"></path>
+        <path data-edge="12-14" d="M771 465V492" marker-end="url(#wide-arr)"></path>
         </svg>
         <svg class="routes narrow" viewBox="0 0 360 572" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <defs><marker id="narrow-aux" markerWidth="8" markerHeight="8" refX="7.8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path class="aux" d="M0 0L8 4L0 8Z"></path></marker><marker id="narrow-arr" markerWidth="8" markerHeight="8" refX="7.8" refY="4" markerUnits="userSpaceOnUse" orient="auto"><path class="arr" d="M0 0L8 4L0 8Z"></path></marker></defs>
         <path data-route="01-02" d="M101 267H127" marker-end="url(#narrow-arr)"></path>
         <path data-route="02-03" d="M232 267H258" marker-end="url(#narrow-arr)"></path>
-        <path data-route="11-12" d="M101 408H127" marker-end="url(#narrow-arr)"></path>
-        <path data-route="10-13" d="M101 531H127" marker-end="url(#narrow-arr)"></path>
+        <path data-route="10-11" d="M101 408H127" marker-end="url(#narrow-arr)"></path>
+        <path data-route="11-12" d="M232 408H258" marker-end="url(#narrow-arr)"></path>
         <path data-route="13-14" d="M232 531H258" marker-end="url(#narrow-arr)"></path>
         <path data-route="04-05" d="M311 110V86" marker-end="url(#narrow-arr)"></path>
         <path data-route="06-07" d="M180 110V86" marker-end="url(#narrow-arr)"></path>
@@ -684,15 +681,12 @@ directly. Do not give me the lecture plan first.</textarea>
         <path data-route="08-09" class="background" d="M49 110V86" marker-end="url(#narrow-aux)"></path>
         <path data-route="02-08" d="M136 223L93 198" marker-end="url(#narrow-arr)"></path>
         <path data-route="03-06" class="background" d="M267 223L224 198" marker-end="url(#narrow-aux)"></path>
-        <path data-route="02-11" d="M136 311L93 364" marker-end="url(#narrow-arr)"></path>
-        <path data-route="12-13" d="M180 452V486" marker-end="url(#narrow-arr)"></path>
-        <path data-route="03-14" d="M311 311V486" marker-end="url(#narrow-arr)"></path>
-        <path data-route="03-13" class="background" d="M291 311L224 487" marker-end="url(#narrow-aux)"></path>
+        <path data-route="03-11" class="background" d="M267 311L224 364" marker-end="url(#narrow-aux)"></path>
+        <path data-route="11-13" d="M180 452V486" marker-end="url(#narrow-arr)"></path>
+        <path data-route="12-14" d="M311 452V486" marker-end="url(#narrow-arr)"></path>
         </svg>
-        <span class="wire-tag local"><span class="wide">(38)</span><span class="narrow">(38)</span></span>
-        <span class="wire-tag total"><span class="wide">(41)</span><span class="narrow">(41)</span></span>
-        </div>
-      <p class="map-note">Talk 03 supplies (38) for Talk 13 and (41) for Talk 14. Talk 10 gives Lemma 65 for Talk 13. The final comparison uses the weighted sum from Talk 11 and the prime sum criterion from Talk 10.</p>
+      </div>
+      <p class="map-note">Talk 11 builds the table. Talks 12 and 13 study it independently, using digits and divisibility respectively. Talk 14 combines their estimates and returns to the criterion in Talk 10. See the <a href="ATG-two-intervals.pdf#page=63">proof diagram on p. 63</a>.</p>
     </figure>
 
     <section aria-labelledby="references">
@@ -739,7 +733,7 @@ directly. Do not give me the lecture plan first.</textarea>
               <div class="reading reference-notes">
                 <ul>
                   <li><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, §A1 for the product inequality, <a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf#page=11">Lemma A.5</a> for the planar case of <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf#page=16">ATG Thm. 5.8</a>, and §H for the separate comparison of Hodge filtrations</li>
-                  <li>For the RH talks, compare <a href="https://hexagonmath.org/pdf/2612.04488v2#page=46">Zhuang, (38)–(41)</a> with A.1. The argument in Talk 03 gives (41) for one target. See <a href="https://hexagonmath.org/pdf/2612.04488v2#page=50">§7.3.2</a> for the additional step that compares integer lifts with their reductions modulo two.</li>
+                  <li>For Talks 11 and 14, see <a href="ATG-two-intervals.pdf#page=9">Proposition 2.1, pp. 9–11</a>, in the RH notes. Derive (2.4) by projecting and rescaling. Choose local prices for a single target in (2.5), then compare two lifts modulo two in the proof of (2.3). The input is <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">Simultaneous adelic comparison and arithmetic tensor geometry</a>, Theorem 1.3 and Lemma 2.1.</li>
                 </ul>
               </div>
             </details>
@@ -799,14 +793,12 @@ directly. Do not give me the lecture plan first.</textarea>
           <dt>Riemann hypothesis <small>Talks 10–14</small></dt>
           <dd>
             <details>
-              <summary>Zhuang’s proof (v2), reading guide and worked examples</summary>
+              <summary id="rh-source">Two intervals, binary digits and the prime sum</summary>
               <div class="reading reference-notes">
                 <ul>
-                  <li>Siyuan Zhuang, <a href="https://hexagonmath.org/pdf/2612.04488v2">A constructive bound for weighted prime sums in the tensor proof of the Riemann hypothesis</a> (v2). Use this edition for the Zhuang references in Talks 10–14. See the <a href="https://hexagonmath.org/pdf/2612.04488v2#page=6">proof outline</a> and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=162">theorem dependencies</a>.</li>
-                  <li>Zhuang’s <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/READING.md">reading guide</a>, <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/EXAMPLES.md">worked examples</a> and <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/CORRESPONDENCE.md">guide to the Lean formalization</a></li>
-                  <li>For Talk 10, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=153">§17</a>, especially Lemma 96 and Theorem 97, for the passage from prime sums to zeros.</li>
-                  <li>Optional for Talk 11. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=11">Example 6</a> illustrates why interpolation precedes reduction. <a href="https://hexagonmath.org/pdf/2612.04488v2#page=52">Example 36 and Proposition 38, pp. 52–53</a>, explain the cost of recording a permuted word.</li>
-                  <li>For Talk 12, see <a href="https://hexagonmath.org/pdf/2612.04488v2#page=92">§10.6, pp. 92–94</a>, for the cost of one binary update and <a href="https://hexagonmath.org/pdf/2612.04488v2#page=95">§10.7, p. 95</a>, for the error estimates in (115)–(116).</li>
+                  <li><a href="ATG-two-intervals.pdf"><i>Two intervals and the Riemann hypothesis</i></a> (seminar notes, 65 pages). All references in Talks 10–14 use this edition. The notes present a proposed deduction from simultaneous adelic comparison. This exposition has not been formally verified.</li>
+                  <li>Start with the <a href="ATG-two-intervals.pdf#page=1">two bounds on p. 1</a>. The <a href="ATG-two-intervals.pdf#page=3">notation index</a> links to the definitions, and the <a href="ATG-two-intervals.pdf#page=63">diagram on p. 63</a> links to the proofs.</li>
+                  <li>For the origin of the two-interval argument and a comparison with <a href="https://hexagonmath.org/pdf/2612.04488v2">Siyuan Zhuang’s version</a>, see the <a href="ATG-two-intervals.pdf#page=64">notes on the sources</a>. The prime weights and the point where the output is read differ.</li>
                 </ul>
               </div>
             </details>
@@ -821,7 +813,7 @@ directly. Do not give me the lecture plan first.</textarea>
                 <ul>
                   <li>Paul D. Nelson (ed.), <a href="https://ultronozm.github.io/grh-workbook/erh.html">ERH via exercises</a>. Start with <a href="https://ultronozm.github.io/grh-workbook/tag/E222.html">X1 on the Vandermonde determinant</a> or <a href="https://ultronozm.github.io/grh-workbook/tag/E23E.html">§X2.3 on the 28 versus 27 example</a>.</li>
                   <li><a href="https://ultronozm.github.io/grh-workbook/routes.html">Routes to the Riemann hypothesis</a> compares five proofs. Which estimate controls the primes in each proof, and how does it constrain the zeros?</li>
-                  <li>For Zhuang’s proof, see <a href="https://ultronozm.github.io/grh-workbook/20270120T010000--the-riemann-hypothesis-from-a-test-on-primes__workbook.html">ZH 1 on the prime test</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">ZH 33 on the two bounds</a> and <a href="https://ultronozm.github.io/grh-workbook/20270122T060000--fermat-s-congruence-after-two-local-changes-of-indices__workbook.html">ZH 36 on Fermat’s congruence</a>.</li>
+                  <li>For comparison with Zhuang’s approach, see <a href="https://ultronozm.github.io/grh-workbook/20270120T010000--the-riemann-hypothesis-from-a-test-on-primes__workbook.html">ZH 1 on the prime test</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/EAWX.html">ZH 33 on the two bounds</a> and <a href="https://ultronozm.github.io/grh-workbook/20270122T060000--fermat-s-congruence-after-two-local-changes-of-indices__workbook.html">ZH 36 on Fermat’s congruence</a>.</li>
                   <li>Can a short list of side tables determine how often both pairs of opposite corners of a square match? Compare Theorem O(a) in <a href="https://ultronozm.github.io/grh-workbook/tag/EA39.html">ZH 13</a> with the crossing obstruction in <a href="https://ultronozm.github.io/grh-workbook/tag/ED46.html">RCC 24</a>. Each implies the other with a change of constants.</li>
                 </ul>
               </div>
@@ -835,7 +827,7 @@ directly. Do not give me the lecture plan first.</textarea>
               <summary>Dedekind zeta functions, carries and Dwork’s estimate</summary>
               <div class="reading reference-notes">
                 <ul>
-                  <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>. Compare the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">carry argument in Lemma 14.2</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=66">Dwork calculation in §9.2.3</a> with Talks 11 and 12.</li>
+                  <li><a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf">The extended Riemann hypothesis for Dedekind zeta functions</a>. Compare the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=91">carry argument in Lemma 14.2</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf#page=66">Dwork calculation in §9.2.3</a> with the carry in Talk 12 and the local changes of basis in Talk 13.</li>
                   <li>See Nelson’s <a href="https://ultronozm.github.io/grh-workbook/20261215T060000--the-proof-from-four-statements__workbook.html">overview of the original proof</a> and his exercises on <a href="https://ultronozm.github.io/grh-workbook/tag/E28H.html">the rank table in Problems 4.4.2–4.4.3</a>, <a href="https://ultronozm.github.io/grh-workbook/tag/E369.html">a single carry in §40.1</a> and <a href="https://ultronozm.github.io/grh-workbook/20261217T140000--dwork-s-slope__workbook.html">Dwork’s estimate in §§25.3–25.4</a>.</li>
                 </ul>
               </div>
@@ -847,338 +839,114 @@ directly. Do not give me the lecture plan first.</textarea>
 
     <section id="other-applications" aria-labelledby="applications-title">
       <h2 id="applications-title">Other applications</h2>
-      <p class="prep-key">Each argument below makes essential use of arithmetic tensor geometry (ATG). The authors apply an ATG estimate directly, use a theorem that depends on it, or prove an analogous estimate independently.</p>
+      <p class="prep-key">Each argument makes essential use of an arithmetic tensor estimate. Some use ATG directly, others invoke a theorem that depends on it, and some develop the comparison independently. The links identify the key steps in the proposed proofs.</p>
       <dl class="reading-list">
-        <div id="arithmetic-circuits">
-          <dt>Arithmetic circuits <small>Talks 08–09</small></dt>
+        <div>
+          <dt><span>Circuits and communication</span> <small>Talks 03 and 08–09</small></dt>
           <dd>
             <details>
-              <summary>Beyond VP vs VNP. Can a sum of small circuits approximate the permanent?</summary>
+              <summary>Randomized PP, finite precision and sums of small circuits</summary>
               <div class="reading application-notes">
                 <ul>
-        <li>Even if each summand has tiny correlation with a target, cancellation can make their sum line up with it. How many small circuits would this take?</li>
-        <li>Xu’s preprints use ATG’s correlation bound on <a href="https://pdfs.assets.alphaxiv.org/2612.correlation-bounds-arithmetic-circuitsv1.pdf#page=6">a repeated grid</a> and a <a href="https://pdfs.assets.alphaxiv.org/2612.gaussian-correlation-permanent-circuitsv1.pdf#page=3">second moment estimate</a> to study this question. For each fixed <i>p</i> ≥ 1, the <a href="https://pdfs.assets.alphaxiv.org/2612.gaussian-correlation-permanent-circuitsv1.pdf#page=1">proposed bound for the permanent</a> gives a δ &gt; 0 such that a sum of up to <span class="power">2<sup><i>n</i><sup>δ</sup></sup></span> circuits of size at most <i>n</i><sup><i>p</i></sup> each has absolute Gaussian correlation at most <span class="power">2<sup>−<i>n</i><sup>δ</sup></sup></span> for large <i>n</i>.</li>
-    </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="tcs-applications">
-          <dt>Communication <small>Talks 03 and 08</small></dt>
-          <dd>
-            <details>
-              <summary>Randomized PP and the signs of the inner product matrix</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>Suppose a nonzero integer score predicts the parity of an <i>n</i>-bit inner product on at least two thirds of input pairs by its sign. Wunderlich uses <a href="https://arxiv.org/pdf/2612.35214#page=7">ATG, Theorems 5.8 and 8.1</a>, to show that the score matrix must have large rank or large entries. The argument controls real and divisibility errors simultaneously.</li>
-                  <li>The <a href="https://arxiv.org/pdf/2612.35214#page=2">trade-off</a> gives a lower bound of Ω(<i>n</i><sup>1/4</sup>) for randomized PP protocols for inner product modulo two at error 1/3. This separates BP·PP<sup>cc</sup> from PP·PP<sup>cc</sup>, and hence PH<sup>cc</sup> from PSPACE<sup>cc</sup>. It also bounds the <a href="https://arxiv.org/pdf/2612.35214#page=5">weights needed to learn parities with random features</a>.</li>
+                  <li id="tcs-applications"><strong>Inner product modulo two.</strong> An integer score matrix with nonzero entries whose signs predict inner product parity on at least two thirds of input pairs must have large rank or large entries. Wunderlich uses <a href="https://arxiv.org/pdf/2612.35214#page=7">ATG, Theorems 5.8 and 8.1</a> for this <a href="https://arxiv.org/pdf/2612.35214#page=2">trade-off</a>. The resulting Ω(<i>n</i><sup>1/4</sup>) lower bound for randomized PP protocols at error 1/3 separates BP·PP<sup>cc</sup> from PP·PP<sup>cc</sup> and hence PH<sup>cc</sup> from PSPACE<sup>cc</sup>. It also bounds the <a href="https://arxiv.org/pdf/2612.35214#page=5">weights needed to learn parities with random features</a>.</li>
+                  <li id="fixed-precision"><strong>Lookup tables.</strong> Feng’s <a href="https://arxiv.org/pdf/2612.21913#page=97">Theorem 14.3</a> treats rounding as real error and overflow as a multiple of the modulus. For <a href="https://arxiv.org/pdf/2612.21913#page=105">two families of lookup tables</a> with identical singular values across every cut, the same resources give exact recovery for one and optimal relative modular error tending to one for the other. Gao treats <a href="https://hexagonmath.org/pdf/2612.08701v1#page=11">networks with a fixed output order</a>.</li>
+                  <li id="arithmetic-circuits"><strong>Sums of circuits.</strong> Can cancellations help approximate the permanent? Xu combines ATG’s correlation bound on <a href="https://pdfs.assets.alphaxiv.org/2612.correlation-bounds-arithmetic-circuitsv1.pdf#page=6">a repeated grid</a> with a <a href="https://pdfs.assets.alphaxiv.org/2612.gaussian-correlation-permanent-circuitsv1.pdf#page=3">second moment estimate</a>. For fixed <i>p</i> ≥ 1, the <a href="https://pdfs.assets.alphaxiv.org/2612.gaussian-correlation-permanent-circuitsv1.pdf#page=1">proposed bound for the permanent</a> gives δ &gt; 0 such that the sum of up to <span class="power">2<sup><i>n</i><sup>δ</sup></sup></span> circuits of size at most <i>n</i><sup><i>p</i></sup> each has absolute Gaussian correlation at most <span class="power">2<sup>−<i>n</i><sup>δ</sup></sup></span> for large <i>n</i>.</li>
                 </ul>
               </div>
             </details>
           </dd>
         </div>
-        <div id="fixed-precision">
-          <dt>Finite precision <small>Talks 03 and 08</small></dt>
+        <div>
+          <dt><span>Tensor approximation</span> <small>Talks 02–03 and 08</small></dt>
           <dd>
             <details>
-              <summary>Why two lookup tables with identical singular values can behave differently</summary>
+              <summary>Quantum states, code tensors, cluster monomials and knots</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>Feng constructs <a href="https://arxiv.org/pdf/2612.21913#page=105">two families of lookup tables</a> with identical singular values across every cut. The same resources give exact recovery for one and optimal relative modular error tending to one for the other.</li>
-                  <li>Feng’s <a href="https://arxiv.org/pdf/2612.21913#page=97">Theorem 14.3</a> treats rounding as a real error and overflow as a multiple of the modulus. Gao applies this comparison to <a href="https://hexagonmath.org/pdf/2612.08701v1#page=11">networks with a fixed output order</a>.</li>
+                  <li id="quantum-computing"><strong>Stabilizer rank.</strong> For <i>T</i> and CCZ states, Ryan uses <a href="https://hexagonmath.org/pdf/2612.01669v1#page=14">adelic comparison</a> to obtain an exponential lower bound at exponentially small error. <a href="https://arxiv.org/pdf/2612.22763#page=4">Labib and Russo</a> obtain exponential growth at fixed error below one by setting the divisibility error to zero in ATG’s modular approximation theorem. For the <i>T</i> state see also <a href="https://hexagonmath.org/pdf/2612.01733v1#page=1">Liu and Zhou</a> and <a href="https://hexagonmath.org/pdf/2612.01599v1#page=1">Lu and Ding</a>. Gamboa Salazar reduces <a href="https://hexagonmath.org/pdf/2612.04009v1#page=1">general pure non-stabilizer states</a> to this case.</li>
+                  <li id="tensor-stability"><strong>Cut ranks and codes.</strong> Zhu, Ren and Liu use <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418">ATG’s correlation bound</a> to show <a href="https://arxiv.org/pdf/2612.31998#page=29">three cuts can outperform two</a> at fixed relative error below one. Rao uses the same bound for <a href="https://arxiv.org/pdf/2612.39574#page=8">routing fidelity in post-selected circuits</a>. Wang applies ATG’s <a href="https://hexagonmath.org/pdf/2612.04691v1#page=3">boundary flux estimate</a> to MDS code tensors at positive fidelity, and Bergamo to <a href="https://hexagonmath.org/pdf/2612.08487v1#page=5">circuit approximations of contracted code tensors</a>.</li>
+                  <li id="algebra-topology"><strong>Algebra and topology.</strong> Tang’s <a href="https://hexagonmath.org/pdf/2612.03326v1#page=9">separation test for ratios of cluster monomials</a> uses a square comparison for integral lifts with missing samples and flipped bits. Ozawa encodes unknot tests by triples of tangles. With both norm and divisibility errors, the <a href="https://hexagonmath.org/2612.04735">lower bound on the asymptotic copy ratio</a> approaches 3/2 for one family.</li>
                 </ul>
               </div>
             </details>
           </dd>
         </div>
-        <div id="recurrences">
-          <dt>Linear recurrences <small>Talks 03–05</small></dt>
+        <div>
+          <dt><span>Diophantine problems</span> <small>Talks 03–05</small></dt>
           <dd>
             <details>
-              <summary>The Skolem problem, positivity and model checking</summary>
+              <summary>Powerful numbers, rational distances, Waring’s problem and the Skolem problem</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>Does an integer linear recurrence ever vanish? Jian and He use <a href="https://arxiv.org/pdf/2612.20482#page=19">a simultaneous height bound</a> at many primes in their approach to the <a href="https://arxiv.org/pdf/2612.20482#page=4">Skolem problem</a>.</li>
-                  <li>Baccetti uses the <a href="https://arxiv.org/pdf/2612.33319#page=3">arithmetic Jacobian estimate</a> behind Vojta’s inequality to study zero sets and, for distinct nonzero characteristic roots, positivity.</li>
-                  <li>Kravatskiy uses effective Vojta to <a href="https://arxiv.org/pdf/2612.25347#page=5">bound the search for zeros</a> of a rational recurrence. This supplies the Skolem oracle in <a href="https://people.mpi-sws.org/~joel/publications/algebraic-MC-dLDS22.pdf#page=8">Theorem 7 on algebraic model checking</a> for linear dynamical systems.</li>
+                  <li id="number-theory-applications"><strong>Integer solutions.</strong> <a href="https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">Simultaneous adelic comparison</a> bounds the total gain at finite places by the size at infinity. See <a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">Beal’s conjecture</a> via <a href="https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf">heights on the projective line</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf">Erdős–Mollin–Walsh conjecture</a> on three consecutive powerful numbers. Assuming two estimates from the latter paper, Bo He derives <a href="https://arxiv.org/pdf/2612.31374#page=2">regularity of Diophantine quadruples</a>.</li>
+                  <li id="bombieri-lang"><strong>Rational points.</strong> The <a href="https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L649-L666">adelic comparison across primes</a> enters <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">strong Bombieri–Lang (Theorem C)</a>. The weak form suffices for <a href="https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/">Tao’s reduction of the Erdős–Ulam problem</a> to a surface of general type, ruling out dense planar sets with all distances rational. Davidson and Wooley use it to count <a href="https://hexagonmath.org/pdf/2612.01182v2#page=2">equal sums of like powers</a> (Hypothesis K<sup>*</sup>), giving the upper bound in <i>G</i>(8) = 32 for sums of eighth powers.</li>
+                  <li id="recurrences"><strong>Linear recurrences.</strong> Does a recurrence ever vanish? Jian and He apply <a href="https://arxiv.org/pdf/2612.20482#page=19">a simultaneous height bound</a> at many primes to the <a href="https://arxiv.org/pdf/2612.20482#page=4">Skolem problem</a>. Baccetti uses Vojta’s <a href="https://arxiv.org/pdf/2612.33319#page=3">arithmetic Jacobian estimate</a> for zero sets and, with distinct nonzero characteristic roots, positivity. Kravatskiy uses effective Vojta to <a href="https://arxiv.org/pdf/2612.25347#page=5">bound the search for zeros</a> of rational recurrences, supplying the oracle for <a href="https://people.mpi-sws.org/~joel/publications/algebraic-MC-dLDS22.pdf#page=8">Theorem 7 on algebraic model checking</a>.</li>
+                  <li id="harmonic-analysis"><strong>Torus eigenfunctions.</strong> Lin Zhang and Wei Zhang apply <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s inequality</a> with empty boundary to vanishing sums of lattice points on a circle in their argument for <a href="https://arxiv.org/pdf/2612.21341#page=1">Bourgain’s conjecture on the flat two-torus</a>.</li>
                 </ul>
               </div>
             </details>
           </dd>
         </div>
-        <div id="tensor-stability">
-          <dt>Approximate rank <small>Talks 02 and 08</small></dt>
+        <div>
+          <dt><span>Periods and logarithms</span> <small>Talks 03 and 06–07</small></dt>
           <dd>
             <details>
-              <summary>Cut ranks and code tensors</summary>
+              <summary>Mumford–Tate, Zilber–Pink, special values and <i>p</i>-adic independence</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>Zhu, Ren and Liu use <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L2381-L2418">ATG’s correlation bound</a> to show that <a href="https://arxiv.org/pdf/2612.31998#page=29">three cuts can outperform two</a> even at fixed relative error below one.</li>
-                  <li>Wang applies ATG’s <a href="https://hexagonmath.org/pdf/2612.04691v1#page=3">boundary flux estimate</a> to the cost of producing MDS code tensors at positive fidelity. Bergamo uses it for <a href="https://hexagonmath.org/pdf/2612.08487v1#page=5">circuit approximations of contracted code tensors</a>.</li>
+                  <li id="period-applications"><strong>Hodge tensors.</strong> Adelic comparison bounds their heights in <a href="https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L8729-L8741">effective Zilber–Pink</a>. The <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">monodromy argument</a> enters <a href="https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf">Mumford–Tate for abelian varieties</a> and <a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">algebraic independence of odd zeta values</a>.</li>
+                  <li><strong>Special values.</strong> Li Xiang combines period and Dirichlet results for <a href="https://arxiv.org/pdf/2612.21001#page=4">Gamma values, prime logarithms, odd zeta and even beta values</a>. Jia Li’s <a href="https://arxiv.org/pdf/2612.44802#page=24">Appendix A on Chowla–Milnor</a> treats joint linear independence at a fixed denominator. Assuming period orbit and dyadic comparison bounds, Diaz determines <a href="https://arxiv.org/pdf/2612.33855#page=16">the polynomial relations among odd Ising periods</a>.</li>
+                  <li id="padic-applications"><strong>Local logarithms.</strong> The argument for <a href="https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L879-L904">Leopoldt and Gross–Kuz’min</a> uses both error terms to bound relations among logarithms. Compare the choice of places in <a href="https://github.com/openai/math/blob/main/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf">the <i>p</i>-adic Schanuel conjecture</a>. Price uses finite-place estimates for <a href="https://hexagonmath.org/pdf/2612.09802v1#page=18">finite generation in the cyclotomic tower</a> and <a href="https://hexagonmath.org/pdf/2612.10632v1#page=15">relations among Morita’s Gamma values</a>.</li>
+                  <li><strong>Heights.</strong> Fan and Wan test grids of division points against a <a href="https://hexagonmath.org/pdf/2612.01654v1#page=8">tensor obstruction</a> for Schneider’s cyclotomic height at good ordinary primes. He and Jian adapt these grids to <a href="https://hexagonmath.org/pdf/2612.08419v1#page=16">Waldschmidt’s rank conjecture</a>. See also <a href="https://hexagonmath.org/pdf/2612.03870v1#page=13">Bernardi heights</a> and <a href="https://hexagonmath.org/pdf/2612.10242v1#page=1">abelian logarithms on universal vector extensions</a>.</li>
                 </ul>
               </div>
             </details>
           </dd>
         </div>
-        <div id="quantum-computing">
-          <dt>Quantum computing <small>Talks 03 and 08</small></dt>
+        <div>
+          <dt><span>BSD and Selmer groups</span> <small>Talks 03, 07 and 10–14</small></dt>
           <dd>
             <details>
-              <summary>Exponential growth of approximate stabilizer rank at fixed error</summary>
+              <summary>Ranks, leading coefficients, Bloch–Kato and heights of rational points</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>For <i>T</i> and CCZ states, Ryan uses <a href="https://hexagonmath.org/pdf/2612.01669v1#page=14">adelic comparison</a> to obtain an exponential lower bound on approximate stabilizer rank at exponentially small error. <a href="https://arxiv.org/pdf/2612.22763#page=4">Labib and Russo</a> apply ATG’s modular approximation theorem with zero divisibility error to obtain exponential growth at fixed error below one.</li>
-                  <li>For the <i>T</i> state, compare <a href="https://hexagonmath.org/pdf/2612.01733v1#page=1">Liu and Zhou</a> and <a href="https://hexagonmath.org/pdf/2612.01599v1#page=1">Lu and Ding</a>. Gamboa Salazar reduces <a href="https://hexagonmath.org/pdf/2612.04009v1#page=1">general pure non-stabilizer states</a> to this case.</li>
-                  <li>Rao uses ATG’s correlation bound to control <a href="https://arxiv.org/pdf/2612.39574#page=8">routing fidelity in post-selected circuits</a>.</li>
+                  <li id="bsd"><strong>Birch and Swinnerton-Dyer.</strong> For elliptic curves over ℚ, the <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">rank formula</a> uses tensor estimates developed for <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers</a> and <a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf">finiteness of Tate–Shafarevich groups</a>. Compare the <a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">leading coefficient formula</a>. <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L9570-L9586">Synthetic arithmetic cohomology I</a> compares local coefficient bounds simultaneously. The <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf">volume calculation in IV</a> enters the <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf">BSD formula over number fields</a>. See also <a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf">Artin twists and equivariant BSD</a>.</li>
+                  <li id="curve-selmer"><strong id="atc-heights">Bloch–Kato.</strong> For a semisimple geometric representation of weight −1, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.pdf#page=1">Paper XII</a> of the arithmetic tensor curve series uses stationary harmonic forms to turn a central zero of order <i>r</i> into <i>r</i> independent Selmer classes. <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.pdf#page=22">Paper XIII, Thm. 6.5</a> cancels local corrections to reduce the order of vanishing formula to this case.</li>
+                  <li><strong>Heights.</strong> <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.pdf#page=1">Paper XIV</a> sends the Kummer class of a rational point to a harmonic form whose squared norm is twice its canonical height. For a non-CM elliptic curve over ℚ, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf#page=1">Paper XVIII</a> varies good Euler factors to split the central zero into branches. The <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf#page=61">orthogonal projections of the point</a> determine each branch’s share of the height. The paths of the zeros alone cannot do so.</li>
                 </ul>
               </div>
             </details>
           </dd>
         </div>
-        <div id="algebra-topology">
-          <dt>Algebra and topology <small>Talks 02–03</small></dt>
+        <div>
+          <dt><span><i>L</i>-functions and reciprocity</span> <small>Talks 03, 06 and 10–14</small></dt>
           <dd>
             <details>
-              <summary>Cluster monomials and lattice knots</summary>
+              <summary>Two approaches to Langlands reciprocity, the critical line and temperedness</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>In Tang’s <a href="https://hexagonmath.org/pdf/2612.03326v1#page=9">separation test for ratios of cluster monomials</a>, a square comparison gives a lower bound for every integral lift even after some samples are lost and bits are flipped.</li>
-                  <li>Ozawa encodes unknot tests by triples of tangles. With simultaneous norm and divisibility errors, the <a href="https://hexagonmath.org/2612.04735">lower bound on the asymptotic copy ratio</a> approaches 3/2 for one family.</li>
+                  <li id="l-functions"><strong>Hecke and Artin.</strong> Eto identifies the arithmetic preorder in the <a href="https://math.mit.edu/~drew/alpoge-anon-claude/">Lean formalization of the extended Riemann hypothesis</a> with <a href="https://hexagonmath.org/pdf/2612.04265v4#page=6">ATG’s two-error preorder</a> on integral tensors (Theorem 4.10). Baiying Liu combines covolumes and adelic comparison for <a href="https://arxiv.org/pdf/2612.21460#page=7">Dedekind zeta functions and finite-order Hecke <i>L</i>-functions</a>. The argument for <a href="https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf">Artin holomorphy and RH for finite-image representations</a> uses a uniform prime sum estimate for <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers of elliptic curves</a> obtained from ATG Theorem 5.8.</li>
+                  <li id="arithmetic-tensor-curve"><strong id="atc-389">Arithmetic tensor curve.</strong> In OpenAI’s <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf">arithmetic tensor curve series</a>, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1173-L1222">Paper I, Theorem 2.2</a> bounds the sum of weighted local gains by the tensor’s height via an <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L9633-L9677">arithmetic product formula</a> built on <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L10484-L10497">ATG, Theorem 5.8</a>. The curve is fixed before choosing a representation. For unitary cuspidal representations of every rank over number fields, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L242-L280">Paper VII</a> gives <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L191-L208">the critical line and temperedness at all places</a>. In <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L194-L234">Paper VIII</a>, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L700-L727">local Rankin–Selberg factors and local constants</a> recover ramified parameters. The resulting <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L298-L332">functoriality</a> includes base change and induction for arbitrary finite extensions.</li>
+                  <li id="gln"><strong id="gln-project">The GL<sub><i>n</i></sub> project.</strong> The <a href="https://github.com/constantterm/gln">anonymous Lean project</a> gln builds its own <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Cost/Main.lean#L30-L45">product inequality and local comparison</a> into the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/LanglandsGroup/Models/MatrixModel.lean#L20-L24">arithmetic model</a> for <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GoodField/ReciprocitySteps.lean#L7-L24">reciprocity</a>. For Hecke <i>L</i>-functions the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/CostComplexityMeasures/Defs.lean#L105-L120">average of local costs</a> bounds the cost at the trivial absolute value, yielding <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/Cube/Volumes/Main.lean#L15-L39">compatible local volumes</a>. In higher ranks the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AllRanks/ModeratePlaces/Main.lean#L12-L21">construction of shtukas</a> enters the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AllRanks/Main.lean#L7-L11">critical line argument</a>. See <a href="https://math.mit.edu/~drew/gln/bridges/index.html#newforms">classical newforms</a> and <a href="https://math.mit.edu/~drew/gln/bridges/index.html#delta">Ramanujan’s Δ</a>. <a href="https://math.mit.edu/~drew/gln/bridges/index.html">Andrew Sutherland’s index</a> lists 52 short statements. The checks concern formal derivations. The definitions require separate mathematical review.</li>
+                  <li id="gln-maass-entry"><strong id="gln-maass">Maass forms.</strong> The gln <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Cost/Main.lean#L30-L45">local cost comparison</a> enters temperedness. For nonzero Maass cusp forms of weight zero on Γ₀(<i>N</i>) with character, the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/AllFields/ArchimedeanWeights/LaplaceEigenvalueBounds.lean#L128-L135">Casimir eigenvalue</a> gives <a href="https://math.mit.edu/~drew/gln/bridges/index.html#selberg">Selberg’s bound</a> λ ≥ 1/4. For Hecke eigenforms, the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/NumberFields/ReciprocityModels/RamanujanGrandRiemann.lean#L30-L39">normalized Satake parameters</a> at <i>p</i> ∤ <i>N</i> lie on the unit circle, giving the <a href="https://math.mit.edu/~drew/gln/bridges/index.html#ramanujan-petersson">Ramanujan–Petersson bound</a>. At λ = 1/4, <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/AutomorphicForms/MaassForms/EigenvaluesAndCoefficients.lean#L135-L150">roots of unity</a> yield <a href="https://math.mit.edu/~drew/gln/bridges/index.html#eigenvalue-one-quarter">algebraic Hecke eigenvalues</a> for bounded simultaneous eigenforms. The <a href="https://math.mit.edu/~drew/gln/bridges/index.html#strong-artin">strong Artin result</a> assigns a form at this eigenvalue to each even irreducible complex Artin representation of dimension two over ℚ.</li>
+                  <li id="curve-automorphic"><strong id="atc-automorphic">Temperedness and point counts.</strong> For connected reductive groups over number fields, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.pdf#page=1">Paper XXI, Thm. 1.1</a> gives a common grading of Satake parameters for unitary representations weakly contained in the automorphic <i>L</i>² spectrum. Temperedness at one spherical place implies it at all spherical places. For bounded rank over ℚ, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf#page=1">Paper XX</a> uses <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf#page=7">reciprocity and the critical line on the curve</a> to encode standard cuspidal zeros as poles of the height zeta function of positive integral points on a single smooth quartic.</li>
                 </ul>
               </div>
             </details>
           </dd>
         </div>
-        <div id="number-theory-applications">
-          <dt>Diophantine geometry <small>Talks 03–05</small></dt>
+        <div>
+          <dt><span>Galois representations and geometry</span> <small>Talks 03 and 06</small></dt>
           <dd>
             <details>
-              <summary>Beal’s conjecture, powerful numbers and Diophantine quadruples</summary>
+              <summary>Hasse–Weil, Fontaine–Mazur, <i>p</i>-curvature and sections of curves</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li><a href="https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">Simultaneous adelic comparison</a> bounds gains at finite places in terms of size at infinity. See <a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf">Beal’s conjecture</a> via <a href="https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf">heights on the projective line</a> and the <a href="https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf">Erdős–Mollin–Walsh conjecture</a> on three consecutive powerful numbers.</li>
-                  <li>Assuming two comparison estimates from the paper on powerful numbers, Bo He derives <a href="https://arxiv.org/pdf/2612.31374#page=2">regularity of Diophantine quadruples</a>.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="bombieri-lang">
-          <dt>Rational points <small>Talks 03–05</small></dt>
-          <dd>
-            <details>
-              <summary>From Bombieri–Lang to rational distances and Waring’s problem</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>The <a href="https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/build/main.tex#L649-L666">adelic comparison across primes</a> enters the proof of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">strong Bombieri–Lang (Theorem C)</a>. Both applications below need only the weak form, which says that rational points on a variety of general type are not Zariski dense.</li>
-                  <li>Can a dense set in the plane have all pairwise distances rational? <a href="https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/">Tao’s reduction of the Erdős–Ulam problem</a> rules this out by passing to a surface of general type.</li>
-                  <li>Davidson and Wooley use weak Bombieri–Lang to count <a href="https://hexagonmath.org/pdf/2612.01182v2#page=2">equal sums of like powers</a> (Hypothesis K<sup>*</sup>). This gives the upper bound in <i>G</i>(8) = 32. Every sufficiently large integer is a sum of at most 32 positive eighth powers.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="harmonic-analysis">
-          <dt>Harmonic analysis <small>Talk 05</small></dt>
-          <dd>
-            <details>
-              <summary>Bourgain’s conjecture on eigenfunctions of the flat two-torus</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>Lin Zhang and Wei Zhang apply the empty-boundary case of <a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf">Vojta’s inequality</a> to vanishing sums of lattice points on a circle. This is the arithmetic step in their argument for <a href="https://arxiv.org/pdf/2612.21341#page=1">Bourgain’s conjecture on the flat two-torus</a>.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="period-applications">
-          <dt>Periods <small>Talks 06–07</small></dt>
-          <dd>
-            <details>
-              <summary>Mumford–Tate, Zilber–Pink, Gamma and zeta values, and Ising periods</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>Adelic comparison bounds the heights of Hodge tensors in <a href="https://github.com/openai/math/blob/main/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L8729-L8741">effective Zilber–Pink</a>. The <a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf">monodromy argument</a> enters <a href="https://github.com/openai/math/blob/main/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf">Mumford–Tate for abelian varieties</a> and <a href="https://github.com/openai/math/blob/main/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf">algebraic independence of odd zeta values</a>.</li>
-                  <li>Li Xiang combines results on periods and Dirichlet values to study <a href="https://arxiv.org/pdf/2612.21001#page=4">Gamma values, prime logarithms, odd zeta and even beta values</a>. Jia Li’s <a href="https://arxiv.org/pdf/2612.44802#page=24">Appendix A on Chowla–Milnor</a> uses the Dirichlet input for joint linear independence at a fixed denominator.</li>
-                  <li>Assuming period orbit and dyadic comparison estimates, Diaz determines <a href="https://arxiv.org/pdf/2612.33855#page=16">the polynomial relations among odd Ising periods</a>.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="padic-applications">
-          <dt><span><i>p</i>-adic logarithms</span> <small>Talks 03, 06 and 07</small></dt>
-          <dd>
-            <details>
-              <summary>Leopoldt, Gross–Kuz’min, Schanuel, Waldschmidt and cyclotomic heights</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>The argument for <a href="https://github.com/openai/math/blob/main/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/build/main.tex#L879-L904">Leopoldt and Gross–Kuz’min</a> uses both error terms to bound relations among logarithms. Compare the choice of places in <a href="https://github.com/openai/math/blob/main/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf">the <i>p</i>-adic Schanuel conjecture</a>.</li>
-                  <li>Fan and Wan test grids of division points against a <a href="https://hexagonmath.org/pdf/2612.01654v1#page=8">tensor obstruction</a> to study Schneider’s cyclotomic height at good ordinary primes. He and Jian adapt the grids to <a href="https://hexagonmath.org/pdf/2612.08419v1#page=16">Waldschmidt’s rank conjecture</a>.</li>
-                  <li>See also <a href="https://hexagonmath.org/pdf/2612.03870v1#page=13">Bernardi heights</a> and <a href="https://hexagonmath.org/pdf/2612.10242v1#page=1">abelian logarithms on universal vector extensions</a>.</li>
-                  <li>Price uses the finite-place estimates in arguments for <a href="https://hexagonmath.org/pdf/2612.09802v1#page=18">finite generation in the cyclotomic tower</a> and <a href="https://hexagonmath.org/pdf/2612.10632v1#page=15">relations among Morita’s Gamma values</a>.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="l-functions">
-          <dt><span>Zeta and <i>L</i>-functions</span> <small>Talks 03 and 10–14</small></dt>
-          <dd>
-            <details>
-              <summary>Two approaches to ERH, Hecke <i>L</i>-functions and Artin holomorphy</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>Eto identifies the arithmetic preorder in the <a href="https://math.mit.edu/~drew/alpoge-anon-claude/">Lean formalization of the extended Riemann hypothesis</a> with <a href="https://hexagonmath.org/pdf/2612.04265v4#page=6">ATG’s two-error preorder</a> on integral tensors (Theorem 4.10).</li>
-                  <li>Baiying Liu combines a covolume argument with adelic comparison for <a href="https://arxiv.org/pdf/2612.21460#page=7">Dedekind zeta functions and finite-order Hecke <i>L</i>-functions</a>.</li>
-                  <li>A proof of <a href="https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf">Artin holomorphy and RH for finite-image representations</a> uses a uniform prime sum estimate from the paper on <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers of elliptic curves</a>, which invokes ATG Theorem 5.8.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="bsd">
-          <dt>Birch and Swinnerton-Dyer <small>Talks 03 and 10–14</small></dt>
-          <dd>
-            <details>
-              <summary>Rank, leading coefficients, Tate–Shafarevich groups and Artin twists</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>For elliptic curves over ℚ, the <a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">rank formula</a> uses tensor estimates developed for <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">symmetric powers</a> and <a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf">finiteness of Tate–Shafarevich groups</a>. Compare the <a href="https://github.com/openai/math/blob/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026/paper.pdf">leading coefficient formula</a>.</li>
-                  <li><a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L9570-L9586">Synthetic arithmetic cohomology I</a> compares local coefficient bounds simultaneously. The <a href="https://github.com/openai/math/blob/main/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/paper.pdf">volume calculation in IV</a> enters the <a href="https://github.com/openai/math/blob/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/paper.pdf">BSD formula over number fields</a>. See also <a href="https://github.com/openai/math/blob/main/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/paper.pdf">Artin twists and equivariant BSD</a>.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="arithmetic-tensor-curve">
-          <dt>Arithmetic tensor curve <small>Talks 03 and 10–14</small></dt>
-          <dd>
-            <details>
-              <summary id="atc-389">From a height bound to the grand Riemann hypothesis and GL<sub><i>n</i></sub> reciprocity</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>How well can simpler tensors approximate a tensor power at several places at once? In OpenAI’s <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf">arithmetic tensor curve series</a>, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1173-L1222">Paper I, Theorem 2.2</a> bounds the sum of the weighted local gains by the height of the original tensor. The approximants may differ from place to place. The proof uses an <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L9633-L9677">arithmetic product formula</a> built on <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L10484-L10497">ATG, Theorem 5.8</a>. The next three entries use ATG through the resulting curve.</li>
-                  <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L242-L280">Paper VII</a> uses the resulting tensor price to fix the curve before choosing a unitary cuspidal representation. Its <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L191-L208">main theorems</a> place all zeros of the completed standard <i>L</i>-function on the critical line and assert temperedness at every place. They cover every rank over every number field.</li>
-                  <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L194-L234">Paper VIII</a> uses the same construction for Langlands reciprocity. At ramified places, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L700-L727">local Rankin–Selberg factors and local constants</a> recover the full parameter. The resulting <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L298-L332">functoriality</a> includes base change and induction for arbitrary finite extensions.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="curve-galois">
-          <dt>Galois representations <small>Talks 03 and 06</small></dt>
-          <dd>
-            <details>
-              <summary id="atc-galois">Hasse–Weil, strong Artin and Fontaine–Mazur in weights 0 and 1</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>For a smooth proper variety over a number field, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.pdf#page=841">Paper VI, Cor. 113.3</a> preserves the local factors and conductor when passing to semisimple coefficients on the arithmetic tensor curve. The completed Hasse–Weil <i>L</i>-function in degree <i>m</i> then has all its zeros on Re <i>s</i> = (<i>m</i> + 1)/2.</li>
-                  <li>For <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf#page=60">strong Artin</a>, the curve’s group of motions surjects onto the absolute Galois group. Pulling back an irreducible complex Galois representation with finite image therefore preserves irreducibility. Reciprocity gives a cuspidal representation with matching parameters at every place.</li>
-                  <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.pdf#page=68">Paper XVII, Prop. 14.1</a> reads a finite Galois label and a normalized Frobenius polynomial from the same return on the curve. Its <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.pdf#page=1">Fontaine–Mazur result</a> applies to irreducible geometric representations with Hodge–Tate weights {0, 1} taken over all embeddings. Each is a summand of the rational Tate module of a simple abelian variety after extending scalars.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="curve-selmer">
-          <dt>Selmer groups <small>Talks 03 and 07</small></dt>
-          <dd>
-            <details>
-              <summary id="atc-heights">Bloch–Kato, central zeros and the height of a rational point</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>For a semisimple geometric representation of weight −1, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.pdf#page=1">Paper XII</a> uses stationary harmonic forms on the arithmetic tensor curve to turn a central zero of order <i>r</i> into <i>r</i> independent Selmer classes. <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.pdf#page=22">Paper XIII, Thm. 6.5</a> cancels the local correction terms to reduce the Bloch–Kato order of vanishing formula to this case.</li>
-                  <li>Which form corresponds to a given point? <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.pdf#page=1">Paper XIV</a> maps its Kummer class to a harmonic form. A single elliptic curve fixes the scale so that the squared norm equals twice the canonical height.</li>
-                  <li>For a non-CM elliptic curve over ℚ, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf#page=1">Paper XVIII</a> varies the Euler factors at good primes to split the central zero into branches. The <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf#page=61">orthogonal projections of the point</a> divide its height among these branches. The paths of the zeros alone do not determine the shares.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="curve-automorphic">
-          <dt>Automorphic forms <small>Talks 03 and 10–14</small></dt>
-          <dd>
-            <details>
-              <summary id="atc-automorphic">A quartic point count and a test for temperedness at one place</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>Fix a rank bound. Can one smooth quartic hypersurface encode the zeros of every completed standard cuspidal <i>L</i>-function over ℚ up to that rank? <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf#page=1">Paper XX</a> uses <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf#page=7">reciprocity and the critical line on the curve</a> to assign each centered representation a vertical line of poles in the height zeta function of the positive integral points.</li>
-                  <li>For a connected reductive group over a number field, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.pdf#page=1">Paper XXI, Thm. 1.1</a> treats unitary automorphic representations weakly contained in the automorphic <i>L</i><sup>2</sup> spectrum. The curve gives a common grading for the Satake parameters. Temperedness at one spherical place then implies temperedness at every spherical place.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="gln">
-          <dt><span>The GL<sub><i>n</i></sub> project</span> <small>Talks 03 and 10–14</small></dt>
-          <dd>
-            <details>
-              <summary id="gln-project">Langlands reciprocity and the critical line for automorphic <i>L</i>-functions</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>The <a href="https://github.com/constantterm/gln">anonymous Lean project</a> develops its own <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Cost/Main.lean#L30-L45">product inequality and local comparison</a>. These enter the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/LanglandsGroup/Models/MatrixModel.lean#L20-L24">arithmetic model</a> used in the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/GoodField/ReciprocitySteps.lean#L7-L24">reciprocity argument</a>.</li>
-                  <li>For Hecke <i>L</i>-functions, the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/CostComplexityMeasures/Defs.lean#L105-L120">average of local costs</a> bounds the cost at the trivial absolute value from above. This yields <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/Cube/Volumes/Main.lean#L15-L39">compatible local volumes</a>.</li>
-                  <li>For higher ranks, see the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AllRanks/ModeratePlaces/Main.lean#L12-L21">construction of shtukas</a> and its use in the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AllRanks/Main.lean#L7-L11">critical line argument</a>. Examples include <a href="https://math.mit.edu/~drew/gln/bridges/index.html#newforms">classical newforms</a> and <a href="https://math.mit.edu/~drew/gln/bridges/index.html#delta">Ramanujan’s Δ</a>.</li>
-                  <li>The next four entries rely on gln’s own arithmetic comparisons through intermediate theorems. <a href="https://math.mit.edu/~drew/gln/bridges/index.html">Andrew Sutherland’s index</a> lists 52 short Lean statements. The checks concern formal derivations. Interpreting the definitions requires separate review.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="gln-maass-entry">
-          <dt>Maass forms <small>Talks 03 and 06</small></dt>
-          <dd>
-            <details>
-              <summary id="gln-maass">Selberg’s bound, Ramanujan–Petersson and the case λ = 1/4</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>For a nonzero Maass cusp form of weight zero on Γ₀(<i>N</i>) with character, <a href="https://math.mit.edu/~drew/gln/bridges/index.html#selberg">Selberg’s bound</a> gives λ ≥ 1/4. In gln, the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Cost/Main.lean#L30-L45">local cost comparison</a> helps build the model used to prove temperedness. At infinity, the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/AllFields/ArchimedeanWeights/LaplaceEigenvalueBounds.lean#L128-L135">Casimir eigenvalue</a> gives the bound.</li>
-                  <li>For a Hecke eigenform, temperedness at <i>p</i> ∤ <i>N</i> puts the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/NumberFields/ReciprocityModels/RamanujanGrandRiemann.lean#L30-L39">normalized Satake parameters</a> on the unit circle. This is the <a href="https://math.mit.edu/~drew/gln/bridges/index.html#ramanujan-petersson">Ramanujan–Petersson bound</a>.</li>
-                  <li>At λ = 1/4, a further argument using <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/AutomorphicForms/MaassForms/EigenvaluesAndCoefficients.lean#L135-L150">roots of unity</a> gives <a href="https://math.mit.edu/~drew/gln/bridges/index.html#eigenvalue-one-quarter">algebraic Hecke eigenvalues</a> for bounded simultaneous eigenforms. The <a href="https://math.mit.edu/~drew/gln/bridges/index.html#strong-artin">strong Artin result</a> attaches a Maass form at this eigenvalue to each even irreducible complex Artin representation of dimension two over ℚ.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="gln-adic-entry">
-          <dt><span>ℓ-adic representations</span> <small>Talks 03 and 06</small></dt>
-          <dd>
-            <details>
-              <summary id="gln-adic">Hasse–Weil for pure representations and a finite-image criterion</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>The gln proof bounds the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Model/Gaussian/ProductFormula/LocalFunctional.lean#L129-L142">size of a tensor</a> by local sizes and a term for its coefficients. This controls the total loss at finite places and gives an <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Basic/Main.lean#L19-L22">adelic model</a> used in both arguments.</li>
-                  <li>For <a href="https://math.mit.edu/~drew/gln/bridges/index.html#hasse-weil-galois">pure representations</a> over a number field with integral Frobenius polynomials in a fixed number field outside finitely many places, the normalized completion, after removal of poles, has its zeros on Re <i>s</i> = 1/2. The <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/Automorphy/HasseWeil/EulerFactors/Main.lean#L79-L106">Euler factors</a> are prescribed even at ramified places away from ℓ. Above ℓ the statement gives only bounded replacement parameters.</li>
-                  <li>In the <a href="https://math.mit.edu/~drew/gln/bridges/index.html#fontaine-mazur">finite-image case of Fontaine–Mazur</a>, a continuous representation unramified outside finitely many places has finite image if inertia has finite image at every place above ℓ. The model supplies a <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/Model/Limit/Volume.lean#L235-L250">volume identity</a> used in the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/WeightZeroFiniteImage.lean#L7-L16">trace argument</a>.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="gln-p-curvature-entry">
-          <dt>Differential equations <small>Talk 03</small></dt>
-          <dd>
-            <details>
-              <summary id="gln-p-curvature">Grothendieck’s <i>p</i>-curvature conjecture on the affine line</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>Consider <i>qY</i>′ = <i>AY</i> with polynomial coefficients over a number field <i>K</i> and <i>q</i> ≠ 0. If there is a polynomial solution matrix with nonzero determinant modulo almost every prime, the system has an <a href="https://math.mit.edu/~drew/gln/bridges/index.html#p-curvature">invertible solution matrix</a> over a finite extension of <i>K</i>(<i>x</i>).</li>
-                  <li>The gln proof uses <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Volume/LocalVolumes.lean#L30-L74">simultaneous local volume bounds</a> to <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/PCurvature/Hull/Unit/World/Scales.lean#L136-L141">construct flags</a>. These enter a <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/PCurvature/ConjugateConnections/Family.lean#L18-L31">Lucas-type congruence</a> comparing truncated solutions at orders <i>n</i> and <i>pn</i>.</li>
-                </ul>
-              </div>
-            </details>
-          </dd>
-        </div>
-        <div id="gln-sections-entry">
-          <dt>Anabelian geometry <small>Talks 03 and 06</small></dt>
-          <dd>
-            <details>
-              <summary id="gln-sections">Grothendieck’s section conjecture for curves over number fields</summary>
-              <div class="reading application-notes">
-                <ul>
-                  <li>For a smooth, proper, geometrically connected curve of genus at least two, the <a href="https://math.mit.edu/~drew/gln/bridges/index.html#section-conjecture">section conjecture</a> identifies rational points with sections of the étale fundamental group sequence up to conjugation by its kernel.</li>
-                  <li>The gln <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/Cube/Volumes/Main.lean#L15-L62">comparison of local volumes</a> enters the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/IntegralRepresentations/AdmissibleSystems.lean#L36-L51">purity theorem</a>. In the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ReciprocityLaw/GaloisRepresentations/WeilPolynomials.lean#L122-L141">local-to-global argument</a>, purity upgrades a weight-one condition on Frobenius polynomials from a density-one set of places to all but finitely many.</li>
+                  <li id="curve-galois"><strong id="atc-galois">Hasse–Weil.</strong> For smooth proper varieties over number fields, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.pdf#page=841">Paper VI, Cor. 113.3</a> of the arithmetic tensor curve series preserves local factors and conductors under semisimplification. In degree <i>m</i> the completed Hasse–Weil zeros lie on Re <i>s</i> = (<i>m</i> + 1)/2. For <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf#page=60">strong Artin</a>, the curve’s group of motions surjects onto the Galois group. Thus an irreducible complex representation with finite image stays irreducible under pullback, yielding a cuspidal representation with matching local parameters.</li>
+                  <li id="gln-adic-entry"><strong id="gln-adic">Pure ℓ-adic representations.</strong> The independent gln bound on the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/AbcAndZeta/Model/Gaussian/ProductFormula/LocalFunctional.lean#L129-L142">size of a tensor</a> in terms of local sizes and coefficients yields an <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AutomorphicForms/EigenvalueOneQuarter/ExactProducts/Basic/Main.lean#L19-L22">adelic model</a>. For <a href="https://math.mit.edu/~drew/gln/bridges/index.html#hasse-weil-galois">pure representations</a> over number fields with integral Frobenius polynomials in a fixed number field outside finitely many places, the normalized completion after removal of poles has its zeros on Re <i>s</i> = 1/2. The <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/Automorphy/HasseWeil/EulerFactors/Main.lean#L79-L106">Euler factors</a> are prescribed even at ramified places away from ℓ. Above ℓ only bounded replacement parameters are supplied.</li>
+                  <li><strong>Fontaine–Mazur.</strong> In gln’s <a href="https://math.mit.edu/~drew/gln/bridges/index.html#fontaine-mazur">finite-image case of Fontaine–Mazur</a>, a <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/Model/Limit/Volume.lean#L235-L250">volume identity</a> enters a <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Reciprocity/FontaineMazur/WeightZeroFiniteImage.lean#L7-L16">trace argument</a>. A continuous representation unramified outside finitely many places has finite image if inertia has finite image everywhere above ℓ. On the curve, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.pdf#page=68">Paper XVII, Prop. 14.1</a> reads a Galois label and a normalized Frobenius polynomial together. Its <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.pdf#page=1">Fontaine–Mazur result</a> realizes irreducible geometric representations of Hodge–Tate weights {0, 1} across all embeddings as summands of rational Tate modules of simple abelian varieties after scalar extension.</li>
+                  <li id="gln-p-curvature-entry"><strong id="gln-p-curvature">Grothendieck’s <i>p</i>-curvature conjecture.</strong> For <i>qY</i>′ = <i>AY</i> with polynomial coefficients over a number field <i>K</i> and <i>q</i> ≠ 0, a polynomial solution matrix with nonzero determinant modulo almost every prime yields an <a href="https://math.mit.edu/~drew/gln/bridges/index.html#p-curvature">invertible solution matrix</a> over a finite extension of <i>K</i>(<i>x</i>). The gln argument uses <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/MaassForms/HardSubspace/Volume/LocalVolumes.lean#L30-L74">simultaneous local volume bounds</a> to <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/PCurvature/Hull/Unit/World/Scales.lean#L136-L141">construct flags</a> for a <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/PCurvature/ConjugateConnections/Family.lean#L18-L31">Lucas-type congruence</a> at orders <i>n</i> and <i>pn</i>.</li>
+                  <li id="gln-sections-entry"><strong id="gln-sections">Rational points on curves.</strong> For smooth proper geometrically connected curves of genus at least two over number fields, the <a href="https://math.mit.edu/~drew/gln/bridges/index.html#section-conjecture">section conjecture</a> identifies rational points with sections of the étale fundamental group sequence up to conjugation by its kernel. The gln <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/GaussianModel/Foundations/Cube/Volumes/Main.lean#L15-L62">comparison of local volumes</a> enters the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/Results/Clauses/IntegralRepresentations/AdmissibleSystems.lean#L36-L51">purity theorem</a>. In the <a href="https://github.com/constantterm/gln/blob/2e2c0bfdd88ec0fd0bc137d3b503558aeb2d7474/AnabelianGeometry/ReciprocityLaw/GaloisRepresentations/WeilPolynomials.lean#L122-L141">local-to-global argument</a>, purity extends a weight-one condition on Frobenius polynomials from a density-one set of places to all but finitely many.</li>
                 </ul>
               </div>
             </details>
@@ -1235,6 +1003,9 @@ directly. Do not give me the lecture plan first.</textarea>
         clearStatus();
         title.textContent = talks.get(talk.value);
         value = original.replace('Talk 12.', 'Talk ' + talk.value + '.');
+        if (Number(talk.value) < 10) {
+          value = value.replace(/\n   For Talks 10–14[\s\S]*?ATG-two-intervals\.pdf/, '');
+        }
         manual.value = value;
         const rest = document.createElement('div');
         rest.id = 'rest';
