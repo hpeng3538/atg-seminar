@@ -1057,9 +1057,53 @@ directly. Do not give me the lecture plan first.</textarea>
               <summary id="atc-389">From a height bound to the grand Riemann hypothesis and GL<sub><i>n</i></sub> reciprocity</summary>
               <div class="reading application-notes">
                 <ul>
-                  <li>How well can simpler tensors approximate a tensor power at several places at once? In OpenAI’s <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf">arithmetic tensor curve series</a>, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1173-L1222">Paper I, Theorem 2.2</a> bounds the sum of the weighted local gains by the height of the original tensor. The approximants may differ from place to place. The proof uses an <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L9633-L9677">arithmetic product formula</a> built on <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L10484-L10497">ATG, Theorem 5.8</a>.</li>
+                  <li>How well can simpler tensors approximate a tensor power at several places at once? In OpenAI’s <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.pdf">arithmetic tensor curve series</a>, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex#L1173-L1222">Paper I, Theorem 2.2</a> bounds the sum of the weighted local gains by the height of the original tensor. The approximants may differ from place to place. The proof uses an <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L9633-L9677">arithmetic product formula</a> built on <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/build/main.tex#L10484-L10497">ATG, Theorem 5.8</a>. The next three entries use ATG through the resulting curve.</li>
                   <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L242-L280">Paper VII</a> uses the resulting tensor price to fix the curve before choosing a unitary cuspidal representation. Its <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex#L191-L208">main theorems</a> place all zeros of the completed standard <i>L</i>-function on the critical line and assert temperedness at every place. They cover every rank over every number field.</li>
                   <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L194-L234">Paper VIII</a> uses the same construction for Langlands reciprocity. At ramified places, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L700-L727">local Rankin–Selberg factors and local constants</a> recover the full parameter. The resulting <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex#L298-L332">functoriality</a> includes base change and induction for arbitrary finite extensions.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="curve-galois">
+          <dt>Galois representations <small>Talks 03 and 06</small></dt>
+          <dd>
+            <details>
+              <summary id="atc-galois">Hasse–Weil, strong Artin and Fontaine–Mazur in weights 0 and 1</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>For a smooth proper variety over a number field, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.pdf#page=841">Paper VI, Cor. 113.3</a> preserves the local factors and conductor when passing to semisimple coefficients on the arithmetic tensor curve. The completed Hasse–Weil <i>L</i>-function in degree <i>m</i> then has all its zeros on Re <i>s</i> = (<i>m</i> + 1)/2.</li>
+                  <li>For <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.pdf#page=60">strong Artin</a>, the curve’s group of motions surjects onto the absolute Galois group. Pulling back an irreducible complex Galois representation with finite image therefore preserves irreducibility. Reciprocity gives a cuspidal representation with matching parameters at every place.</li>
+                  <li><a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.pdf#page=68">Paper XVII, Prop. 14.1</a> reads a finite Galois label and a normalized Frobenius polynomial from the same return on the curve. Its <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.pdf#page=1">Fontaine–Mazur result</a> applies to irreducible geometric representations with Hodge–Tate weights {0, 1} taken over all embeddings. Each is a summand of the rational Tate module of a simple abelian variety after extending scalars.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="curve-selmer">
+          <dt>Selmer groups <small>Talks 03 and 07</small></dt>
+          <dd>
+            <details>
+              <summary id="atc-heights">Bloch–Kato, central zeros and the height of a rational point</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>For a semisimple geometric representation of weight −1, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.pdf#page=1">Paper XII</a> uses stationary harmonic forms on the arithmetic tensor curve to turn a central zero of order <i>r</i> into <i>r</i> independent Selmer classes. <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.pdf#page=22">Paper XIII, Thm. 6.5</a> cancels the local correction terms to reduce the Bloch–Kato order of vanishing formula to this case.</li>
+                  <li>Which form corresponds to a given point? <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.pdf#page=1">Paper XIV</a> maps its Kummer class to a harmonic form. A single elliptic curve fixes the scale so that the squared norm equals twice the canonical height.</li>
+                  <li>For a non-CM elliptic curve over ℚ, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf#page=1">Paper XVIII</a> varies the Euler factors at good primes to split the central zero into branches. The <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.pdf#page=61">orthogonal projections of the point</a> divide its height among these branches. The paths of the zeros alone do not determine the shares.</li>
+                </ul>
+              </div>
+            </details>
+          </dd>
+        </div>
+        <div id="curve-automorphic">
+          <dt>Automorphic forms <small>Talks 03 and 10–14</small></dt>
+          <dd>
+            <details>
+              <summary id="atc-automorphic">A quartic point count and a test for temperedness at one place</summary>
+              <div class="reading application-notes">
+                <ul>
+                  <li>Fix a rank bound. Can one smooth quartic hypersurface encode the zeros of every completed standard cuspidal <i>L</i>-function over ℚ up to that rank? <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf#page=1">Paper XX</a> uses <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.pdf#page=7">reciprocity and the critical line on the curve</a> to assign each centered representation a vertical line of poles in the height zeta function of the positive integral points.</li>
+                  <li>For a connected reductive group over a number field, <a href="https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.pdf#page=1">Paper XXI, Thm. 1.1</a> treats unitary automorphic representations weakly contained in the automorphic <i>L</i><sup>2</sup> spectrum. The curve gives a common grading for the Satake parameters. Temperedness at one spherical place then implies temperedness at every spherical place.</li>
                 </ul>
               </div>
             </details>
