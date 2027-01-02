@@ -123,11 +123,12 @@
 
     <p>How much of a Walsh–Hadamard matrix survives low-rank approximation? We’ll see how to measure the cost of an approximate swap and then ask a related question about arithmetic circuits. A perfect matching picks one entry in every row and column. What lies beyond VP vs VNP? We’ll study a proposed lower bound on how well a small circuit can approximate the permanent, the sum of the matching weights, on random complex inputs.</p>
 
-    <p>The final five talks examine the proposed argument in <a href="ATG-two-intervals.pdf"><i>Two intervals and the Riemann hypothesis</i></a> (PDF, 67 pages).
+    <p>The final five talks follow the proof in <a href="ATG-two-intervals.pdf"><i>Two intervals and the Riemann hypothesis</i></a> (PDF, 67 pages).
       How can we bound a sum over primes by counting binary digits?
       The <a href="ATG-two-intervals.pdf#page=6">five-lecture guide</a> follows two ways of estimating the cost of recording the same integers.
       Reading their digits gives a lower bound. Divisibility of polynomial coefficients
-      gives an upper bound. Comparing the two leads to a one-sided estimate for primes.</p>
+      gives an upper bound. Comparing the two leads to a one-sided estimate for primes.
+      The <a href="ATG-RH-Lean.zip">Lean source files (ZIP)</a> include proofs of this estimate and its implication for RH.</p>
 
     <p>Even with a <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml">formal proof in Lean</a>,
       it can be hard to see why an argument works. By bringing together people who know
@@ -391,7 +392,7 @@
                   <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=7">pp. 7–9</a> <span>· Draw Figure 2 at <i>p</i>/<i>X</i> = 3/4. Add the prime powers and compute the two Mellin factors in Proposition 1.2. Why can neither cancel a pole in the open strip? Where does positivity enter?</span></li>
-                    <li><a href="ATG-two-intervals.pdf#page=9">p. 9</a> <span>· At the start of §2 compare <i>T</i> with <i>T</i><sup>+</sup>. Cancel <i>W</i>/2 in the two bounds on <i>L</i> and choose <i>m</i> to recover (1.1).</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=9">p. 9</a> <span>· At the start of §2, identify the two records added to <i>T</i> to form <i>T</i><sup>+</sup> after reduction modulo two. Cancel <i>W</i>/2 in the two bounds on <i>L</i> and choose <i>m</i> to recover (1.1).</span></li>
                     <li><a href="ATG-two-intervals.pdf#page=23">p. 23</a> <span>· For Talk 13, check (4.1) at <i>p</i> = 3, <i>x</i> = 2 and <i>a</i> = <i>b</i> = 1. Why does every block of three factors give a factor of 3?</span></li>
                   </ul>
                 </div>
@@ -413,7 +414,7 @@
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=11">pp. 11–12</a> <span>· Read (2.3)–(2.5) in Proposition 2.1. Which prices are fixed, and which may depend on the target? Apply (2.3) to the reduction modulo two. Leave the proof to further reading.</span></li>
                     <li><a href="ATG-two-intervals.pdf#page=37">pp. 37–39</a> <span>· Follow a single pair of cuts in (6.10)–(6.14). Subtract the two divisions to get <i>z</i><sub><i>j</i></sub> − <i>E</i><sub><i>j</i></sub> = 2<sup><i>j</i></sup><i>o</i><sub><i>j</i></sub>. Identify the fixed list of translates before the label is selected. Take the size estimates as given.</span></li>
-                    <li><a href="ATG-two-intervals.pdf#page=40">pp. 40–42</a> <span>· Locate the correction in Figure 9. For <i>q</i> = 2 in Lemma 6.2, take the coefficient of <i>Y</i><sup><i>j</i></sup> for every <i>j</i>. What would be lost by keeping only <i>j</i> = 0? Check 6 and 2 modulo 4.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=40">pp. 40–42</a> <span>· Locate the correction in Figure 9. For <i>q</i> = 2 in Lemma 6.2, take the coefficient of <i>Y</i><sup><i>j</i></sup> for every <i>j</i>. What would be lost by keeping only <i>j</i> = 0? For 6 and 2 modulo 4, compare the two binary digits as in the Lean proof.</span></li>
                   </ul>
                 </div>
               </details>
@@ -433,7 +434,7 @@
                   <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=32">pp. 32–33</a> <span>· In the remark after Proposition 5.4, weight the cuts to reproduce wire lengths. Why does the triangle inequality on a line force the far side to know the word? Derive the factor 1/(6<i>H</i>). Quote the proposition.</span></li>
-                    <li><a href="ATG-two-intervals.pdf#page=42">pp. 42–44</a> <span>· In (7.1) separate the carry from the new bit. Identify the terms already paid for in the increment Δ<sub><i>j</i></sub>. Why is (7.2) a bound on the net cost?</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=42">pp. 42–44</a> <span>· In Proposition 7.1, which records are already in <i>T</i>? In (7.1) separate the carry from the new bit. Identify the terms already paid for in the increment Δ<sub><i>j</i></sub>. Why is (7.2) a bound on the net cost?</span></li>
                     <li><a href="ATG-two-intervals.pdf#page=48">pp. 48–50</a> <span>· Compare the endpoints in (7.9), then use Figure 10 to integrate (7.10). Find the factor 1/2 and the factor log 2 separately. Sum over the <i>w</i> − <i>m</i> positions.</span></li>
                   </ul>
                 </div>
@@ -455,7 +456,7 @@
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=23">pp. 23–25</a> <span>· Read (4.1)–(4.2) and the definition of order in §4.2. Track what each of the two sites can change. Quote the local comparison in Proposition 4.3.</span></li>
                     <li><a href="ATG-two-intervals.pdf#page=51">pp. 51–54</a> <span>· Read Proposition 8.1 and §§8.2–8.3. Use one cut for all rows. Write down <i>g</i><sub><i>i</i></sub> before Lemma 8.3 and compare the last term for <i>i</i> &lt; <i>m</i> with the one for <i>i</i> = <i>m</i>.</span></li>
-                    <li><a href="ATG-two-intervals.pdf#page=54">pp. 54–55</a> <span>· Expand (8.4) with <i>m</i> = 2. For <i>m</i> = 4, use Figure 11 to check that every term of <i>g</i><sub>4</sub> has the same threshold. Explain why selection comes last.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=54">pp. 54–55</a> <span>· Expand (8.4) with <i>m</i> = 2. For <i>m</i> = 4, use Figure 11 to check that every term of <i>g</i><sub>4</sub> has the same threshold. Explain why the same cut works before the row is selected.</span></li>
                   </ul>
                 </div>
               </details>
@@ -476,7 +477,7 @@
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=56">pp. 56–58</a> <span>· Read Figure 12 and the table below it. Mark the two intervals of centres for one prime <i>p</i>. Why do orders <i>m</i> and <i>p</i> contribute <i>m</i>(log <i>p</i>)/<i>p</i> and log <i>p</i>, respectively?</span></li>
                     <li><a href="ATG-two-intervals.pdf#page=58">pp. 58–62</a> <span>· Apply <a href="ATG-two-intervals.pdf#page=11">(2.5)</a> to one fixed sector before taking a supremum. Use Lemma 9.1 and Proposition 9.2 to identify the saving <i>mG</i>(<i>X</i>).</span></li>
-                    <li><a href="ATG-two-intervals.pdf#page=62">pp. 62–63</a> <span>· In §9.4 recover the outputs at <i>D</i> using Lemma 6.2. Cancel the common costs before taking the limit. Compare with Proposition 7.1 and invoke <a href="#apr-15">Talk 10</a> for Corollary 9.3.</span></li>
+                    <li><a href="ATG-two-intervals.pdf#page=62">pp. 62–63</a> <span>· In §9.4 recover the residues at <i>P</i><sub>+</sub> and the outputs at <i>D</i>. Why does Lemma 6.2 leave the auxiliary wires intact? Identify the same <i>T</i><sup>+</sup> as in Proposition 7.1, cancel <i>U</i><sub>κ</sub> before taking the limit and invoke <a href="#apr-15">Talk 10</a> for Corollary 9.3.</span></li>
                   </ul>
                 </div>
               </details>
@@ -797,8 +798,9 @@ directly. Do not give me the lecture plan first.</textarea>
               <summary id="rh-source">Two intervals, binary digits and the prime sum</summary>
               <div class="reading reference-notes">
                 <ul>
-                  <li><a href="ATG-two-intervals.pdf"><i>Two intervals and the Riemann hypothesis</i></a> (seminar notes, 67 pages). All references in Talks 10–14 use this edition. Lean verifies the implication from the prime sum estimate to RH. The proof of the estimate itself is only partially formalized. See the <a href="ATG-two-intervals.pdf#page=67">verification notes</a>.</li>
-                  <li>Start with the <a href="ATG-two-intervals.pdf#page=1">two bounds on p. 1</a>. The <a href="ATG-two-intervals.pdf#page=3">notation index</a> links to the definitions, and the <a href="ATG-two-intervals.pdf#page=64">diagram on p. 64</a> links to the proofs.</li>
+                  <li><a href="ATG-two-intervals.pdf"><i>Two intervals and the Riemann hypothesis</i></a> (seminar notes, 67 pages). All references in Talks 10–14 use this edition. The <a href="ATG-two-intervals.pdf#page=67">verification notes on p. 67</a> explain how the formal proof handles the common table, residue extraction and prime weights.</li>
+                  <li><a href="ATG-RH-Lean.zip">Lean sources and verification logs (ZIP)</a>. The formalization proves the prime sum estimate in Theorem 1.1 and derives Mathlib’s Riemann hypothesis from it. It reuses finite comparisons from Zhuang’s code. The archive includes instructions for replaying the proof in Lean 4.34.1.</li>
+                  <li>Start with the <a href="ATG-two-intervals.pdf#page=1">two bounds on p. 1</a>. On <a href="ATG-two-intervals.pdf#page=57">p. 57</a>, check which table and prices the two bounds share. The <a href="ATG-two-intervals.pdf#page=3">notation index</a> links to the definitions, and the <a href="ATG-two-intervals.pdf#page=64">diagram on p. 64</a> links to the proofs.</li>
                   <li><a href="https://github.com/suquark/understanding-rh/tree/72c2dc697f14dfe27c7b143597ef5023dd65a527">Siyuan Zhuang’s Lean repository (v2)</a> contains a <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/RH/RampMainSingle.lean">proof of RH</a> via a different prime sum. See the <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/paper/CORRESPONDENCE.md">paper-to-code index</a> and <a href="https://github.com/suquark/understanding-rh/blob/72c2dc697f14dfe27c7b143597ef5023dd65a527/checks/README.md">verification records</a>. These checks cover <a href="https://hexagonmath.org/pdf/2612.04488v2">Zhuang’s argument</a>.</li>
                   <li><a href="https://github.com/jleng01/Riemann/tree/87340590b75a63dd86881f2421b9841ef144441b">James Leng’s repository</a> gives several presentations of the two-interval method. See the <a href="ATG-two-intervals.pdf#page=65">comparison on p. 65</a> for the changes in the prime weights and the position where the output is read.</li>
                 </ul>
