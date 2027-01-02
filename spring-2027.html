@@ -254,7 +254,7 @@
                 <p>Delete the second row of the matrix with rows (1, 8) and (8, −1). Can we recover it modulo 5, 13 or 25? We’ll bound the cost of a missing block when many primes allow recovery. A Taylor expansion gives a way to improve the precision. How does knowing the quadratic coefficient at one center help recover the linear coefficient at another?</p>
                 <p><em>We’ll use the integer comparison from <a href="#feb-11">Talk 03</a> to bound the total loss. Optimizing the bound gives binary entropy, but one choice of parameter suffices for the next talk.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Information theory, arithmetic tensor geometry</span></p>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Arithmetic tensor geometry, polynomial congruences, information theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf#page=27">Vojta, pp. 27–28</a> <span>· Apply (5.2) to a prediction and its error. Why is the divided error itself a restriction when deletion and recovery act at the same point?</span></li>
@@ -328,7 +328,7 @@
                 <p>Why does an elliptic curve of conductor 32 enter a question about Euler’s constant γ? We’ll first use the fixed line test to prove that 2π<i>i</i> is transcendental. To study γ, we’ll combine the functional equations of ζ and the curve’s <i>L</i>-function to cancel the gamma factors. The conductor contributes a multiple of the period log 2. Using the comparison results of Paper XXIX, we’ll see why a rational value of γ would force a matrix of trace one to have trace zero.</p>
                 <p><em>Use the fixed line test from <a href="#mar-18">Talk 06</a> for the loop. Its proof uses the size inequalities introduced in <a href="#feb-11">Talk 03</a>. For γ, take the encoding and transfer theorems of the arithmetic tensor curve preprint as given.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Transcendence theory, Kummer theory, elliptic curves</span></p>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Transcendence theory, Kummer theory, <i>L</i>-functions of elliptic curves</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf#page=40">Periods, p. 40</a> <span>· Apply Cor. 7.2 to the row (1, 1). Why do two translates still span after any finite extension? Add the path from 1 to 2. Which of the two cycles does complex conjugation fix?</span></li>
@@ -351,7 +351,7 @@
                 <p>The Walsh–Hadamard matrix has entries (−1)<sup><i>x</i>·<i>y</i></sup> for <i>n</i>-bit strings <i>x</i> and <i>y</i>. How low can its rank drop if we allow small errors almost everywhere and arbitrary changes on a small fraction of entries? Three XOR operations turn the problem into a swap of two registers. Low rank and sparse corrections shorten different sides of a rectangle. We’ll use the ATG correlation bound to show that even an approximate swap forces a rank lower bound of 2<sup>Ω(√<i>n</i>)</sup> over the reals. Why does getting the signs right in a threshold circuit require a separate argument?</p>
                 <p><em>We’ll start with a brief review of wire lengths and the sum bound from <a href="#feb-04">Talk 02</a>, using base-two logarithms. No number theory is needed.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Circuit complexity, asymptotic tensor theory</span></p>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Circuit complexity, matrix rigidity, asymptotic tensor theory</span></p>
                   <strong>Suggested reading</strong>
                   <ul>
                     <li><a href="https://github.com/anthropics/crypto-notes/blob/main/notes/000146-inner-product-depth-two-threshold/inner-product-depth-two-threshold.pdf#page=2">Inner product is hard for depth-two threshold circuits, §§1–2</a> <span>· Read Theorem 1.1 for motivation. Use Figs. 1–2 to draw the two cuts and three networks. How should the rectangle’s height depend on <i>n</i>?</span></li>
@@ -370,7 +370,7 @@
               <summary>Beyond VP vs VNP. Can small circuits approximate the permanent?</summary>
               <p>How much better than the zero polynomial can a small circuit approximate the permanent of a complex Gaussian matrix? We’ll state the grid estimate and ask how to transfer it to the permanent. Random phases pick out the monomials we want. We’ll work out the filter on a two-by-two matrix and see how a second moment bound transfers the correlation estimate while keeping the circuit small.</p>
               <p><em>We’ll recall the correlation theorem used in <a href="#apr-01">Talk 08</a> and quote the disjoint-grid estimate. The Walsh–Hadamard example is optional background.</em></p>
-              <div class="reading"><p class="keywords"><strong>Keywords</strong>  <span>Algebraic complexity theory, enumerative combinatorics, probability</span></p>
+              <div class="reading"><p class="keywords"><strong>Keywords</strong>  <span>Algebraic complexity theory, probabilistic combinatorics</span></p>
                 <strong>Suggested reading</strong>
                 <ul><li><a href="https://pdfs.assets.alphaxiv.org/2612.gaussian-correlation-permanent-circuitsv1.pdf#page=1">Xu, Gaussian correlation, pp. 1–2</a> <span>· Read Theorem 1.1 for one circuit. By orthogonality, compute the squared Gaussian norm of the permanent. How well does the zero polynomial do?</span></li>
 <li><a href="https://pdfs.assets.alphaxiv.org/2612.gaussian-correlation-permanent-circuitsv1.pdf#page=8">Xu, §6, pp. 8–9</a> <span>· Draw a grid edge as a shared label. Identify the use of ATG, Theorem 8.3 and quote Lemma 6.1.</span></li>
@@ -388,7 +388,7 @@
                 <p>How can an upper bound on a sum over primes rule out zeros of ζ? The overlap of two intervals gives a weight with three break points. We’ll compute its Mellin transform and use positivity to turn a hypothetical zero into a contradiction. Two estimates for the same table of integers will give the bound we need.</p>
                 <p><em>No earlier talks are required. Assume the functional equation of ζ. Take the bounds on <i>L</i> as given until Talks 12 and 14.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Analytic number theory, complex analysis</span></p>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Analytic number theory, Mellin transforms</span></p>
                   <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=7">pp. 7–9</a> <span>· In Figure 2 take <i>p</i>/<i>X</i> = 3/4. Write the weight as a sum of three positive parts with signed coefficients. In Proposition 1.2, clear the denominator and compare orders of vanishing at a putative zero. Where is positivity used?</span></li>
@@ -409,7 +409,7 @@
                 <p>The integers 6 and 2 have the same residue modulo 4. What must we keep besides those two bits? We’ll build the table from two cuts of an integer and read the residue one bit at a time. A final polynomial column preserves a shared index whose cost will cancel in Talk 14.</p>
                 <p><em>Use the tables from <a href="#apr-15">Talk 10</a> and adelic comparison from <a href="#feb-11">Talk 03</a>. Quote Proposition 2.1 and the bounds for splitting a record.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Tensor theory, modular arithmetic</span></p>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Arithmetic tensor geometry, polynomials over finite fields</span></p>
                   <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=11">pp. 11–12</a> <span>· In Proposition 2.1, which prices can depend on the target? Use (2.3) to pass to characteristic two. The comparison of high tensor powers of two lifts is optional.</span></li>
@@ -430,7 +430,7 @@
                 <p>If one extra digit were cheap to record, copying a permuted word would be cheap too. Why do flattening ranks miss the cost of that copy? We’ll compare two places to record the digit and locate the rectangle in Figure 10 that accounts for nearly half a bit of cost.</p>
                 <p><em>Use the correction from <a href="#apr-22">Talk 11</a>. Quote Proposition 5.4 and Lemmas 7.3–7.5. Derive the lower bound in Proposition 7.1.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Tensor theory, convex geometry</span></p>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Asymptotic tensor theory, convex analysis</span></p>
                   <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=32">pp. 32–34</a> <span>· Read the remark after Proposition 5.4. Why do weighted cuts see so little of the cost of a permuted word? The explicit choice of word length at the end of the proof is optional.</span></li>
@@ -451,7 +451,7 @@
                 <p>The first <i>m</i> digits are missing from the lower bound. How can each prime count <i>m</i> times on the other side? We’ll expand a quadratic at two centres and track the first missing Taylor term. The order bound applies to transformed coefficients. The output itself need not be divisible by <i>p</i><sup><i>m</i></sup>.</p>
                 <p><em>Use the congruence from <a href="#apr-15">Talk 10</a> and the translates from <a href="#apr-22">Talk 11</a>. This argument is independent of Talk 12. Quote Proposition 8.1 for general <i>m</i>.</em></p>
                 <div class="reading">
-                  <p class="keywords"><strong>Keywords</strong>  <span>Polynomial methods, local arithmetic</span></p>
+                  <p class="keywords"><strong>Keywords</strong>  <span>Polynomial methods, <i>p</i>-adic valuations</span></p>
                   <strong>Suggested reading</strong> · <a href="ATG-two-intervals.pdf">Two intervals (PDF)</a>
                   <ul>
                     <li><a href="ATG-two-intervals.pdf#page=23">pp. 23–25</a> <span>· Read (4.1)–(4.2) and the definition of order in §4.2. What can each site do separately? Note the local weight <i>d</i><sub><i>p</i></sub> = (1 − 1/<i>p</i>)(log <i>p</i>)/<i>p</i> just before Proposition 4.3.</span></li>
